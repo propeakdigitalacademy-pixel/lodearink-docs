@@ -158,7 +158,7 @@ test('probe registry prevents arbitrary URLs, redirects and validates short resp
 test('monitoring response is bounded to public snapshot GET/HEAD/OPTIONS with exact-origin CORS',async()=>{
   const payload=JSON.stringify({schemaVersion:1,generatedAt:new Date().toISOString(),collectionStartedAt:null,usage:{state:'waiting-for-traffic'},monitoring:{endpoints:[]}});
   let reads=0;
-  const env={DOCS_ORIGIN:'https://lodearink-docs-o4dd.vercel.app',OBS_DB:{prepare(sql){return {first:async()=>{reads++;return sql.includes('obs_snapshot')?{payload}:null;}};}}};
+  const env={DOCS_ORIGIN:'https://docs.lodearink.name.ng',OBS_DB:{prepare(sql){return {first:async()=>{reads++;return sql.includes('obs_snapshot')?{payload}:null;}};}}};
   const good=new Request('https://monitor.example/v1/snapshot',{headers:{Origin:env.DOCS_ORIGIN}});
   const response=await snapshotResponse(good,env);
   assert.equal(response.status,200);

@@ -7,7 +7,7 @@ workers_dev = true
 ACCOUNT_ID = "REPLACE_WITH_YOUR_32_CHARACTER_ACCOUNT_ID"
 DATASET = "lodearink_requests"
 API_ORIGIN = "https://api.lodearink.name.ng"
-DOCS_ORIGIN = "https://lodearink-docs-o4dd.vercel.app"
+DOCS_ORIGIN = "https://docs.lodearink.name.ng"
 
 [[d1_databases]]
 binding = "OBS_DB"
