@@ -83,6 +83,7 @@ for e in catalog["endpoints"]:
         for name, value in sample_body.items():
             if name not in known:
                 e["parameters"].append({"name": name, "required": False, "in": "body", "example": value if isinstance(value, str) else json.dumps(value), "description": "Sent in the recorded JSON probe; individual requiredness was not separately verified."})
-    e["description"] = e["category"] + " endpoint. " + e["status"]["note"]
+    if not e.get("sourceAudit"):
+        e["description"] = e["category"] + " endpoint. " + e["status"]["note"]
 catalog["discoveredAt"] = datetime.datetime.now(datetime.timezone.utc).isoformat()
 file.write_text(json.dumps(catalog, indent=2))

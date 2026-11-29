@@ -70,7 +70,7 @@ test('each shared schedule runs only three analytics reads and four bounded prob
   assert.equal(calls.probes.length,4);
   assert.ok(calls.probes.every(item=>item.method==='GET'&&item.header===env.MONITOR_TOKEN));
   assert.equal(result.snapshot.usage.state,'waiting-for-traffic');
-  assert.equal(result.snapshot.monitoring.endpoints.length,206);
+  assert.equal(result.snapshot.monitoring.endpoints.length,386);
   assert.equal(db.rows.filter(row=>JSON.parse(row.history).length).length,4);
   assert.ok(db.rows.filter(row=>JSON.parse(row.history).length).every(row=>row.next_due===now+2*60*60_000));
   assert.doesNotMatch(db.snapshot,/kept-in-worker-secret|not-written-to-dataset/);

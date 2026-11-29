@@ -39,20 +39,84 @@ SERVICE_GROUPS = {
     "aio": "Media Downloaders", "aiov2": "Media Downloaders",
 }
 
+AI_IMAGE_SERVICES = frozenset(("aiart", "phota", "photoroom"))
+AI_AUDIO_SERVICES = frozenset(("musicai", "vocalremover", "transcribe", "1transcribe"))
+ENTERTAINMENT_SERVICES = frozenset(("anime", "movie", "webtoon", "manga", "imdb"))
+
 
 def group(path):
     """Classify services explicitly; downloading alone does not make a service social."""
-    service = path.strip("/").split("/")[0]
+    path = path.rstrip("/") or "/"
+    parts = path.strip("/").split("/")
+    service = parts[0]
+    operation = parts[1:] or []
+    if path == "/api.json":
+        return "Overview"
+    if service == "ai":
+        return "Vision AI" if operation and operation[-1] == "vision" else "Text AI"
+    if service == "chatbot-ai":
+        return "Image AI" if operation and operation[-1] in {
+            "image-generation", "logo-generation", "tattoo-generation", "signature-generation"
+        } else "Text AI"
+    if service == "summarizer":
+        return "Text AI"
+    if service == "aiartgen":
+        if operation and operation[0] == "video":
+            return "Video AI"
+        if operation and operation[0] == "upload":
+            return "Uploads"
+        if operation and operation[0] in ("status", "result"):
+            return "Media Tools"
+        return "Image AI"
+    if service == "photoflux":
+        if operation and operation[0] == "video":
+            return "Video AI"
+        if operation and operation[0] in ("upscale", "remove-bg"):
+            return "Media Tools"
+        return "Image AI"
+    if service == "nanobanana":
+        return "Media Tools" if operation and operation[0] in ("remove-bg", "upscale") else "Image AI"
+    if service == "dezgo":
+        if operation and operation[0] in ("remove-bg", "upscale"):
+            return "Media Tools"
+        return "Image AI"
+    if service in AI_IMAGE_SERVICES:
+        if service == "aiart" and operation and operation[0] in ("character-sessions", "character-tags"):
+            return "Text AI"
+        return "Image AI"
+    if service in ("transcribe", "1transcribe") and operation and operation[-1] in {
+        "summary", "translate", "flashcards", "quiz"
+    }:
+        return "Text AI"
+    if service in AI_AUDIO_SERVICES or service in ("soundcloud", "joox"):
+        return "Audio & Music"
+    if service in ENTERTAINMENT_SERVICES:
+        return "Entertainment"
+    if service == "placeholder":
+        return "Developer Tools"
+    if service == "nmail" or service == "weather":
+        return "Utilities"
+    if service == "cloudstorage":
+        return "Uploads"
+    if service in ("removebgv3", "bg"):
+        return "Media Tools"
+    if service == "ytdl":
+        return "Social Downloaders"
     if path in ("/pinterest/search", "/reddit/search"):
         return "Search"
     if service == "image":
-        operation = path.strip("/").split("/")[1:2]
+        operation = operation[:1]
         if operation and operation[0] in ("proxy", "upscale"): return "Media Tools"
-        if operation and operation[0] in ("generate", "flux", "z-turbo"): return "Image AI"
+        if operation and operation[0] in ("generate", "flux", "flux-dev", "z-turbo", "z-image-turbo", "status"): return "Image AI"
         return "Other Tools"
     if service in SOCIAL_SERVICES:
         return "Social Downloaders"
     return SERVICE_GROUPS.get(service, "Other Tools")
+
+
+def should_probe_route(entry, probe_source_only=False):
+    """Keep source-reviewed routes out of live discovery unless explicitly opted in."""
+    return probe_source_only or not entry.get("sourceOnly", False)
 
 
 def regroup_inventory(root):
@@ -172,6 +236,7 @@ def sample_value(name, path, default=""):
         "url": VIDEO, "image": IMAGE, "image_url": IMAGE, "prompt": "A blue sphere on a dark background",
         "text": "Hello world", "voice": "voice-1", "name": "express", "owner": "octocat", "username": "instagram",
         "id": "8863", "limit": "2", "count": "2", "page": "1", "offset": "0",
+        "city": "Lagos", "latitude": "6.5244", "longitude": "3.3792", "days": "7",
         "league": "premier-league", "days": "7", "sort": "hot", "subreddit": "programming",
         "format": "mp3", "quality": "hqdefault", "task_id": "", "color": "FF0000",
         "detail": "standard", "language": "en", "gender": "female", "country": "US",
@@ -233,6 +298,23 @@ def search_example(path):
         "/ytsearch/thumb": "Spider-Man No Way Home trailer",
         "/ytsearch/titles": "The Lord of the Rings",
         "/ytsearch/video": "Oppenheimer official trailer",
+        "/ytsearch/say": "Interstellar official trailer",
+        "/ytsearch/ask": "The Dark Knight trailer",
+        "/spotsearch/say": "Daft Punk",
+        "/spotsearch/ask": "Billie Eilish",
+        "/movie/scenes.json": "Dune Part Two",
+        "/webtoon/search": "Solo Leveling",
+        "/manga/search": "Fullmetal Alchemist",
+        "/imdb/search": "Dune Part Two",
+        "/joox/search": "Adele",
+        "/weather": "Lagos",
+        "/weather/current": "Lagos",
+        "/weather/forecast": "Lagos",
+        "/chatbot-ai/gpt4": "Who directed the movie Arrival?",
+        "/chatbot-ai/deepseek-v4": "Name three memorable science fiction films.",
+        "/chatbot-ai/llama-4": "What makes the movie Arrival memorable?",
+        "/ai/:slug": "Who directed the movie Arrival?",
+        "/ai/:slug/chat": "Name three memorable science fiction films.",
         "/ytdl/search": "Arrival film trailer",
         "/football/search": "Arsenal",
         "/llama/ask": "Who directed the movie Arrival?",
@@ -245,6 +327,18 @@ def search_example(path):
         return "Coldplay"
     if path.startswith("/anime/"):
         return "One Piece"
+    if path.startswith("/webtoon/"):
+        return "Solo Leveling"
+    if path.startswith("/manga/"):
+        return "Fullmetal Alchemist"
+    if path.startswith("/imdb/"):
+        return "Dune Part Two"
+    if path.startswith("/weather"):
+        return "Lagos"
+    if path.startswith("/joox/"):
+        return "Adele"
+    if path.startswith("/chatbot-ai/") or path.startswith("/ai/"):
+        return "What makes the movie Arrival memorable?"
     if path.startswith("/movie/"):
         return "Inception"
     if path.startswith("/uptodown/"):
@@ -439,14 +533,15 @@ def main():
     parser.add_argument("--spec")
     parser.add_argument("--resume", action="store_true", help="Resume an interrupted verification run from its local checkpoint.")
     parser.add_argument("--regroup-only", action="store_true", help="Refresh service groups without making any API requests.")
-    parser.add_argument("--refresh-examples", action="store_true", help="Refresh generic Replit query samples offline without changing saved API evidence.")
+    parser.add_argument("--refresh-examples", action="store_true", help="Refresh query examples offline without changing saved API evidence.")
+    parser.add_argument("--probe-source-only", action="store_true", help="Also live-test routes added from source review; this can create jobs, uploads, or provider usage.")
     args = parser.parse_args()
     if args.refresh_examples:
-        if args.spec or args.resume or args.regroup_only: parser.error("--refresh-examples cannot be combined with other options")
+        if args.spec or args.resume or args.regroup_only or args.probe_source_only: parser.error("--refresh-examples cannot be combined with other options")
         refresh_catalog_examples(ROOT)
         return
     if args.regroup_only:
-        if args.spec or args.resume: parser.error("--regroup-only cannot be combined with --spec or --resume")
+        if args.spec or args.resume or args.probe_source_only: parser.error("--regroup-only cannot be combined with other options")
         regroup_inventory(ROOT)
         return
     contracts_path = ROOT / "data/contracts.json"
@@ -463,6 +558,17 @@ def main():
     saved = json.loads(checkpoint_path.read_text()) if checkpoint_path.exists() else {}
     cached = {e["path"]: e for e in saved.get("endpoints", [])} if args.resume and saved.get("fingerprint") == fingerprint else {}
     old = {e["path"]: e for e in json.loads((ROOT / "data/catalog.json").read_text())["endpoints"]}
+    source_only = {
+        entry["path"] for entry in entries
+        if not should_probe_route(entry, args.probe_source_only) and entry["path"] not in cached
+    }
+    missing_source_only = source_only - old.keys()
+    if missing_source_only:
+        raise ValueError(
+            "Source-only routes have no saved catalog records: "
+            + ", ".join(sorted(missing_source_only))
+            + ". Use --probe-source-only only if you intend to make live requests."
+        )
     with tempfile.TemporaryDirectory() as directory:
         fixture = directory + "/sample.jpg"
         subprocess.run(["curl", "-sS", "--fail", "--max-time", "25", IMAGE, "-o", fixture], check=True)
@@ -480,10 +586,18 @@ def main():
                 for row in rows:
                     if row.get("slug"): SEEDS.setdefault("movie_slug", row["slug"])
                     if row.get("poster_path"): SEEDS.setdefault("poster", row["poster_path"].lstrip("/"))
-        print(f"Updating {len(entries)} routes from the replacement list; no automatic route additions.", flush=True)
+        print(
+            f"Updating {len(entries) - len(source_only)} routes; keeping "
+            f"{len(source_only)} source-reviewed routes without live requests.",
+            flush=True,
+        )
         results = list(cached.values())
+        results.extend(old[path] for path in source_only)
         with concurrent.futures.ThreadPoolExecutor(max_workers=4) as pool:
-            futures = {pool.submit(update, e, old.get(e["path"]), fixture): e["path"] for e in entries if e["path"] not in cached}
+            futures = {
+                pool.submit(update, e, old.get(e["path"]), fixture): e["path"]
+                for e in entries if e["path"] not in cached and should_probe_route(e, args.probe_source_only)
+            }
             for future in concurrent.futures.as_completed(futures):
                 entry = future.result()
                 results.append(entry)

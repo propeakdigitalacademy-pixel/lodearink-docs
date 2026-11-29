@@ -11,8 +11,12 @@ const contracts=JSON.parse(readFileSync(new URL('../data/contracts.json',import.
 const marker='0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef';
 
 test('monitoring route list is the exact fixed inventory and probes are safe reviewed GETs',()=>{
-  assert.equal(ROUTES.length,206);
+  assert.equal(ROUTES.length,386);
   assert.deepEqual(new Set(ROUTES),new Set(contracts.endpoints.map(item=>item.path)));
+  for(const entry of contracts.endpoints.filter(item=>item.sourceOnly)){
+    assert.ok(ROUTES.includes(entry.path),`${entry.path}: live traffic should be attributable`);
+    assert.equal(PROBE_BY_PATH.has(entry.path),false,`${entry.path}: source-reviewed routes stay passive`);
+  }
   assert.equal(PROBES.length,PROBE_BY_PATH.size);
   for(const probe of PROBES){
     const entry=contracts.endpoints.find(item=>item.path===probe.path);
@@ -29,6 +33,7 @@ test('normalization removes resource IDs and never exposes query strings',()=>{
   assert.equal(normalizePath('/anime/image/a-user-value'),'\/anime/image/:slug');
   assert.equal(normalizePath('/movie/tv/4815162342/'),'\/movie/tv/:id');
   assert.equal(normalizePath('/playstore/app?token=sensitive'),'/playstore/app');
+  assert.equal(normalizePath('/ai/nvidia-nemotron-3-nano-omni-30b-a3b-free/vision'),'/ai/:slug/vision');
   assert.equal(normalizePath('/unlisted/private-record'),'__unmatched__');
 });
 
@@ -178,12 +183,15 @@ test('website status and homepage do not create hidden user-counted probes',()=>
 test('monitoring snapshot covers every route and marks untested routes passive',()=>{
   const rows=PROBES.map(probe=>({route:probe.path,next_due:Date.UTC(2026,10,27)+2*60*60_000,history:JSON.stringify([{at:'2026-11-27T08:00:00Z',state:'online',status:200,responseMs:45,reason:'checked'}])}));
   const result=monitoringSnapshot(rows,null,Date.UTC(2026,10,27,9),true);
-  assert.equal(result.endpoints.length,206);
+  assert.equal(result.endpoints.length,386);
   assert.equal(result.endpoints.filter(row=>row.coverage==='active').length,PROBES.length);
-  assert.equal(result.endpoints.filter(row=>row.coverage==='passive').length,206-PROBES.length);
+  assert.equal(result.endpoints.filter(row=>row.coverage==='passive').length,386-PROBES.length);
   const active=result.endpoints.find(row=>row.path==='/health');
   assert.equal(active.state,'online');
   assert.equal(active.nextCheckAt,new Date(Date.UTC(2026,10,27)+2*60*60_000).toISOString());
   assert.equal(active.observedAvailability.percent,100);
   assert.equal(result.endpoints.find(row=>row.path==='/aivideo/wan').state,'unknown');
+  const newRoute=result.endpoints.find(row=>row.path==='/aiartgen/video');
+  assert.equal(newRoute.coverage,'passive');
+  assert.equal(newRoute.state,'unknown');
 });

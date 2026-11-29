@@ -102,7 +102,10 @@ test('built endpoint HTML exposes individual social metadata without JavaScript'
     if(!decoded.has(page.image)){inspectPng(buffer);decoded.add(page.image);}
     if(page.endpoint){
       assert.ok(html.includes(page.endpoint));
-      if(page.path.startsWith('/docs/'))assert.ok(html.includes('Recorded status: '+page.status.state.replaceAll('-',' ')));
+      if(page.path.startsWith('/docs/')){
+        const status=page.status.state.replaceAll('-',' ');
+        assert.ok(html.includes('Recorded status: '+status)||html.includes('Catalog status: '+status));
+      }
       else assert.equal(meta.get('robots'),'noindex,follow');
     }
   }

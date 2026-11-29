@@ -14,8 +14,8 @@ print(json.dumps({path:group(path) for path in paths}))
 `],{cwd:root,input:JSON.stringify([...catalog.endpoints.map(e=>e.path),'/unrecognized/download','/playstore-extra/download']),encoding:'utf8'}));
 
 test('source contracts and catalog use the same explicit service taxonomy',()=>{
-  assert.equal(contracts.endpoints.length,206);
-  assert.equal(catalog.endpoints.length,206);
+  assert.equal(contracts.endpoints.length,386);
+  assert.equal(catalog.endpoints.length,386);
   assert.deepEqual(new Set(contracts.endpoints.map(e=>e.path)),new Set(catalog.endpoints.map(e=>e.path)));
   for(const document of [contracts,catalog]){
     for(const entry of document.endpoints){
@@ -30,10 +30,39 @@ test('only social-media providers belong to Social Downloaders',()=>{
   assert.ok(social.length);
   for(const entry of social)assert.ok(allowed.has(entry.path.split('/')[1]),entry.path);
   const expected={'/playstore/app':'App Stores','/uptodown/download':'App Stores','/mediafire/download':'File Downloads','/hn/top':'Developer News','/spdl/info':'Audio & Music','/spotsearch/song':'Audio & Music','/aio':'Media Downloaders','/aiov2':'Media Downloaders'};
+  Object.assign(expected,{
+    '/chatbot-ai/gpt4':'Text AI','/chatbot-ai/image-generation':'Image AI',
+    '/summarizer/summarize':'Text AI','/transcribe/summary':'Text AI',
+    '/transcribe/transcribe':'Audio & Music','/ai/:slug/chat':'Text AI',
+    '/ai/:slug/vision':'Vision AI','/aiartgen/video':'Video AI',
+    '/photoflux/video/status':'Video AI','/photoflux/image/status':'Image AI',
+    '/soundcloud/download':'Audio & Music','/joox/stream':'Audio & Music',
+    '/webtoon/image':'Entertainment','/placeholder/posts':'Developer Tools',
+    '/weather/current':'Utilities','/nmail/inbox':'Utilities',
+    '/removebgv3/remove':'Media Tools','/ytdl/video/download':'Social Downloaders',
+    '/cloudstorage/upload':'Uploads','/api.json':'Overview'
+  });
+  Object.assign(expected,{
+    '/aiartgen/upload':'Uploads','/aiartgen/status':'Media Tools',
+    '/aiartgen/result':'Media Tools','/aiart/character-sessions':'Text AI',
+    '/aiart/character-tags':'Text AI'
+  });
   for(const [path,category] of Object.entries(expected))assert.equal(groups[path],category,path);
   for(const path of ['/unrecognized/download','/playstore-extra/download'])assert.equal(groups[path],'Other Tools');
-  assert.equal(catalog.endpoints.filter(e=>e.category==='Text AI').length,4);
-  assert.ok(catalog.endpoints.filter(e=>e.category==='Text AI').every(e=>e.path.startsWith('/llama/')));
+  assert.ok(catalog.endpoints.filter(e=>e.category==='Text AI').length>4);
+});
+test('source-reviewed routes require an explicit live-probe opt-in',()=>{
+  const result=execFileSync('python',['-c',`
+import sys
+sys.path.insert(0,"scripts")
+from update_catalog import should_probe_route
+source={"path":"/aiartgen/video","sourceOnly":True}
+live={"path":"/health"}
+assert not should_probe_route(source)
+assert should_probe_route(source,True)
+assert should_probe_route(live)
+`],{cwd:root,encoding:'utf8'});
+  assert.equal(result,'');
 });
 test('offline regrouping preserves evidence and rejects mismatched inventories before writing',()=>{
   execFileSync('python',['-c',`

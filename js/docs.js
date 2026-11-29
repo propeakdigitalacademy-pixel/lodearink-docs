@@ -26,6 +26,7 @@ function renderList(){
 function renderDetail(){
   if(!current){detail.innerHTML='<div class="empty"><h2>Endpoint not found</h2><a class="button" href="/docs">Browse the reference</a></div>';return;}
    const e=current,status=e.status,sample=exampleRequest(e);
+   const checkedLabel=status.checkedAt?`Catalog checked ${formatTime(status.checkedAt)}`:e.sourceAudit?`Source reviewed ${e.sourceAudit.auditedAt}; not live-tested`:'Catalog not checked';
   const latest=[...e.evidence].reverse().find(ev=>ev.response)||e.evidence.at(-1);
   const error=e.evidence.find(ev=>ev.httpStatus>=400&&ev.response);
   const bodyFields=e.parameters.filter(p=>['body','form','file'].includes(p.in));
@@ -33,7 +34,7 @@ function renderDetail(){
   const table=fields=>`<div class="table-wrap"><table class="data-table"><thead><tr><th>Parameter</th><th>Location</th><th>Example</th></tr></thead><tbody>${fields.map(p=>`<tr><td><code>${esc(p.name)}</code>${p.required===true?' <small class="muted">required</small>':''}</td><td>${esc(p.in)}</td><td><code>${esc(p.example||'Your value')}</code></td></tr>`).join('')}</tbody></table></div>`;
   detail.innerHTML=`<div class="eyebrow"><a href="/docs">Reference</a> / ${esc(e.category)}</div>
   <div class="detail-head"><div><h2>${esc(e.title)}</h2><code class="detail-path">${esc(e.path)}</code></div><a class="button button-primary button-small" href="${endpointLink('playground',e.path)}">Try it ${icon('arrow-right')}</a></div>
-   <div class="detail-meta"><span class="method">${esc(e.methods.join(' / ')||'Method unconfirmed')}</span>${renderBadge(status.state)}<small class="muted">Catalog checked ${esc(formatTime(status.checkedAt))}</small></div>
+   <div class="detail-meta"><span class="method">${esc(e.methods.join(' / ')||'Method unconfirmed')}</span>${renderBadge(status.state)}<small class="muted">${esc(checkedLabel)}</small></div>
   ${status.state!=='online'?`<p class="notice">${esc(status.note)}</p>`:''}
   <div class="detail-section"><div class="section-head"><h3>Request URL</h3><button class="icon-button" data-copy="url" aria-label="Copy complete URL">${icon('copy')}</button></div><code class="request-url standalone-url">${esc(sample.url)}</code></div>
   ${queryFields.length?`<div class="detail-section"><h3>Parameters</h3>${table(queryFields)}</div>`:''}
@@ -42,7 +43,7 @@ function renderDetail(){
     const request=exampleRequest(e,method);
     return `<div class="example-method"><div class="section-head"><span class="method">${esc(method)}</span><button class="button button-small button-ghost" data-copy-method="${esc(method)}">${icon('copy')} Copy</button></div><pre class="code-block">${esc(generateCode(request,'cURL'))}</pre>${request.body?`<details><summary>JSON body</summary><pre class="code-block">${highlight(request.body,true)}</pre></details>`:''}</div>`;
   }).join('')}<a class="text-link" href="${endpointLink('playground',e.path)}">More languages in the playground ${icon('arrow-right')}</a></div>
-  <details class="detail-section"><summary>Response example ${latest?.httpStatus?'· HTTP '+latest.httpStatus:''}</summary>${latest?.response?`<pre class="code-block">${highlight(latest.response,/json/.test(latest.contentType))}</pre>`:`<p class="muted">${esc(latest?.contentType||'No response received')}. Open the playground to inspect a live response.</p>`}<small class="muted">Checked ${esc(formatTime(latest?.checkedAt))}. Examples may be truncated.</small></details>
+  <details class="detail-section"><summary>Response example ${latest?.httpStatus?'· HTTP '+latest.httpStatus:''}</summary>${latest?.response?`<pre class="code-block">${highlight(latest.response,/json/.test(latest.contentType))}</pre>`:`<p class="muted">${e.sourceAudit?'No live response sample is available. This route was reviewed against the API directory and handler, but it has not been tested against the deployed service.':'No response sample is recorded. Open the playground to inspect a live response.'}</p>`}<small class="muted">${latest?.checkedAt?`Checked ${esc(formatTime(latest.checkedAt))}.`:`${e.sourceAudit?'Source reviewed '+esc(e.sourceAudit.auditedAt)+'. No live check recorded.':'No check recorded.'}`} Examples may be truncated.</small></details>
   ${error?`<details class="detail-section"><summary>Error example · HTTP ${error.httpStatus}</summary><pre class="code-block">${highlight(error.response,/json/.test(error.contentType))}</pre></details>`:''}
    <a class="button button-ghost button-small" href="/status">View scheduled status</a>`;
   detail.querySelectorAll('[data-copy],[data-copy-method]').forEach(button=>button.addEventListener('click',async()=>{

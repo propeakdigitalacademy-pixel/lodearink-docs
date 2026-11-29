@@ -203,6 +203,15 @@ def discover(path, category, listed):
 
 
 def main():
+    catalog_path = ROOT / "data/catalog.json"
+    if catalog_path.exists():
+        existing = json.loads(catalog_path.read_text())
+        if any(endpoint.get("sourceAudit") for endpoint in existing.get("endpoints", [])):
+            raise SystemExit(
+                "Full live discovery is disabled for this source-audited catalog because it "
+                "would probe side-effecting routes and replace the current inventory. "
+                "Use scripts/update_catalog.py; source-only routes are skipped unless explicitly enabled."
+            )
     brief = (ROOT / "attached_assets/lodearink-docs-prompt_1795708058301.md").read_text()
     inventory = {}
     category = "General and Search"

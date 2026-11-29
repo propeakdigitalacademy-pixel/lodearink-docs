@@ -2862,6 +2862,3246 @@
           }
         }
       }
+    },
+    {
+      "path": "/1transcribe/get",
+      "service": "1Transcribe",
+      "category": "Audio & Music",
+      "sourceOnly": true,
+      "sourceGroup": "one_transcribe",
+      "requests": {
+        "GET": {
+          "query": {}
+        },
+        "POST": {
+          "query": {},
+          "payloadType": "json",
+          "body": {}
+        }
+      }
+    },
+    {
+      "path": "/1transcribe/health",
+      "service": "1Transcribe",
+      "category": "Audio & Music",
+      "sourceOnly": true,
+      "sourceGroup": "one_transcribe",
+      "requests": {
+        "GET": {
+          "query": {}
+        }
+      }
+    },
+    {
+      "path": "/1transcribe/list",
+      "service": "1Transcribe",
+      "category": "Audio & Music",
+      "sourceOnly": true,
+      "sourceGroup": "one_transcribe",
+      "requests": {
+        "GET": {
+          "query": {}
+        },
+        "POST": {
+          "query": {},
+          "payloadType": "json",
+          "body": {}
+        }
+      }
+    },
+    {
+      "path": "/1transcribe/transcribe",
+      "service": "1Transcribe",
+      "category": "Audio & Music",
+      "sourceOnly": true,
+      "sourceGroup": "one_transcribe",
+      "requests": {
+        "GET": {
+          "query": {}
+        },
+        "POST": {
+          "query": {},
+          "payloadType": "json",
+          "body": {}
+        }
+      }
+    },
+    {
+      "path": "/transcribe/get",
+      "service": "AnyTranscribe",
+      "category": "Audio & Music",
+      "sourceOnly": true,
+      "sourceGroup": "any_transcribe",
+      "requests": {
+        "GET": {
+          "query": {
+            "id": ""
+          }
+        },
+        "POST": {
+          "query": {},
+          "payloadType": "json",
+          "body": {
+            "id": "transcript-id-from-transcribe"
+          }
+        }
+      }
+    },
+    {
+      "path": "/transcribe/health",
+      "service": "AnyTranscribe",
+      "category": "Audio & Music",
+      "sourceOnly": true,
+      "sourceGroup": "any_transcribe",
+      "requests": {
+        "GET": {
+          "query": {}
+        }
+      }
+    },
+    {
+      "path": "/transcribe/list",
+      "service": "AnyTranscribe",
+      "category": "Audio & Music",
+      "sourceOnly": true,
+      "sourceGroup": "any_transcribe",
+      "requests": {
+        "GET": {
+          "query": {
+            "nextCursor": ""
+          }
+        },
+        "POST": {
+          "query": {},
+          "payloadType": "json",
+          "body": {
+            "nextCursor": "cursor-from-list-response"
+          }
+        }
+      }
+    },
+    {
+      "path": "/transcribe/transcribe",
+      "service": "AnyTranscribe",
+      "category": "Audio & Music",
+      "sourceOnly": true,
+      "sourceGroup": "any_transcribe",
+      "requests": {
+        "GET": {
+          "query": {
+            "audio": "",
+            "url": "",
+            "language": ""
+          }
+        },
+        "POST": {
+          "query": {},
+          "payloadType": "json",
+          "body": {
+            "url": "https://example.com/audio.mp3",
+            "language": "en"
+          }
+        }
+      }
+    },
+    {
+      "path": "/joox/download",
+      "service": "JOOX",
+      "category": "Audio & Music",
+      "sourceOnly": true,
+      "sourceGroup": "joox",
+      "requests": {
+        "GET": {
+          "query": {
+            "id": "",
+            "region": ""
+          }
+        },
+        "POST": {
+          "query": {},
+          "payloadType": "json",
+          "body": {
+            "id": "track-id-from-search",
+            "region": "id"
+          }
+        }
+      }
+    },
+    {
+      "path": "/joox/health",
+      "service": "JOOX",
+      "category": "Audio & Music",
+      "sourceOnly": true,
+      "sourceGroup": "joox",
+      "requests": {
+        "GET": {
+          "query": {}
+        },
+        "POST": {
+          "query": {},
+          "payloadType": "json",
+          "body": {}
+        }
+      }
+    },
+    {
+      "path": "/joox/info",
+      "service": "JOOX",
+      "category": "Audio & Music",
+      "sourceOnly": true,
+      "sourceGroup": "joox",
+      "requests": {
+        "GET": {
+          "query": {
+            "id": "",
+            "region": ""
+          }
+        },
+        "POST": {
+          "query": {},
+          "payloadType": "json",
+          "body": {
+            "id": "track-id-from-search",
+            "region": "id"
+          }
+        }
+      }
+    },
+    {
+      "path": "/joox/lyrics",
+      "service": "JOOX",
+      "category": "Audio & Music",
+      "sourceOnly": true,
+      "sourceGroup": "joox",
+      "requests": {
+        "GET": {
+          "query": {
+            "id": "",
+            "region": ""
+          }
+        },
+        "POST": {
+          "query": {},
+          "payloadType": "json",
+          "body": {
+            "id": "track-id-from-search",
+            "region": "id"
+          }
+        }
+      }
+    },
+    {
+      "path": "/joox/search",
+      "service": "JOOX",
+      "category": "Audio & Music",
+      "sourceOnly": true,
+      "sourceGroup": "joox",
+      "requests": {
+        "GET": {
+          "query": {
+            "q": "",
+            "region": ""
+          }
+        },
+        "POST": {
+          "query": {},
+          "payloadType": "json",
+          "body": {
+            "q": "Coldplay",
+            "region": "id"
+          }
+        }
+      }
+    },
+    {
+      "path": "/joox/stream",
+      "service": "JOOX",
+      "category": "Audio & Music",
+      "sourceOnly": true,
+      "sourceGroup": "joox",
+      "requests": {
+        "GET": {
+          "query": {
+            "id": "",
+            "region": ""
+          }
+        },
+        "POST": {
+          "query": {},
+          "payloadType": "json",
+          "body": {
+            "id": "track-id-from-search",
+            "region": "id"
+          }
+        }
+      }
+    },
+    {
+      "path": "/joox/url",
+      "service": "JOOX",
+      "category": "Audio & Music",
+      "sourceOnly": true,
+      "sourceGroup": "joox",
+      "requests": {
+        "GET": {
+          "query": {
+            "id": "",
+            "region": ""
+          }
+        },
+        "POST": {
+          "query": {},
+          "payloadType": "json",
+          "body": {
+            "id": "track-id-from-search",
+            "region": "id"
+          }
+        }
+      }
+    },
+    {
+      "path": "/musicai/generate",
+      "service": "Music AI",
+      "category": "Audio & Music",
+      "sourceOnly": true,
+      "sourceGroup": "music_ai",
+      "requests": {
+        "GET": {
+          "query": {
+            "prompt": "",
+            "lyrics": "",
+            "title": "",
+            "style": "",
+            "genre": "",
+            "mood": "",
+            "language": ""
+          }
+        },
+        "POST": {
+          "query": {},
+          "payloadType": "json",
+          "body": {
+            "prompt": "Afrobeat song about a rainy night in Lagos",
+            "style": "Afrobeat",
+            "language": "en"
+          }
+        }
+      }
+    },
+    {
+      "path": "/musicai/health",
+      "service": "Music AI",
+      "category": "Audio & Music",
+      "sourceOnly": true,
+      "sourceGroup": "music_ai",
+      "requests": {
+        "GET": {
+          "query": {}
+        },
+        "POST": {
+          "query": {},
+          "payloadType": "json",
+          "body": {}
+        }
+      }
+    },
+    {
+      "path": "/musicai/lyrics",
+      "service": "Music AI",
+      "category": "Audio & Music",
+      "sourceOnly": true,
+      "sourceGroup": "music_ai",
+      "requests": {
+        "GET": {
+          "query": {
+            "prompt": "",
+            "style": "",
+            "language": ""
+          }
+        },
+        "POST": {
+          "query": {},
+          "payloadType": "json",
+          "body": {
+            "prompt": "A hopeful song about a long journey home",
+            "style": "Afrobeat",
+            "language": "en"
+          }
+        }
+      }
+    },
+    {
+      "path": "/musicai/voices",
+      "service": "Music AI",
+      "category": "Audio & Music",
+      "sourceOnly": true,
+      "sourceGroup": "music_ai",
+      "requests": {
+        "GET": {
+          "query": {}
+        }
+      }
+    },
+    {
+      "path": "/soundcloud/download",
+      "service": "SoundCloud",
+      "category": "Audio & Music",
+      "sourceOnly": true,
+      "sourceGroup": "soundcloud",
+      "requests": {
+        "GET": {
+          "query": {
+            "url": ""
+          }
+        },
+        "POST": {
+          "query": {},
+          "payloadType": "json",
+          "body": {
+            "url": "https://soundcloud.com/artist/track"
+          }
+        }
+      }
+    },
+    {
+      "path": "/soundcloud/health",
+      "service": "SoundCloud",
+      "category": "Audio & Music",
+      "sourceOnly": true,
+      "sourceGroup": "soundcloud",
+      "requests": {
+        "GET": {
+          "query": {}
+        }
+      }
+    },
+    {
+      "path": "/soundcloud/info",
+      "service": "SoundCloud",
+      "category": "Audio & Music",
+      "sourceOnly": true,
+      "sourceGroup": "soundcloud",
+      "requests": {
+        "GET": {
+          "query": {
+            "url": ""
+          }
+        },
+        "POST": {
+          "query": {},
+          "payloadType": "json",
+          "body": {
+            "url": "https://soundcloud.com/artist/track"
+          }
+        }
+      }
+    },
+    {
+      "path": "/spotsearch/ask",
+      "service": "Spotify Search",
+      "category": "Audio & Music",
+      "sourceOnly": true,
+      "sourceGroup": "spotify_search",
+      "requests": {
+        "GET": {
+          "query": {
+            "q": ""
+          }
+        }
+      }
+    },
+    {
+      "path": "/spotsearch/say",
+      "service": "Spotify Search",
+      "category": "Audio & Music",
+      "sourceOnly": true,
+      "sourceGroup": "spotify_search",
+      "requests": {
+        "GET": {
+          "query": {
+            "q": ""
+          }
+        }
+      }
+    },
+    {
+      "path": "/vocalremover/health",
+      "service": "Vocal Remover",
+      "category": "Audio & Music",
+      "sourceOnly": true,
+      "sourceGroup": "vocal_remover",
+      "requests": {
+        "GET": {
+          "query": {}
+        }
+      }
+    },
+    {
+      "path": "/vocalremover/separate",
+      "service": "Vocal Remover",
+      "category": "Audio & Music",
+      "sourceOnly": true,
+      "sourceGroup": "vocal_remover",
+      "requests": {
+        "GET": {
+          "query": {
+            "audio": "",
+            "url": ""
+          }
+        },
+        "POST": {
+          "query": {},
+          "payloadType": "json",
+          "body": {
+            "url": "https://example.com/audio.mp3"
+          }
+        }
+      }
+    },
+    {
+      "path": "/placeholder/albums",
+      "service": "JSONPlaceholder",
+      "category": "Developer Tools",
+      "sourceOnly": true,
+      "sourceGroup": "placeholder",
+      "requests": {
+        "GET": {
+          "query": {
+            "limit": ""
+          }
+        }
+      }
+    },
+    {
+      "path": "/placeholder/comments",
+      "service": "JSONPlaceholder",
+      "category": "Developer Tools",
+      "sourceOnly": true,
+      "sourceGroup": "placeholder",
+      "requests": {
+        "GET": {
+          "query": {
+            "postId": "",
+            "limit": ""
+          }
+        }
+      }
+    },
+    {
+      "path": "/placeholder/photos",
+      "service": "JSONPlaceholder",
+      "category": "Developer Tools",
+      "sourceOnly": true,
+      "sourceGroup": "placeholder",
+      "requests": {
+        "GET": {
+          "query": {
+            "limit": ""
+          }
+        }
+      }
+    },
+    {
+      "path": "/placeholder/post",
+      "service": "JSONPlaceholder",
+      "category": "Developer Tools",
+      "sourceOnly": true,
+      "sourceGroup": "placeholder",
+      "requests": {
+        "GET": {
+          "query": {
+            "id": ""
+          }
+        }
+      }
+    },
+    {
+      "path": "/placeholder/posts",
+      "service": "JSONPlaceholder",
+      "category": "Developer Tools",
+      "sourceOnly": true,
+      "sourceGroup": "placeholder",
+      "requests": {
+        "GET": {
+          "query": {
+            "limit": ""
+          }
+        }
+      }
+    },
+    {
+      "path": "/placeholder/posts-by-user",
+      "service": "JSONPlaceholder",
+      "category": "Developer Tools",
+      "sourceOnly": true,
+      "sourceGroup": "placeholder",
+      "requests": {
+        "GET": {
+          "query": {
+            "userId": ""
+          }
+        }
+      }
+    },
+    {
+      "path": "/placeholder/todos",
+      "service": "JSONPlaceholder",
+      "category": "Developer Tools",
+      "sourceOnly": true,
+      "sourceGroup": "placeholder",
+      "requests": {
+        "GET": {
+          "query": {
+            "userId": "",
+            "limit": ""
+          }
+        }
+      }
+    },
+    {
+      "path": "/placeholder/user",
+      "service": "JSONPlaceholder",
+      "category": "Developer Tools",
+      "sourceOnly": true,
+      "sourceGroup": "placeholder",
+      "requests": {
+        "GET": {
+          "query": {
+            "id": ""
+          }
+        }
+      }
+    },
+    {
+      "path": "/placeholder/users",
+      "service": "JSONPlaceholder",
+      "category": "Developer Tools",
+      "sourceOnly": true,
+      "sourceGroup": "placeholder",
+      "requests": {
+        "GET": {
+          "query": {}
+        }
+      }
+    },
+    {
+      "path": "/imdb/health",
+      "service": "IMDb",
+      "category": "Entertainment",
+      "sourceOnly": true,
+      "sourceGroup": "imdb",
+      "requests": {
+        "GET": {
+          "query": {}
+        }
+      }
+    },
+    {
+      "path": "/imdb/search",
+      "service": "IMDb",
+      "category": "Entertainment",
+      "sourceOnly": true,
+      "sourceGroup": "imdb",
+      "requests": {
+        "GET": {
+          "query": {
+            "q": "",
+            "limit": ""
+          }
+        }
+      }
+    },
+    {
+      "path": "/imdb/title",
+      "service": "IMDb",
+      "category": "Entertainment",
+      "sourceOnly": true,
+      "sourceGroup": "imdb",
+      "requests": {
+        "GET": {
+          "query": {
+            "id": ""
+          }
+        }
+      }
+    },
+    {
+      "path": "/manga/chapters",
+      "service": "MangaDex",
+      "category": "Entertainment",
+      "sourceOnly": true,
+      "sourceGroup": "manga",
+      "requests": {
+        "GET": {
+          "query": {
+            "id": "",
+            "language": "",
+            "limit": "",
+            "offset": ""
+          }
+        }
+      }
+    },
+    {
+      "path": "/manga/health",
+      "service": "MangaDex",
+      "category": "Entertainment",
+      "sourceOnly": true,
+      "sourceGroup": "manga",
+      "requests": {
+        "GET": {
+          "query": {}
+        }
+      }
+    },
+    {
+      "path": "/manga/info",
+      "service": "MangaDex",
+      "category": "Entertainment",
+      "sourceOnly": true,
+      "sourceGroup": "manga",
+      "requests": {
+        "GET": {
+          "query": {
+            "id": ""
+          }
+        }
+      }
+    },
+    {
+      "path": "/manga/pages",
+      "service": "MangaDex",
+      "category": "Entertainment",
+      "sourceOnly": true,
+      "sourceGroup": "manga",
+      "requests": {
+        "GET": {
+          "query": {
+            "chapter_id": ""
+          }
+        }
+      }
+    },
+    {
+      "path": "/manga/search",
+      "service": "MangaDex",
+      "category": "Entertainment",
+      "sourceOnly": true,
+      "sourceGroup": "manga",
+      "requests": {
+        "GET": {
+          "query": {
+            "q": "",
+            "limit": "",
+            "offset": ""
+          }
+        }
+      }
+    },
+    {
+      "path": "/movie/scenes.json",
+      "service": "Movie Search",
+      "category": "Entertainment",
+      "sourceOnly": true,
+      "sourceGroup": "movie",
+      "requests": {
+        "GET": {
+          "query": {
+            "q": "",
+            "count": ""
+          }
+        }
+      }
+    },
+    {
+      "path": "/webtoon/daily",
+      "service": "Webtoon",
+      "category": "Entertainment",
+      "sourceOnly": true,
+      "sourceGroup": "webtoon",
+      "requests": {
+        "GET": {
+          "query": {
+            "weekday": "",
+            "lang": ""
+          }
+        },
+        "POST": {
+          "query": {},
+          "payloadType": "json",
+          "body": {
+            "weekday": "MON",
+            "lang": "en"
+          }
+        }
+      }
+    },
+    {
+      "path": "/webtoon/detail",
+      "service": "Webtoon",
+      "category": "Entertainment",
+      "sourceOnly": true,
+      "sourceGroup": "webtoon",
+      "requests": {
+        "GET": {
+          "query": {
+            "id": "",
+            "lang": ""
+          }
+        },
+        "POST": {
+          "query": {},
+          "payloadType": "json",
+          "body": {
+            "id": "123456789",
+            "lang": "en"
+          }
+        }
+      }
+    },
+    {
+      "path": "/webtoon/episode",
+      "service": "Webtoon",
+      "category": "Entertainment",
+      "sourceOnly": true,
+      "sourceGroup": "webtoon",
+      "requests": {
+        "GET": {
+          "query": {
+            "id": "",
+            "episode_no": "",
+            "lang": ""
+          }
+        },
+        "POST": {
+          "query": {},
+          "payloadType": "json",
+          "body": {
+            "id": "123456789",
+            "episode_no": "1",
+            "lang": "en"
+          }
+        }
+      }
+    },
+    {
+      "path": "/webtoon/episodes",
+      "service": "Webtoon",
+      "category": "Entertainment",
+      "sourceOnly": true,
+      "sourceGroup": "webtoon",
+      "requests": {
+        "GET": {
+          "query": {
+            "id": "",
+            "lang": "",
+            "offset": "",
+            "limit": "",
+            "ordering": ""
+          }
+        },
+        "POST": {
+          "query": {},
+          "payloadType": "json",
+          "body": {
+            "id": "123456789",
+            "lang": "en",
+            "offset": "0",
+            "limit": "10",
+            "ordering": "LATEST"
+          }
+        }
+      }
+    },
+    {
+      "path": "/webtoon/health",
+      "service": "Webtoon",
+      "category": "Entertainment",
+      "sourceOnly": true,
+      "sourceGroup": "webtoon",
+      "requests": {
+        "GET": {
+          "query": {}
+        },
+        "POST": {
+          "query": {},
+          "payloadType": "json",
+          "body": {}
+        }
+      }
+    },
+    {
+      "path": "/webtoon/image",
+      "service": "Webtoon",
+      "category": "Entertainment",
+      "sourceOnly": true,
+      "sourceGroup": "webtoon",
+      "requests": {
+        "GET": {
+          "query": {
+            "url": ""
+          }
+        },
+        "POST": {
+          "query": {},
+          "payloadType": "json",
+          "body": {
+            "url": "https://www.youtube.com/watch?v=Wi-HjAXdKoA"
+          }
+        }
+      }
+    },
+    {
+      "path": "/webtoon/search",
+      "service": "Webtoon",
+      "category": "Entertainment",
+      "sourceOnly": true,
+      "sourceGroup": "webtoon",
+      "requests": {
+        "GET": {
+          "query": {
+            "q": "",
+            "lang": "",
+            "page": "",
+            "limit": ""
+          }
+        },
+        "POST": {
+          "query": {},
+          "payloadType": "json",
+          "body": {
+            "q": "Solo Leveling",
+            "lang": "en",
+            "page": "1",
+            "limit": "10"
+          }
+        }
+      }
+    },
+    {
+      "path": "/aiartgen/claim",
+      "service": "AIArtGen",
+      "category": "Image AI",
+      "sourceOnly": true,
+      "sourceGroup": "aiartgen",
+      "requests": {
+        "GET": {
+          "query": {}
+        },
+        "POST": {
+          "query": {},
+          "payloadType": "json",
+          "body": {}
+        }
+      }
+    },
+    {
+      "path": "/aiartgen/config",
+      "service": "AIArtGen",
+      "category": "Image AI",
+      "sourceOnly": true,
+      "sourceGroup": "aiartgen",
+      "requests": {
+        "GET": {
+          "query": {}
+        },
+        "POST": {
+          "query": {},
+          "payloadType": "json",
+          "body": {}
+        }
+      }
+    },
+    {
+      "path": "/aiartgen/device",
+      "service": "AIArtGen",
+      "category": "Image AI",
+      "sourceOnly": true,
+      "sourceGroup": "aiartgen",
+      "requests": {
+        "GET": {
+          "query": {}
+        },
+        "POST": {
+          "query": {},
+          "payloadType": "json",
+          "body": {}
+        }
+      }
+    },
+    {
+      "path": "/aiartgen/health",
+      "service": "AIArtGen",
+      "category": "Image AI",
+      "sourceOnly": true,
+      "sourceGroup": "aiartgen",
+      "requests": {
+        "GET": {
+          "query": {}
+        },
+        "POST": {
+          "query": {},
+          "payloadType": "json",
+          "body": {}
+        }
+      }
+    },
+    {
+      "path": "/aiartgen/image",
+      "service": "AIArtGen",
+      "category": "Image AI",
+      "sourceOnly": true,
+      "sourceGroup": "aiartgen",
+      "requests": {
+        "GET": {
+          "query": {
+            "prompt": ""
+          }
+        },
+        "POST": {
+          "query": {},
+          "payloadType": "json",
+          "body": {
+            "prompt": "A cinematic night market in Lagos at blue hour"
+          }
+        }
+      }
+    },
+    {
+      "path": "/aiartgen/result",
+      "service": "AIArtGen",
+      "category": "Media Tools",
+      "sourceOnly": true,
+      "sourceGroup": "aiartgen",
+      "requests": {
+        "GET": {
+          "query": {
+            "taskId": "",
+            "type": ""
+          }
+        },
+        "POST": {
+          "query": {},
+          "payloadType": "json",
+          "body": {
+            "taskId": "task-id-from-generation",
+            "type": "image"
+          }
+        }
+      }
+    },
+    {
+      "path": "/aiartgen/status",
+      "service": "AIArtGen",
+      "category": "Media Tools",
+      "sourceOnly": true,
+      "sourceGroup": "aiartgen",
+      "requests": {
+        "GET": {
+          "query": {
+            "taskId": "",
+            "type": ""
+          }
+        },
+        "POST": {
+          "query": {},
+          "payloadType": "json",
+          "body": {
+            "taskId": "task-id-from-generation",
+            "type": "image"
+          }
+        }
+      }
+    },
+    {
+      "path": "/aiartgen/upload",
+      "service": "AIArtGen",
+      "category": "Uploads",
+      "sourceOnly": true,
+      "sourceGroup": "aiartgen",
+      "requests": {
+        "GET": {
+          "query": {
+            "url": ""
+          }
+        },
+        "POST": {
+          "query": {},
+          "payloadType": "json",
+          "body": {
+            "url": "https://i.ibb.co/V07DrJhG/image-1795678603774.jpg"
+          }
+        }
+      }
+    },
+    {
+      "path": "/aiartgen/upscale",
+      "service": "AIArtGen",
+      "category": "Image AI",
+      "sourceOnly": true,
+      "sourceGroup": "aiartgen",
+      "requests": {
+        "GET": {
+          "query": {
+            "imageUrl": ""
+          }
+        },
+        "POST": {
+          "query": {},
+          "payloadType": "json",
+          "body": {
+            "imageUrl": "https://i.ibb.co/V07DrJhG/image-1795678603774.jpg"
+          }
+        }
+      }
+    },
+    {
+      "path": "/chatbot-ai/image-generation",
+      "service": "Chatbot AI",
+      "category": "Image AI",
+      "sourceOnly": true,
+      "sourceGroup": "chatbot_ai",
+      "requests": {
+        "GET": {
+          "query": {
+            "prompt": ""
+          }
+        },
+        "POST": {
+          "query": {},
+          "payloadType": "json",
+          "body": {
+            "prompt": "A cinematic night market in Lagos at blue hour"
+          }
+        }
+      }
+    },
+    {
+      "path": "/chatbot-ai/logo-generation",
+      "service": "Chatbot AI",
+      "category": "Image AI",
+      "sourceOnly": true,
+      "sourceGroup": "chatbot_ai",
+      "requests": {
+        "GET": {
+          "query": {
+            "prompt": ""
+          }
+        },
+        "POST": {
+          "query": {},
+          "payloadType": "json",
+          "body": {
+            "prompt": "A simple black and blue film-club logo"
+          }
+        }
+      }
+    },
+    {
+      "path": "/chatbot-ai/signature-generation",
+      "service": "Chatbot AI",
+      "category": "Image AI",
+      "sourceOnly": true,
+      "sourceGroup": "chatbot_ai",
+      "requests": {
+        "GET": {
+          "query": {
+            "prompt": ""
+          }
+        },
+        "POST": {
+          "query": {},
+          "payloadType": "json",
+          "body": {
+            "prompt": "A flowing signature concept for the name Alex"
+          }
+        }
+      }
+    },
+    {
+      "path": "/chatbot-ai/tattoo-generation",
+      "service": "Chatbot AI",
+      "category": "Image AI",
+      "sourceOnly": true,
+      "sourceGroup": "chatbot_ai",
+      "requests": {
+        "GET": {
+          "query": {
+            "prompt": ""
+          }
+        },
+        "POST": {
+          "query": {},
+          "payloadType": "json",
+          "body": {
+            "prompt": "A small minimalist moon and ocean tattoo"
+          }
+        }
+      }
+    },
+    {
+      "path": "/dezgo/health",
+      "service": "Dezgo Image AI",
+      "category": "Image AI",
+      "sourceOnly": true,
+      "sourceGroup": "dezgo",
+      "requests": {
+        "GET": {
+          "query": {}
+        }
+      }
+    },
+    {
+      "path": "/dezgo/image2image",
+      "service": "Dezgo Image AI",
+      "category": "Image AI",
+      "sourceOnly": true,
+      "sourceGroup": "dezgo",
+      "requests": {
+        "GET": {
+          "query": {
+            "image": "",
+            "prompt": "",
+            "model": "",
+            "strength": ""
+          }
+        },
+        "POST": {
+          "query": {},
+          "payloadType": "json",
+          "body": {
+            "image": "https://i.ibb.co/V07DrJhG/image-1795678603774.jpg",
+            "prompt": "Add a warm sunset glow",
+            "model": "stablediffusion_1_5"
+          }
+        }
+      }
+    },
+    {
+      "path": "/dezgo/models",
+      "service": "Dezgo Image AI",
+      "category": "Image AI",
+      "sourceOnly": true,
+      "sourceGroup": "dezgo",
+      "requests": {
+        "GET": {
+          "query": {
+            "function": ""
+          }
+        }
+      }
+    },
+    {
+      "path": "/dezgo/text2image",
+      "service": "Dezgo Image AI",
+      "category": "Image AI",
+      "sourceOnly": true,
+      "sourceGroup": "dezgo",
+      "requests": {
+        "GET": {
+          "query": {
+            "prompt": "",
+            "model": "",
+            "negative_prompt": ""
+          }
+        },
+        "POST": {
+          "query": {},
+          "payloadType": "json",
+          "body": {
+            "prompt": "A cinematic night market in Lagos at blue hour",
+            "model": "stablediffusion_1_5"
+          }
+        }
+      }
+    },
+    {
+      "path": "/image/flux-dev/generate",
+      "service": "Image Generation",
+      "category": "Image AI",
+      "sourceOnly": true,
+      "sourceGroup": "image_gen",
+      "requests": {
+        "GET": {
+          "query": {
+            "prompt": "",
+            "ratio": ""
+          }
+        },
+        "POST": {
+          "query": {},
+          "payloadType": "json",
+          "body": {
+            "prompt": "A cinematic night market in Lagos at blue hour",
+            "ratio": "16:9"
+          }
+        }
+      }
+    },
+    {
+      "path": "/image/flux-dev/status",
+      "service": "Image Generation",
+      "category": "Image AI",
+      "sourceOnly": true,
+      "sourceGroup": "image_gen",
+      "requests": {
+        "GET": {
+          "query": {
+            "task_id": ""
+          }
+        }
+      }
+    },
+    {
+      "path": "/image/flux-dev/submit",
+      "service": "Image Generation",
+      "category": "Image AI",
+      "sourceOnly": true,
+      "sourceGroup": "image_gen",
+      "requests": {
+        "GET": {
+          "query": {
+            "prompt": "",
+            "ratio": "",
+            "model": ""
+          }
+        },
+        "POST": {
+          "query": {},
+          "payloadType": "json",
+          "body": {
+            "prompt": "A cinematic night market in Lagos at blue hour",
+            "ratio": "16:9",
+            "model": "stablediffusion_1_5"
+          }
+        }
+      }
+    },
+    {
+      "path": "/image/flux/status",
+      "service": "Image Generation",
+      "category": "Image AI",
+      "sourceOnly": true,
+      "sourceGroup": "image_gen",
+      "requests": {
+        "GET": {
+          "query": {
+            "task_id": ""
+          }
+        }
+      }
+    },
+    {
+      "path": "/image/status",
+      "service": "Image Generation",
+      "category": "Image AI",
+      "sourceOnly": true,
+      "sourceGroup": "image_gen",
+      "requests": {
+        "GET": {
+          "query": {
+            "id": ""
+          }
+        }
+      }
+    },
+    {
+      "path": "/image/z-image-turbo/generate",
+      "service": "Image Generation",
+      "category": "Image AI",
+      "sourceOnly": true,
+      "sourceGroup": "image_gen",
+      "requests": {
+        "GET": {
+          "query": {
+            "prompt": "",
+            "ratio": ""
+          }
+        },
+        "POST": {
+          "query": {},
+          "payloadType": "json",
+          "body": {
+            "prompt": "A cinematic night market in Lagos at blue hour",
+            "ratio": "16:9"
+          }
+        }
+      }
+    },
+    {
+      "path": "/image/z-image-turbo/status",
+      "service": "Image Generation",
+      "category": "Image AI",
+      "sourceOnly": true,
+      "sourceGroup": "image_gen",
+      "requests": {
+        "GET": {
+          "query": {
+            "task_id": ""
+          }
+        }
+      }
+    },
+    {
+      "path": "/image/z-image-turbo/submit",
+      "service": "Image Generation",
+      "category": "Image AI",
+      "sourceOnly": true,
+      "sourceGroup": "image_gen",
+      "requests": {
+        "GET": {
+          "query": {
+            "prompt": "",
+            "ratio": ""
+          }
+        },
+        "POST": {
+          "query": {},
+          "payloadType": "json",
+          "body": {
+            "prompt": "A cinematic night market in Lagos at blue hour",
+            "ratio": "16:9"
+          }
+        }
+      }
+    },
+    {
+      "path": "/image/z-turbo/status",
+      "service": "Image Generation",
+      "category": "Image AI",
+      "sourceOnly": true,
+      "sourceGroup": "image_gen",
+      "requests": {
+        "GET": {
+          "query": {
+            "task_id": ""
+          }
+        }
+      }
+    },
+    {
+      "path": "/nanobanana",
+      "service": "NanoBanana",
+      "category": "Image AI",
+      "sourceOnly": true,
+      "sourceGroup": "nanobanana",
+      "requests": {
+        "GET": {
+          "query": {}
+        }
+      }
+    },
+    {
+      "path": "/nanobanana/generate",
+      "service": "NanoBanana",
+      "category": "Image AI",
+      "sourceOnly": true,
+      "sourceGroup": "nanobanana",
+      "requests": {
+        "GET": {
+          "query": {
+            "prompt": ""
+          }
+        },
+        "POST": {
+          "query": {},
+          "payloadType": "json",
+          "body": {
+            "prompt": "A cinematic night market in Lagos at blue hour"
+          }
+        }
+      }
+    },
+    {
+      "path": "/nanobanana/health",
+      "service": "NanoBanana",
+      "category": "Image AI",
+      "sourceOnly": true,
+      "sourceGroup": "nanobanana",
+      "requests": {
+        "GET": {
+          "query": {}
+        }
+      }
+    },
+    {
+      "path": "/nanobanana/image-to-image",
+      "service": "NanoBanana",
+      "category": "Image AI",
+      "sourceOnly": true,
+      "sourceGroup": "nanobanana",
+      "requests": {
+        "GET": {
+          "query": {
+            "image": "",
+            "prompt": ""
+          }
+        },
+        "POST": {
+          "query": {},
+          "payloadType": "json",
+          "body": {
+            "image": "https://i.ibb.co/V07DrJhG/image-1795678603774.jpg",
+            "prompt": "Add a warm sunset glow"
+          }
+        }
+      }
+    },
+    {
+      "path": "/nanobanana/styles",
+      "service": "NanoBanana",
+      "category": "Image AI",
+      "sourceOnly": true,
+      "sourceGroup": "nanobanana",
+      "requests": {
+        "GET": {
+          "query": {}
+        }
+      }
+    },
+    {
+      "path": "/phota/generate",
+      "service": "Phota Lite",
+      "category": "Image AI",
+      "sourceOnly": true,
+      "sourceGroup": "phota_lite",
+      "requests": {
+        "GET": {
+          "query": {
+            "image": ""
+          }
+        },
+        "POST": {
+          "query": {},
+          "payloadType": "json",
+          "body": {
+            "image": "https://i.ibb.co/V07DrJhG/image-1795678603774.jpg"
+          }
+        }
+      }
+    },
+    {
+      "path": "/phota/health",
+      "service": "Phota Lite",
+      "category": "Image AI",
+      "sourceOnly": true,
+      "sourceGroup": "phota_lite",
+      "requests": {
+        "GET": {
+          "query": {}
+        },
+        "POST": {
+          "query": {},
+          "payloadType": "json",
+          "body": {}
+        }
+      }
+    },
+    {
+      "path": "/phota/status",
+      "service": "Phota Lite",
+      "category": "Image AI",
+      "sourceOnly": true,
+      "sourceGroup": "phota_lite",
+      "requests": {
+        "GET": {
+          "query": {
+            "job_id": "",
+            "deviceId": ""
+          }
+        },
+        "POST": {
+          "query": {},
+          "payloadType": "json",
+          "body": {
+            "job_id": "job-id-from-generation",
+            "deviceId": "managed-by-api"
+          }
+        }
+      }
+    },
+    {
+      "path": "/phota/templates",
+      "service": "Phota Lite",
+      "category": "Image AI",
+      "sourceOnly": true,
+      "sourceGroup": "phota_lite",
+      "requests": {
+        "GET": {
+          "query": {
+            "app": ""
+          }
+        },
+        "POST": {
+          "query": {},
+          "payloadType": "json",
+          "body": {
+            "app": "mivilite"
+          }
+        }
+      }
+    },
+    {
+      "path": "/phota/upload",
+      "service": "Phota Lite",
+      "category": "Image AI",
+      "sourceOnly": true,
+      "sourceGroup": "phota_lite",
+      "requests": {
+        "GET": {
+          "query": {
+            "image": ""
+          }
+        },
+        "POST": {
+          "query": {},
+          "payloadType": "json",
+          "body": {
+            "image": "https://i.ibb.co/V07DrJhG/image-1795678603774.jpg"
+          }
+        }
+      }
+    },
+    {
+      "path": "/photoflux/edit",
+      "service": "PhotoFlux",
+      "category": "Image AI",
+      "sourceOnly": true,
+      "sourceGroup": "photoflux",
+      "requests": {
+        "GET": {
+          "query": {
+            "image": "",
+            "prompt": ""
+          }
+        },
+        "POST": {
+          "query": {},
+          "payloadType": "json",
+          "body": {
+            "image": "https://i.ibb.co/V07DrJhG/image-1795678603774.jpg",
+            "prompt": "Give the scene a warm sunset color grade"
+          }
+        }
+      }
+    },
+    {
+      "path": "/photoflux/health",
+      "service": "PhotoFlux",
+      "category": "Image AI",
+      "sourceOnly": true,
+      "sourceGroup": "photoflux",
+      "requests": {
+        "GET": {
+          "query": {}
+        },
+        "POST": {
+          "query": {},
+          "payloadType": "json",
+          "body": {}
+        }
+      }
+    },
+    {
+      "path": "/photoflux/image",
+      "service": "PhotoFlux",
+      "category": "Image AI",
+      "sourceOnly": true,
+      "sourceGroup": "photoflux",
+      "requests": {
+        "GET": {
+          "query": {
+            "prompt": "",
+            "aspectRatio": ""
+          }
+        },
+        "POST": {
+          "query": {},
+          "payloadType": "json",
+          "body": {
+            "prompt": "A cinematic night market in Lagos at blue hour",
+            "aspectRatio": "1:1"
+          }
+        }
+      }
+    },
+    {
+      "path": "/photoflux/image/generate",
+      "service": "PhotoFlux",
+      "category": "Image AI",
+      "sourceOnly": true,
+      "sourceGroup": "photoflux",
+      "requests": {
+        "GET": {
+          "query": {
+            "prompt": "",
+            "aspectRatio": ""
+          }
+        },
+        "POST": {
+          "query": {},
+          "payloadType": "json",
+          "body": {
+            "prompt": "A cinematic night market in Lagos at blue hour",
+            "aspectRatio": "1:1"
+          }
+        }
+      }
+    },
+    {
+      "path": "/photoflux/image/status",
+      "service": "PhotoFlux",
+      "category": "Image AI",
+      "sourceOnly": true,
+      "sourceGroup": "photoflux",
+      "requests": {
+        "GET": {
+          "query": {
+            "requestId": ""
+          }
+        },
+        "POST": {
+          "query": {},
+          "payloadType": "json",
+          "body": {
+            "requestId": "request-id-from-generation"
+          }
+        }
+      }
+    },
+    {
+      "path": "/photoroom/background",
+      "service": "PhotoRoom",
+      "category": "Image AI",
+      "sourceOnly": true,
+      "sourceGroup": "photoroom",
+      "requests": {
+        "GET": {
+          "query": {
+            "image": "",
+            "prompt": ""
+          }
+        },
+        "POST": {
+          "query": {},
+          "payloadType": "json",
+          "body": {
+            "image": "https://i.ibb.co/V07DrJhG/image-1795678603774.jpg",
+            "prompt": "A soft blue studio backdrop"
+          }
+        }
+      }
+    },
+    {
+      "path": "/photoroom/edit",
+      "service": "PhotoRoom",
+      "category": "Image AI",
+      "sourceOnly": true,
+      "sourceGroup": "photoroom",
+      "requests": {
+        "GET": {
+          "query": {
+            "image": "",
+            "prompt": ""
+          }
+        },
+        "POST": {
+          "query": {},
+          "payloadType": "json",
+          "body": {
+            "image": "https://i.ibb.co/V07DrJhG/image-1795678603774.jpg",
+            "prompt": "Make the lighting warmer"
+          }
+        }
+      }
+    },
+    {
+      "path": "/photoroom/generate",
+      "service": "PhotoRoom",
+      "category": "Image AI",
+      "sourceOnly": true,
+      "sourceGroup": "photoroom",
+      "requests": {
+        "GET": {
+          "query": {
+            "prompt": "",
+            "seed": ""
+          }
+        },
+        "POST": {
+          "query": {},
+          "payloadType": "json",
+          "body": {
+            "prompt": "A studio product photo of a glass perfume bottle",
+            "seed": 42
+          }
+        }
+      }
+    },
+    {
+      "path": "/photoroom/health",
+      "service": "PhotoRoom",
+      "category": "Image AI",
+      "sourceOnly": true,
+      "sourceGroup": "photoroom",
+      "requests": {
+        "GET": {
+          "query": {}
+        }
+      }
+    },
+    {
+      "path": "/photoroom/ironing",
+      "service": "PhotoRoom",
+      "category": "Image AI",
+      "sourceOnly": true,
+      "sourceGroup": "photoroom",
+      "requests": {
+        "GET": {
+          "query": {
+            "image": ""
+          }
+        },
+        "POST": {
+          "query": {},
+          "payloadType": "json",
+          "body": {
+            "image": "https://i.ibb.co/V07DrJhG/image-1795678603774.jpg"
+          }
+        }
+      }
+    },
+    {
+      "path": "/photoroom/mask",
+      "service": "PhotoRoom",
+      "category": "Image AI",
+      "sourceOnly": true,
+      "sourceGroup": "photoroom",
+      "requests": {
+        "GET": {
+          "query": {
+            "image": ""
+          }
+        },
+        "POST": {
+          "query": {},
+          "payloadType": "json",
+          "body": {
+            "image": "https://i.ibb.co/V07DrJhG/image-1795678603774.jpg"
+          }
+        }
+      }
+    },
+    {
+      "path": "/photoroom/shadows",
+      "service": "PhotoRoom",
+      "category": "Image AI",
+      "sourceOnly": true,
+      "sourceGroup": "photoroom",
+      "requests": {
+        "GET": {
+          "query": {
+            "image": ""
+          }
+        },
+        "POST": {
+          "query": {},
+          "payloadType": "json",
+          "body": {
+            "image": "https://i.ibb.co/V07DrJhG/image-1795678603774.jpg"
+          }
+        }
+      }
+    },
+    {
+      "path": "/aiart/artwork",
+      "service": "SeaArt AI",
+      "category": "Image AI",
+      "sourceOnly": true,
+      "sourceGroup": "aiart",
+      "requests": {
+        "GET": {
+          "query": {}
+        }
+      }
+    },
+    {
+      "path": "/aiart/artworks",
+      "service": "SeaArt AI",
+      "category": "Image AI",
+      "sourceOnly": true,
+      "sourceGroup": "aiart",
+      "requests": {
+        "GET": {
+          "query": {}
+        }
+      }
+    },
+    {
+      "path": "/aiart/character-sessions",
+      "service": "SeaArt AI",
+      "category": "Text AI",
+      "sourceOnly": true,
+      "sourceGroup": "aiart",
+      "requests": {
+        "GET": {
+          "query": {}
+        }
+      }
+    },
+    {
+      "path": "/aiart/character-tags",
+      "service": "SeaArt AI",
+      "category": "Text AI",
+      "sourceOnly": true,
+      "sourceGroup": "aiart",
+      "requests": {
+        "GET": {
+          "query": {}
+        }
+      }
+    },
+    {
+      "path": "/aiart/characters",
+      "service": "SeaArt AI",
+      "category": "Image AI",
+      "sourceOnly": true,
+      "sourceGroup": "aiart",
+      "requests": {
+        "GET": {
+          "query": {}
+        }
+      }
+    },
+    {
+      "path": "/aiart/collections",
+      "service": "SeaArt AI",
+      "category": "Image AI",
+      "sourceOnly": true,
+      "sourceGroup": "aiart",
+      "requests": {
+        "GET": {
+          "query": {}
+        }
+      }
+    },
+    {
+      "path": "/aiart/default-models",
+      "service": "SeaArt AI",
+      "category": "Image AI",
+      "sourceOnly": true,
+      "sourceGroup": "aiart",
+      "requests": {
+        "GET": {
+          "query": {}
+        }
+      }
+    },
+    {
+      "path": "/aiart/download-url",
+      "service": "SeaArt AI",
+      "category": "Image AI",
+      "sourceOnly": true,
+      "sourceGroup": "aiart",
+      "requests": {
+        "GET": {
+          "query": {}
+        }
+      }
+    },
+    {
+      "path": "/aiart/estimate",
+      "service": "SeaArt AI",
+      "category": "Image AI",
+      "sourceOnly": true,
+      "sourceGroup": "aiart",
+      "requests": {
+        "GET": {
+          "query": {}
+        }
+      }
+    },
+    {
+      "path": "/aiart/estimate-upscale",
+      "service": "SeaArt AI",
+      "category": "Image AI",
+      "sourceOnly": true,
+      "sourceGroup": "aiart",
+      "requests": {
+        "GET": {
+          "query": {}
+        }
+      }
+    },
+    {
+      "path": "/aiart/face-swap-templates",
+      "service": "SeaArt AI",
+      "category": "Image AI",
+      "sourceOnly": true,
+      "sourceGroup": "aiart",
+      "requests": {
+        "GET": {
+          "query": {}
+        }
+      }
+    },
+    {
+      "path": "/aiart/generate",
+      "service": "SeaArt AI",
+      "category": "Image AI",
+      "sourceOnly": true,
+      "sourceGroup": "aiart",
+      "requests": {
+        "GET": {
+          "query": {}
+        },
+        "POST": {
+          "query": {},
+          "payloadType": "json",
+          "body": {
+            "prompt": "A cinematic night market in Lagos at blue hour",
+            "aspectRatio": "16:9"
+          }
+        }
+      }
+    },
+    {
+      "path": "/aiart/generate-wait",
+      "service": "SeaArt AI",
+      "category": "Image AI",
+      "sourceOnly": true,
+      "sourceGroup": "aiart",
+      "requests": {
+        "GET": {
+          "query": {}
+        },
+        "POST": {
+          "query": {},
+          "payloadType": "json",
+          "body": {
+            "prompt": "A cinematic night market in Lagos at blue hour",
+            "aspectRatio": "16:9"
+          }
+        }
+      }
+    },
+    {
+      "path": "/aiart/generation-config",
+      "service": "SeaArt AI",
+      "category": "Image AI",
+      "sourceOnly": true,
+      "sourceGroup": "aiart",
+      "requests": {
+        "GET": {
+          "query": {}
+        }
+      }
+    },
+    {
+      "path": "/aiart/health",
+      "service": "SeaArt AI",
+      "category": "Image AI",
+      "sourceOnly": true,
+      "sourceGroup": "aiart",
+      "requests": {
+        "GET": {
+          "query": {}
+        }
+      }
+    },
+    {
+      "path": "/aiart/history",
+      "service": "SeaArt AI",
+      "category": "Image AI",
+      "sourceOnly": true,
+      "sourceGroup": "aiart",
+      "requests": {
+        "GET": {
+          "query": {}
+        }
+      }
+    },
+    {
+      "path": "/aiart/hot-search",
+      "service": "SeaArt AI",
+      "category": "Image AI",
+      "sourceOnly": true,
+      "sourceGroup": "aiart",
+      "requests": {
+        "GET": {
+          "query": {}
+        }
+      }
+    },
+    {
+      "path": "/aiart/img2img",
+      "service": "SeaArt AI",
+      "category": "Image AI",
+      "sourceOnly": true,
+      "sourceGroup": "aiart",
+      "requests": {
+        "GET": {
+          "query": {}
+        },
+        "POST": {
+          "query": {},
+          "payloadType": "json",
+          "body": {
+            "prompt": "Add a warm sunset glow",
+            "imageUrls": [
+              "https://i.ibb.co/V07DrJhG/image-1795678603774.jpg"
+            ]
+          }
+        }
+      }
+    },
+    {
+      "path": "/aiart/model-detail",
+      "service": "SeaArt AI",
+      "category": "Image AI",
+      "sourceOnly": true,
+      "sourceGroup": "aiart",
+      "requests": {
+        "GET": {
+          "query": {}
+        }
+      }
+    },
+    {
+      "path": "/aiart/model-square",
+      "service": "SeaArt AI",
+      "category": "Image AI",
+      "sourceOnly": true,
+      "sourceGroup": "aiart",
+      "requests": {
+        "GET": {
+          "query": {}
+        }
+      }
+    },
+    {
+      "path": "/aiart/model-versions",
+      "service": "SeaArt AI",
+      "category": "Image AI",
+      "sourceOnly": true,
+      "sourceGroup": "aiart",
+      "requests": {
+        "GET": {
+          "query": {}
+        }
+      }
+    },
+    {
+      "path": "/aiart/models",
+      "service": "SeaArt AI",
+      "category": "Image AI",
+      "sourceOnly": true,
+      "sourceGroup": "aiart",
+      "requests": {
+        "GET": {
+          "query": {}
+        }
+      }
+    },
+    {
+      "path": "/aiart/progress",
+      "service": "SeaArt AI",
+      "category": "Image AI",
+      "sourceOnly": true,
+      "sourceGroup": "aiart",
+      "requests": {
+        "GET": {
+          "query": {}
+        }
+      }
+    },
+    {
+      "path": "/aiart/search",
+      "service": "SeaArt AI",
+      "category": "Image AI",
+      "sourceOnly": true,
+      "sourceGroup": "aiart",
+      "requests": {
+        "GET": {
+          "query": {}
+        }
+      }
+    },
+    {
+      "path": "/aiart/task",
+      "service": "SeaArt AI",
+      "category": "Image AI",
+      "sourceOnly": true,
+      "sourceGroup": "aiart",
+      "requests": {
+        "GET": {
+          "query": {}
+        }
+      }
+    },
+    {
+      "path": "/aiart/task-config",
+      "service": "SeaArt AI",
+      "category": "Image AI",
+      "sourceOnly": true,
+      "sourceGroup": "aiart",
+      "requests": {
+        "GET": {
+          "query": {}
+        }
+      }
+    },
+    {
+      "path": "/aiart/templates",
+      "service": "SeaArt AI",
+      "category": "Image AI",
+      "sourceOnly": true,
+      "sourceGroup": "aiart",
+      "requests": {
+        "GET": {
+          "query": {}
+        },
+        "POST": {
+          "query": {},
+          "payloadType": "json",
+          "body": {
+            "applyId": "template-id-from-list",
+            "inputs": {}
+          }
+        }
+      }
+    },
+    {
+      "path": "/aiart/tool-config",
+      "service": "SeaArt AI",
+      "category": "Image AI",
+      "sourceOnly": true,
+      "sourceGroup": "aiart",
+      "requests": {
+        "GET": {
+          "query": {}
+        }
+      }
+    },
+    {
+      "path": "/aiart/upscale",
+      "service": "SeaArt AI",
+      "category": "Image AI",
+      "sourceOnly": true,
+      "sourceGroup": "aiart",
+      "requests": {
+        "GET": {
+          "query": {}
+        },
+        "POST": {
+          "query": {},
+          "payloadType": "json",
+          "body": {
+            "imageUrl": "https://i.ibb.co/V07DrJhG/image-1795678603774.jpg",
+            "scale": 2
+          }
+        }
+      }
+    },
+    {
+      "path": "/bg/image",
+      "service": "Background Removal",
+      "category": "Media Tools",
+      "sourceOnly": true,
+      "sourceGroup": "removebg",
+      "requests": {
+        "GET": {
+          "query": {
+            "url": ""
+          }
+        }
+      }
+    },
+    {
+      "path": "/removebgv3/health",
+      "service": "Background Removal",
+      "category": "Media Tools",
+      "sourceOnly": true,
+      "sourceGroup": "removebg",
+      "requests": {
+        "GET": {
+          "query": {}
+        }
+      }
+    },
+    {
+      "path": "/removebgv3/remove",
+      "service": "Background Removal",
+      "category": "Media Tools",
+      "sourceOnly": true,
+      "sourceGroup": "removebg",
+      "requests": {
+        "GET": {
+          "query": {
+            "url": ""
+          }
+        },
+        "POST": {
+          "query": {},
+          "payloadType": "json",
+          "body": {
+            "url": "https://www.youtube.com/watch?v=Wi-HjAXdKoA"
+          }
+        }
+      }
+    },
+    {
+      "path": "/removebgv3/replace",
+      "service": "Background Removal",
+      "category": "Media Tools",
+      "sourceOnly": true,
+      "sourceGroup": "removebg",
+      "requests": {
+        "GET": {
+          "query": {
+            "url": "",
+            "color": ""
+          }
+        },
+        "POST": {
+          "query": {},
+          "payloadType": "json",
+          "body": {
+            "url": "https://www.youtube.com/watch?v=Wi-HjAXdKoA",
+            "color": "FF0000"
+          }
+        }
+      }
+    },
+    {
+      "path": "/removebgv3/sticker",
+      "service": "Background Removal",
+      "category": "Media Tools",
+      "sourceOnly": true,
+      "sourceGroup": "removebg",
+      "requests": {
+        "GET": {
+          "query": {
+            "url": ""
+          }
+        },
+        "POST": {
+          "query": {},
+          "payloadType": "json",
+          "body": {
+            "url": "https://www.youtube.com/watch?v=Wi-HjAXdKoA"
+          }
+        }
+      }
+    },
+    {
+      "path": "/dezgo/remove-bg",
+      "service": "Dezgo Image AI",
+      "category": "Media Tools",
+      "sourceOnly": true,
+      "sourceGroup": "dezgo",
+      "requests": {
+        "GET": {
+          "query": {
+            "image": "",
+            "mode": ""
+          }
+        },
+        "POST": {
+          "query": {},
+          "payloadType": "json",
+          "body": {
+            "image": "https://i.ibb.co/V07DrJhG/image-1795678603774.jpg",
+            "mode": "transparent"
+          }
+        }
+      }
+    },
+    {
+      "path": "/dezgo/upscale",
+      "service": "Dezgo Image AI",
+      "category": "Media Tools",
+      "sourceOnly": true,
+      "sourceGroup": "dezgo",
+      "requests": {
+        "GET": {
+          "query": {
+            "image": "",
+            "model": ""
+          }
+        },
+        "POST": {
+          "query": {},
+          "payloadType": "json",
+          "body": {
+            "image": "https://i.ibb.co/V07DrJhG/image-1795678603774.jpg",
+            "model": "real_esrgan_x2plus"
+          }
+        }
+      }
+    },
+    {
+      "path": "/image/upscale/status",
+      "service": "Image Generation",
+      "category": "Media Tools",
+      "sourceOnly": true,
+      "sourceGroup": "image_gen",
+      "requests": {
+        "GET": {
+          "query": {
+            "task_id": ""
+          }
+        }
+      }
+    },
+    {
+      "path": "/nanobanana/remove-bg",
+      "service": "NanoBanana",
+      "category": "Media Tools",
+      "sourceOnly": true,
+      "sourceGroup": "nanobanana",
+      "requests": {
+        "GET": {
+          "query": {
+            "image": ""
+          }
+        },
+        "POST": {
+          "query": {},
+          "payloadType": "json",
+          "body": {
+            "image": "https://i.ibb.co/V07DrJhG/image-1795678603774.jpg"
+          }
+        }
+      }
+    },
+    {
+      "path": "/nanobanana/upscale",
+      "service": "NanoBanana",
+      "category": "Media Tools",
+      "sourceOnly": true,
+      "sourceGroup": "nanobanana",
+      "requests": {
+        "GET": {
+          "query": {
+            "image": "",
+            "scale": ""
+          }
+        },
+        "POST": {
+          "query": {},
+          "payloadType": "json",
+          "body": {
+            "image": "https://i.ibb.co/V07DrJhG/image-1795678603774.jpg",
+            "scale": 2
+          }
+        }
+      }
+    },
+    {
+      "path": "/photoflux/remove-bg",
+      "service": "PhotoFlux",
+      "category": "Media Tools",
+      "sourceOnly": true,
+      "sourceGroup": "photoflux",
+      "requests": {
+        "GET": {
+          "query": {
+            "image": ""
+          }
+        },
+        "POST": {
+          "query": {},
+          "payloadType": "json",
+          "body": {
+            "image": "https://i.ibb.co/V07DrJhG/image-1795678603774.jpg"
+          }
+        }
+      }
+    },
+    {
+      "path": "/photoflux/upscale",
+      "service": "PhotoFlux",
+      "category": "Media Tools",
+      "sourceOnly": true,
+      "sourceGroup": "photoflux",
+      "requests": {
+        "GET": {
+          "query": {
+            "image": "",
+            "scaleFactor": "",
+            "type": ""
+          }
+        },
+        "POST": {
+          "query": {},
+          "payloadType": "json",
+          "body": {
+            "image": "https://i.ibb.co/V07DrJhG/image-1795678603774.jpg",
+            "scaleFactor": 2,
+            "type": "upscale"
+          }
+        }
+      }
+    },
+    {
+      "path": "/photoflux/upscale/status",
+      "service": "PhotoFlux",
+      "category": "Media Tools",
+      "sourceOnly": true,
+      "sourceGroup": "photoflux",
+      "requests": {
+        "GET": {
+          "query": {
+            "jobId": "",
+            "type": ""
+          }
+        },
+        "POST": {
+          "query": {},
+          "payloadType": "json",
+          "body": {
+            "jobId": "job-id-from-generation",
+            "type": "/v1/ai-image-upscale/"
+          }
+        }
+      }
+    },
+    {
+      "path": "/api.json",
+      "service": "API Directory",
+      "category": "Overview",
+      "sourceOnly": true,
+      "sourceGroup": "system",
+      "requests": {
+        "GET": {
+          "query": {}
+        }
+      }
+    },
+    {
+      "path": "/ytsearch/ask",
+      "service": "YouTube Search",
+      "category": "Search",
+      "sourceOnly": true,
+      "sourceGroup": "youtube_search",
+      "requests": {
+        "GET": {
+          "query": {
+            "q": ""
+          }
+        }
+      }
+    },
+    {
+      "path": "/ytsearch/say",
+      "service": "YouTube Search",
+      "category": "Search",
+      "sourceOnly": true,
+      "sourceGroup": "youtube_search",
+      "requests": {
+        "GET": {
+          "query": {
+            "q": ""
+          }
+        }
+      }
+    },
+    {
+      "path": "/ytdl/video/download",
+      "service": "YouTube Video Downloader",
+      "category": "Social Downloaders",
+      "sourceOnly": true,
+      "sourceGroup": "youtube_video_dl",
+      "requests": {
+        "GET": {
+          "query": {
+            "url": "",
+            "format": "",
+            "quality": "",
+            "redirect": "",
+            "direct": ""
+          }
+        }
+      }
+    },
+    {
+      "path": "/ytdl/video/formats",
+      "service": "YouTube Video Downloader",
+      "category": "Social Downloaders",
+      "sourceOnly": true,
+      "sourceGroup": "youtube_video_dl",
+      "requests": {
+        "GET": {
+          "query": {
+            "url": ""
+          }
+        }
+      }
+    },
+    {
+      "path": "/ytdl/video/health",
+      "service": "YouTube Video Downloader",
+      "category": "Social Downloaders",
+      "sourceOnly": true,
+      "sourceGroup": "youtube_video_dl",
+      "requests": {
+        "GET": {
+          "query": {}
+        }
+      }
+    },
+    {
+      "path": "/ytdl/video/info",
+      "service": "YouTube Video Downloader",
+      "category": "Social Downloaders",
+      "sourceOnly": true,
+      "sourceGroup": "youtube_video_dl",
+      "requests": {
+        "GET": {
+          "query": {
+            "url": ""
+          }
+        }
+      }
+    },
+    {
+      "path": "/1transcribe/flashcards",
+      "service": "1Transcribe",
+      "category": "Text AI",
+      "sourceOnly": true,
+      "sourceGroup": "one_transcribe",
+      "requests": {
+        "GET": {
+          "query": {}
+        },
+        "POST": {
+          "query": {},
+          "payloadType": "json",
+          "body": {}
+        }
+      }
+    },
+    {
+      "path": "/1transcribe/quiz",
+      "service": "1Transcribe",
+      "category": "Text AI",
+      "sourceOnly": true,
+      "sourceGroup": "one_transcribe",
+      "requests": {
+        "GET": {
+          "query": {}
+        },
+        "POST": {
+          "query": {},
+          "payloadType": "json",
+          "body": {}
+        }
+      }
+    },
+    {
+      "path": "/1transcribe/summary",
+      "service": "1Transcribe",
+      "category": "Text AI",
+      "sourceOnly": true,
+      "sourceGroup": "one_transcribe",
+      "requests": {
+        "GET": {
+          "query": {}
+        },
+        "POST": {
+          "query": {},
+          "payloadType": "json",
+          "body": {}
+        }
+      }
+    },
+    {
+      "path": "/1transcribe/translate",
+      "service": "1Transcribe",
+      "category": "Text AI",
+      "sourceOnly": true,
+      "sourceGroup": "one_transcribe",
+      "requests": {
+        "GET": {
+          "query": {}
+        },
+        "POST": {
+          "query": {},
+          "payloadType": "json",
+          "body": {}
+        }
+      }
+    },
+    {
+      "path": "/ai/:slug",
+      "service": "AI Models",
+      "category": "Text AI",
+      "sourceOnly": true,
+      "sourceGroup": "ai",
+      "requests": {
+        "GET": {
+          "query": {
+            "q": ""
+          }
+        },
+        "POST": {
+          "query": {},
+          "payloadType": "json",
+          "body": {
+            "messages": [
+              {
+                "role": "user",
+                "content": "Who directed the movie Arrival?"
+              }
+            ]
+          }
+        }
+      }
+    },
+    {
+      "path": "/ai/:slug/chat",
+      "service": "AI Models",
+      "category": "Text AI",
+      "sourceOnly": true,
+      "sourceGroup": "ai",
+      "requests": {
+        "GET": {
+          "query": {
+            "q": ""
+          }
+        },
+        "POST": {
+          "query": {},
+          "payloadType": "json",
+          "body": {
+            "messages": [
+              {
+                "role": "user",
+                "content": "Who directed the movie Arrival?"
+              }
+            ]
+          }
+        }
+      }
+    },
+    {
+      "path": "/ai/:slug/health",
+      "service": "AI Models",
+      "category": "Text AI",
+      "sourceOnly": true,
+      "sourceGroup": "ai",
+      "requests": {
+        "GET": {
+          "query": {}
+        }
+      }
+    },
+    {
+      "path": "/ai/:slug/v1/chat/completions",
+      "service": "AI Models",
+      "category": "Text AI",
+      "sourceOnly": true,
+      "sourceGroup": "ai",
+      "requests": {
+        "POST": {
+          "query": {},
+          "payloadType": "json",
+          "body": {
+            "messages": [
+              {
+                "role": "user",
+                "content": "Name three memorable science fiction films."
+              }
+            ]
+          }
+        }
+      }
+    },
+    {
+      "path": "/ai/:slug/v1/messages",
+      "service": "AI Models",
+      "category": "Text AI",
+      "sourceOnly": true,
+      "sourceGroup": "ai",
+      "requests": {
+        "POST": {
+          "query": {},
+          "payloadType": "json",
+          "body": {
+            "messages": [
+              {
+                "role": "user",
+                "content": "Summarize the plot of Arrival in one sentence."
+              }
+            ]
+          }
+        }
+      }
+    },
+    {
+      "path": "/summarizer/health",
+      "service": "AI Summarizer",
+      "category": "Text AI",
+      "sourceOnly": true,
+      "sourceGroup": "summarizer",
+      "requests": {
+        "GET": {
+          "query": {}
+        }
+      }
+    },
+    {
+      "path": "/summarizer/summarize",
+      "service": "AI Summarizer",
+      "category": "Text AI",
+      "sourceOnly": true,
+      "sourceGroup": "summarizer",
+      "requests": {
+        "GET": {
+          "query": {
+            "text": "",
+            "mode": ""
+          }
+        },
+        "POST": {
+          "query": {},
+          "payloadType": "json",
+          "body": {
+            "text": "Arrival is a science fiction film about a linguist who communicates with visitors from another world.",
+            "mode": "ai"
+          }
+        }
+      }
+    },
+    {
+      "path": "/transcribe/flashcards",
+      "service": "AnyTranscribe",
+      "category": "Text AI",
+      "sourceOnly": true,
+      "sourceGroup": "any_transcribe",
+      "requests": {
+        "GET": {
+          "query": {
+            "id": "",
+            "instructions": ""
+          }
+        },
+        "POST": {
+          "query": {},
+          "payloadType": "json",
+          "body": {
+            "id": "transcript-id-from-transcribe"
+          }
+        }
+      }
+    },
+    {
+      "path": "/transcribe/quiz",
+      "service": "AnyTranscribe",
+      "category": "Text AI",
+      "sourceOnly": true,
+      "sourceGroup": "any_transcribe",
+      "requests": {
+        "GET": {
+          "query": {
+            "id": "",
+            "instructions": ""
+          }
+        },
+        "POST": {
+          "query": {},
+          "payloadType": "json",
+          "body": {
+            "id": "transcript-id-from-transcribe"
+          }
+        }
+      }
+    },
+    {
+      "path": "/transcribe/summary",
+      "service": "AnyTranscribe",
+      "category": "Text AI",
+      "sourceOnly": true,
+      "sourceGroup": "any_transcribe",
+      "requests": {
+        "GET": {
+          "query": {
+            "id": "",
+            "instructions": ""
+          }
+        },
+        "POST": {
+          "query": {},
+          "payloadType": "json",
+          "body": {
+            "id": "transcript-id-from-transcribe"
+          }
+        }
+      }
+    },
+    {
+      "path": "/transcribe/translate",
+      "service": "AnyTranscribe",
+      "category": "Text AI",
+      "sourceOnly": true,
+      "sourceGroup": "any_transcribe",
+      "requests": {
+        "GET": {
+          "query": {
+            "id": "",
+            "targetLanguage": ""
+          }
+        },
+        "POST": {
+          "query": {},
+          "payloadType": "json",
+          "body": {
+            "id": "transcript-id-from-transcribe",
+            "targetLanguage": "fr"
+          }
+        }
+      }
+    },
+    {
+      "path": "/chatbot-ai/deepseek-v4",
+      "service": "Chatbot AI",
+      "category": "Text AI",
+      "sourceOnly": true,
+      "sourceGroup": "chatbot_ai",
+      "requests": {
+        "GET": {
+          "query": {
+            "prompt": ""
+          }
+        },
+        "POST": {
+          "query": {},
+          "payloadType": "json",
+          "body": {
+            "prompt": "Name three memorable science fiction films."
+          }
+        }
+      }
+    },
+    {
+      "path": "/chatbot-ai/gpt4",
+      "service": "Chatbot AI",
+      "category": "Text AI",
+      "sourceOnly": true,
+      "sourceGroup": "chatbot_ai",
+      "requests": {
+        "GET": {
+          "query": {
+            "prompt": ""
+          }
+        },
+        "POST": {
+          "query": {},
+          "payloadType": "json",
+          "body": {
+            "prompt": "Who directed the movie Arrival?"
+          }
+        }
+      }
+    },
+    {
+      "path": "/chatbot-ai/health",
+      "service": "Chatbot AI",
+      "category": "Text AI",
+      "sourceOnly": true,
+      "sourceGroup": "chatbot_ai",
+      "requests": {
+        "GET": {
+          "query": {}
+        }
+      }
+    },
+    {
+      "path": "/chatbot-ai/llama-4",
+      "service": "Chatbot AI",
+      "category": "Text AI",
+      "sourceOnly": true,
+      "sourceGroup": "chatbot_ai",
+      "requests": {
+        "GET": {
+          "query": {
+            "prompt": ""
+          }
+        },
+        "POST": {
+          "query": {},
+          "payloadType": "json",
+          "body": {
+            "prompt": "What makes the movie Arrival memorable?"
+          }
+        }
+      }
+    },
+    {
+      "path": "/chatbot-ai/models",
+      "service": "Chatbot AI",
+      "category": "Text AI",
+      "sourceOnly": true,
+      "sourceGroup": "chatbot_ai",
+      "requests": {
+        "GET": {
+          "query": {}
+        }
+      }
+    },
+    {
+      "path": "/cloudstorage/upload",
+      "service": "Cloud Storage",
+      "category": "Uploads",
+      "sourceOnly": true,
+      "sourceGroup": "cloud_storage",
+      "requests": {
+        "GET": {
+          "query": {
+            "url": ""
+          }
+        },
+        "POST": {
+          "query": {},
+          "payloadType": "json",
+          "body": {
+            "url": "https://i.ibb.co/V07DrJhG/image-1795678603774.jpg",
+            "name": "sample.jpg",
+            "mimeType": "image/jpeg"
+          }
+        }
+      }
+    },
+    {
+      "path": "/nmail/health",
+      "service": "Nmail Temporary Email",
+      "category": "Utilities",
+      "sourceOnly": true,
+      "sourceGroup": "nmail",
+      "requests": {
+        "GET": {
+          "query": {}
+        },
+        "POST": {
+          "query": {},
+          "payloadType": "json",
+          "body": {}
+        }
+      }
+    },
+    {
+      "path": "/nmail/inbox",
+      "service": "Nmail Temporary Email",
+      "category": "Utilities",
+      "sourceOnly": true,
+      "sourceGroup": "nmail",
+      "requests": {
+        "GET": {
+          "query": {
+            "address": ""
+          }
+        },
+        "POST": {
+          "query": {},
+          "payloadType": "json",
+          "body": {
+            "username": "sample-user"
+          }
+        }
+      }
+    },
+    {
+      "path": "/weather",
+      "service": "Weather",
+      "category": "Utilities",
+      "sourceOnly": true,
+      "sourceGroup": "weather",
+      "requests": {
+        "GET": {
+          "query": {
+            "city": "",
+            "language": "",
+            "timezone": ""
+          }
+        }
+      }
+    },
+    {
+      "path": "/weather/current",
+      "service": "Weather",
+      "category": "Utilities",
+      "sourceOnly": true,
+      "sourceGroup": "weather",
+      "requests": {
+        "GET": {
+          "query": {
+            "latitude": "",
+            "longitude": "",
+            "city": "",
+            "language": "",
+            "timezone": ""
+          }
+        }
+      }
+    },
+    {
+      "path": "/weather/forecast",
+      "service": "Weather",
+      "category": "Utilities",
+      "sourceOnly": true,
+      "sourceGroup": "weather",
+      "requests": {
+        "GET": {
+          "query": {
+            "city": "",
+            "latitude": "",
+            "longitude": "",
+            "days": "",
+            "language": "",
+            "timezone": ""
+          }
+        }
+      }
+    },
+    {
+      "path": "/weather/health",
+      "service": "Weather",
+      "category": "Utilities",
+      "sourceOnly": true,
+      "sourceGroup": "weather",
+      "requests": {
+        "GET": {
+          "query": {}
+        }
+      }
+    },
+    {
+      "path": "/aiartgen/video",
+      "service": "AIArtGen",
+      "category": "Video AI",
+      "sourceOnly": true,
+      "sourceGroup": "aiartgen",
+      "requests": {
+        "GET": {
+          "query": {
+            "prompt": "",
+            "duration": ""
+          }
+        },
+        "POST": {
+          "query": {},
+          "payloadType": "json",
+          "body": {
+            "prompt": "A slow aerial view over a coastal city at sunset",
+            "duration": 5
+          }
+        }
+      }
+    },
+    {
+      "path": "/photoflux/video",
+      "service": "PhotoFlux",
+      "category": "Video AI",
+      "sourceOnly": true,
+      "sourceGroup": "photoflux",
+      "requests": {
+        "GET": {
+          "query": {
+            "prompt": "",
+            "imageUrl": ""
+          }
+        },
+        "POST": {
+          "query": {},
+          "payloadType": "json",
+          "body": {
+            "prompt": "A gentle camera move across a sunlit coastline",
+            "imageUrl": "https://i.ibb.co/V07DrJhG/image-1795678603774.jpg"
+          }
+        }
+      }
+    },
+    {
+      "path": "/photoflux/video/generate",
+      "service": "PhotoFlux",
+      "category": "Video AI",
+      "sourceOnly": true,
+      "sourceGroup": "photoflux",
+      "requests": {
+        "GET": {
+          "query": {
+            "prompt": "",
+            "imageUrl": ""
+          }
+        },
+        "POST": {
+          "query": {},
+          "payloadType": "json",
+          "body": {
+            "prompt": "A gentle camera move across a sunlit coastline",
+            "imageUrl": "https://i.ibb.co/V07DrJhG/image-1795678603774.jpg"
+          }
+        }
+      }
+    },
+    {
+      "path": "/photoflux/video/status",
+      "service": "PhotoFlux",
+      "category": "Video AI",
+      "sourceOnly": true,
+      "sourceGroup": "photoflux",
+      "requests": {
+        "GET": {
+          "query": {
+            "requestId": ""
+          }
+        },
+        "POST": {
+          "query": {},
+          "payloadType": "json",
+          "body": {
+            "requestId": "request-id-from-generation"
+          }
+        }
+      }
+    },
+    {
+      "path": "/ai/:slug/vision",
+      "service": "AI Models",
+      "category": "Vision AI",
+      "sourceOnly": true,
+      "sourceGroup": "ai",
+      "requests": {
+        "GET": {
+          "query": {
+            "messages": ""
+          }
+        },
+        "POST": {
+          "query": {},
+          "payloadType": "json",
+          "body": {
+            "messages": [
+              {
+                "role": "user",
+                "content": [
+                  {
+                    "type": "text",
+                    "text": "Describe this image."
+                  },
+                  {
+                    "type": "image_url",
+                    "image_url": {
+                      "url": "https://i.ibb.co/V07DrJhG/image-1795678603774.jpg"
+                    }
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      }
     }
   ]
 }

@@ -19,10 +19,22 @@ test('only routes in the replacement inventory are present, exactly once',()=>{
   for(const route of routes)assert.ok(actual.has(route),`Missing ${route}`);
   assert.equal(actual.size,data.endpoints.length);
   assert.equal(actual.size,routes.length,'No unlisted routes may be added');
-  assert.ok(data.endpoints.filter(e=>e.category==='Text AI').every(e=>e.path.startsWith('/llama')));
+  assert.ok(data.endpoints.some(e=>e.path==='/llama/chat'&&e.category==='Text AI'));
+  assert.ok(data.endpoints.some(e=>e.path==='/chatbot-ai/gpt4'&&e.category==='Text AI'));
+  assert.ok(data.endpoints.some(e=>e.path==='/ai/:slug/vision'&&e.category==='Vision AI'));
+  assert.ok(data.endpoints.some(e=>e.path==='/aiartgen/video'&&e.category==='Video AI'));
 });
-test('every inventory entry has traceable live evidence and honest offline classification',()=>{
+test('live evidence stays separate from source-audited routes',()=>{
   for(const e of data.endpoints){
+    if(e.sourceAudit){
+      assert.equal(e.sourceAudit.liveTested,false,e.path);
+      assert.equal(e.status.state,'unknown',e.path);
+      assert.equal(e.status.checkedAt,null,e.path);
+      assert.equal(e.verified,false,e.path);
+      assert.equal(e.safeCheck,false,e.path);
+      assert.deepEqual(e.evidence,[],e.path);
+      continue;
+    }
     assert.ok(e.evidence.length,`${e.path}: missing evidence`);
     assert.ok(Date.parse(e.status.checkedAt),`${e.path}: missing timestamp`);
     for(const ev of e.evidence){assert.ok(ev.url.startsWith(data.baseUrl));assert.ok(['GET','POST'].includes(ev.method));}
