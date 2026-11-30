@@ -2586,6 +2586,13 @@
       "service": "Image Generation",
       "category": "Image AI",
       "requests": {
+        "GET": {
+          "query": {
+            "prompt": "A cinematic sunset over Kyoto at blue hour",
+            "width": "1024",
+            "height": "1024"
+          }
+        },
         "POST": {
           "query": {},
           "payloadType": "json",
@@ -2602,6 +2609,11 @@
       "service": "Image Generation",
       "category": "Image AI",
       "requests": {
+        "GET": {
+          "query": {
+            "prompt": "A quiet lakeside cabin beneath the northern lights"
+          }
+        },
         "POST": {
           "query": {},
           "payloadType": "json",
@@ -2616,6 +2628,11 @@
       "service": "Background Removal",
       "category": "Media Tools",
       "requests": {
+        "GET": {
+          "query": {
+            "url": ""
+          }
+        },
         "POST": {
           "query": {},
           "payloadType": "multipart",
@@ -2634,6 +2651,12 @@
       "service": "Background Removal",
       "category": "Media Tools",
       "requests": {
+        "GET": {
+          "query": {
+            "url": "",
+            "color": "FF0000"
+          }
+        },
         "POST": {
           "query": {
             "color": "FF0000"
@@ -2654,6 +2677,11 @@
       "service": "Background Removal",
       "category": "Media Tools",
       "requests": {
+        "GET": {
+          "query": {
+            "url": ""
+          }
+        },
         "POST": {
           "query": {},
           "payloadType": "multipart",
@@ -2672,6 +2700,12 @@
       "service": "Flux Image Generation",
       "category": "Image AI",
       "requests": {
+        "GET": {
+          "query": {
+            "prompt": "A tiny robot tending a rooftop garden in Seoul",
+            "ratio": "16:9"
+          }
+        },
         "POST": {
           "query": {},
           "payloadType": "json",
@@ -2687,6 +2721,12 @@
       "service": "Flux Image Generation",
       "category": "Image AI",
       "requests": {
+        "GET": {
+          "query": {
+            "prompt": "A tiny robot tending a rooftop garden in Seoul",
+            "ratio": "16:9"
+          }
+        },
         "POST": {
           "query": {},
           "payloadType": "json",
@@ -2702,6 +2742,12 @@
       "service": "Z-Image Turbo",
       "category": "Image AI",
       "requests": {
+        "GET": {
+          "query": {
+            "prompt": "A rainy neon street in Tokyo with a red taxi",
+            "ratio": "16:9"
+          }
+        },
         "POST": {
           "query": {},
           "payloadType": "json",
@@ -2717,6 +2763,12 @@
       "service": "Z-Image Turbo",
       "category": "Image AI",
       "requests": {
+        "GET": {
+          "query": {
+            "prompt": "A rainy neon street in Tokyo with a red taxi",
+            "ratio": "16:9"
+          }
+        },
         "POST": {
           "query": {},
           "payloadType": "json",
@@ -2732,6 +2784,12 @@
       "service": "Image Upscaler",
       "category": "Media Tools",
       "requests": {
+        "GET": {
+          "query": {
+            "url": "",
+            "scale": "2"
+          }
+        },
         "POST": {
           "query": {},
           "payloadType": "json",
@@ -2748,6 +2806,19 @@
       "service": "Ai Model Chat",
       "category": "Developer Tools",
       "requests": {
+        "GET": {
+          "query": {
+            "url": "https://example.com",
+            "appName": "Lodearink Demo",
+            "packageName": "com.example.lodearinkdemo",
+            "versionName": "1.0.0",
+            "versionCode": "1",
+            "outputFormat": "apk",
+            "splashType": "default",
+            "orientation": "auto",
+            "icon_url": ""
+          }
+        },
         "POST": {
           "query": {},
           "payloadType": "json",
@@ -2833,6 +2904,9 @@
       "service": "Register And Verify A New Account",
       "category": "Developer Tools",
       "requests": {
+        "GET": {
+          "query": {}
+        },
         "POST": {
           "query": {},
           "payloadType": "raw"
@@ -2854,6 +2928,11 @@
       "service": "Scrape Website Html",
       "category": "Developer Tools",
       "requests": {
+        "GET": {
+          "query": {
+            "url": "https://example.com"
+          }
+        },
         "POST": {
           "query": {},
           "payloadType": "json",
