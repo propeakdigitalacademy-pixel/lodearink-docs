@@ -2696,48 +2696,6 @@
       }
     },
     {
-      "path": "/image/flux/generate",
-      "service": "Flux Image Generation",
-      "category": "Image AI",
-      "requests": {
-        "GET": {
-          "query": {
-            "prompt": "A tiny robot tending a rooftop garden in Seoul",
-            "ratio": "16:9"
-          }
-        },
-        "POST": {
-          "query": {},
-          "payloadType": "json",
-          "body": {
-            "prompt": "A futuristic city",
-            "ratio": "16:9"
-          }
-        }
-      }
-    },
-    {
-      "path": "/image/flux/submit",
-      "service": "Flux Image Generation",
-      "category": "Image AI",
-      "requests": {
-        "GET": {
-          "query": {
-            "prompt": "A tiny robot tending a rooftop garden in Seoul",
-            "ratio": "16:9"
-          }
-        },
-        "POST": {
-          "query": {},
-          "payloadType": "json",
-          "body": {
-            "prompt": "A futuristic city",
-            "ratio": "16:9"
-          }
-        }
-      }
-    },
-    {
       "path": "/image/z-turbo/generate",
       "service": "Z-Image Turbo",
       "category": "Image AI",
@@ -2803,7 +2761,7 @@
     },
     {
       "path": "/web2apk/build",
-      "service": "Ai Model Chat",
+      "service": "Web2APK",
       "category": "Developer Tools",
       "requests": {
         "GET": {
@@ -4195,82 +4153,6 @@
       }
     },
     {
-      "path": "/image/flux-dev/generate",
-      "service": "Image Generation",
-      "category": "Image AI",
-      "sourceOnly": true,
-      "sourceGroup": "image_gen",
-      "requests": {
-        "GET": {
-          "query": {
-            "prompt": "",
-            "ratio": ""
-          }
-        },
-        "POST": {
-          "query": {},
-          "payloadType": "json",
-          "body": {
-            "prompt": "A cinematic night market in Lagos at blue hour",
-            "ratio": "16:9"
-          }
-        }
-      }
-    },
-    {
-      "path": "/image/flux-dev/status",
-      "service": "Image Generation",
-      "category": "Image AI",
-      "sourceOnly": true,
-      "sourceGroup": "image_gen",
-      "requests": {
-        "GET": {
-          "query": {
-            "task_id": ""
-          }
-        }
-      }
-    },
-    {
-      "path": "/image/flux-dev/submit",
-      "service": "Image Generation",
-      "category": "Image AI",
-      "sourceOnly": true,
-      "sourceGroup": "image_gen",
-      "requests": {
-        "GET": {
-          "query": {
-            "prompt": "",
-            "ratio": "",
-            "model": ""
-          }
-        },
-        "POST": {
-          "query": {},
-          "payloadType": "json",
-          "body": {
-            "prompt": "A cinematic night market in Lagos at blue hour",
-            "ratio": "16:9",
-            "model": "stablediffusion_1_5"
-          }
-        }
-      }
-    },
-    {
-      "path": "/image/flux/status",
-      "service": "Image Generation",
-      "category": "Image AI",
-      "sourceOnly": true,
-      "sourceGroup": "image_gen",
-      "requests": {
-        "GET": {
-          "query": {
-            "task_id": ""
-          }
-        }
-      }
-    },
-    {
       "path": "/image/status",
       "service": "Image Generation",
       "category": "Image AI",
@@ -5447,18 +5329,6 @@
       }
     },
     {
-      "path": "/api.json",
-      "service": "API Directory",
-      "category": "Overview",
-      "sourceOnly": true,
-      "sourceGroup": "system",
-      "requests": {
-        "GET": {
-          "query": {}
-        }
-      }
-    },
-    {
       "path": "/ytsearch/ask",
       "service": "YouTube Search",
       "category": "Search",
@@ -5482,64 +5352,6 @@
         "GET": {
           "query": {
             "q": ""
-          }
-        }
-      }
-    },
-    {
-      "path": "/ytdl/video/download",
-      "service": "YouTube Video Downloader",
-      "category": "Social Downloaders",
-      "sourceOnly": true,
-      "sourceGroup": "youtube_video_dl",
-      "requests": {
-        "GET": {
-          "query": {
-            "url": "",
-            "format": "",
-            "quality": "",
-            "redirect": "",
-            "direct": ""
-          }
-        }
-      }
-    },
-    {
-      "path": "/ytdl/video/formats",
-      "service": "YouTube Video Downloader",
-      "category": "Social Downloaders",
-      "sourceOnly": true,
-      "sourceGroup": "youtube_video_dl",
-      "requests": {
-        "GET": {
-          "query": {
-            "url": ""
-          }
-        }
-      }
-    },
-    {
-      "path": "/ytdl/video/health",
-      "service": "YouTube Video Downloader",
-      "category": "Social Downloaders",
-      "sourceOnly": true,
-      "sourceGroup": "youtube_video_dl",
-      "requests": {
-        "GET": {
-          "query": {}
-        }
-      }
-    },
-    {
-      "path": "/ytdl/video/info",
-      "service": "YouTube Video Downloader",
-      "category": "Social Downloaders",
-      "sourceOnly": true,
-      "sourceGroup": "youtube_video_dl",
-      "requests": {
-        "GET": {
-          "query": {
-            "url": ""
           }
         }
       }

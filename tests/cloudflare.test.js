@@ -11,7 +11,7 @@ const contracts=JSON.parse(readFileSync(new URL('../data/contracts.json',import.
 const marker='0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef';
 
 test('monitoring route list is the exact fixed inventory and probes are safe reviewed GETs',()=>{
-  assert.equal(ROUTES.length,386);
+  assert.equal(ROUTES.length,contracts.endpoints.length);
   assert.deepEqual(new Set(ROUTES),new Set(contracts.endpoints.map(item=>item.path)));
   for(const entry of contracts.endpoints.filter(item=>item.sourceOnly)){
     assert.ok(ROUTES.includes(entry.path),`${entry.path}: live traffic should be attributable`);
@@ -183,9 +183,9 @@ test('website status and homepage do not create hidden user-counted probes',()=>
 test('monitoring snapshot covers every route and marks untested routes passive',()=>{
   const rows=PROBES.map(probe=>({route:probe.path,next_due:Date.UTC(2026,10,27)+2*60*60_000,history:JSON.stringify([{at:'2026-11-27T08:00:00Z',state:'online',status:200,responseMs:45,reason:'checked'}])}));
   const result=monitoringSnapshot(rows,null,Date.UTC(2026,10,27,9),true);
-  assert.equal(result.endpoints.length,386);
+  assert.equal(result.endpoints.length,ROUTES.length);
   assert.equal(result.endpoints.filter(row=>row.coverage==='active').length,PROBES.length);
-  assert.equal(result.endpoints.filter(row=>row.coverage==='passive').length,386-PROBES.length);
+  assert.equal(result.endpoints.filter(row=>row.coverage==='passive').length,ROUTES.length-PROBES.length);
   const active=result.endpoints.find(row=>row.path==='/health');
   assert.equal(active.state,'online');
   assert.equal(active.nextCheckAt,new Date(Date.UTC(2026,10,27)+2*60*60_000).toISOString());

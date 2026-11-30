@@ -16,6 +16,9 @@ BASE = "https://api.lodearink.name.ng"
 IMAGE = "https://i.ibb.co/V07DrJhG/image-1795678603774.jpg"
 VIDEO = "https://www.youtube.com/watch?v=Wi-HjAXdKoA"
 SPOTIFY = "https://open.spotify.com/track/0VjIjW4GlUZAMYd2vXMi3b"
+AI_CHAT_MODEL_SLUG = "nvidia-nemotron-3-5-lightning-free"
+AI_VISION_MODEL_SLUG = "nvidia-nemotron-3-nano-omni-30b-a3b-free"
+UNKNOWN_ROUTE = re.compile(r"unknown.*(?:endpoint|route)|unknown route", re.I)
 SAFE = re.compile(r"^/(health$|search$|bulktext/search$|images/search$|npm/|pypi/|github/|hn/|football/|ytsearch/|spotsearch/|bing/web/|anime/(catalog|characters|series|search)|movie/(titles|search|tv$))")
 SOCIAL_SERVICES = frozenset(("tiktok", "fb", "twitter", "ig", "pinterest", "reddit", "ytdl"))
 SERVICE_GROUPS = {
@@ -119,6 +122,22 @@ def should_probe_route(entry, probe_source_only=False):
     return probe_source_only or not entry.get("sourceOnly", False)
 
 
+def path_parameter_value(name, path):
+    """Choose a concrete route value from the service namespace, not another API's samples."""
+    if name == "subreddit":
+        return "programming"
+    if name == "id":
+        return SEEDS.get("movie_id", "1399")
+    if name == "slug":
+        if path.startswith("/ai/"):
+            return AI_VISION_MODEL_SLUG if path.endswith("/vision") else AI_CHAT_MODEL_SLUG
+        if path.startswith("/anime/"):
+            return SEEDS.get("anime_slug", "one-piece")
+        if path.startswith("/movie/"):
+            return SEEDS.get("movie_slug", "inception")
+    return SEEDS.get("poster", "")
+
+
 def regroup_inventory(root):
     """Update taxonomy offline, preserving all request contracts and live evidence."""
     paths = [root / "data/contracts.json", root / "data/catalog.json"]
@@ -178,9 +197,29 @@ def parse_spec(path):
 
 def redact(value):
     if isinstance(value, dict):
-        return {k: "[redacted]" if re.search(r"token|secret|password|authorization|delete_url", k, re.I) else redact(v) for k, v in value.items()}
+        clean = {}
+        for key, item in value.items():
+            normalized = re.sub(r"([a-z0-9])([A-Z])", r"\1_\2", key).lower()
+            if re.search(r"token|secret|password|authorization|delete_url|api[_-]?key", key, re.I) or normalized in {
+                "email", "email_address", "e_mail", "mail_address", "recipient_email"
+            }:
+                clean[key] = "[redacted]"
+            else:
+                clean[key] = redact(item)
+        return clean
     if isinstance(value, list): return [redact(v) for v in value]
+    if isinstance(value, str):
+        return re.sub(r"\b[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,}\b", "[redacted email]", value, flags=re.I)
     return value
+
+
+def redact_url(url):
+    parts = urllib.parse.urlsplit(url)
+    query = [
+        (name, "[redacted]" if re.search(r"email|e_mail|mailbox|recipient|address", name, re.I) and value else value)
+        for name, value in urllib.parse.parse_qsl(parts.query, keep_blank_values=True)
+    ]
+    return urllib.parse.urlunsplit((parts.scheme, parts.netloc, parts.path, urllib.parse.urlencode(query), parts.fragment))
 
 
 def probe(path, method, query=None, body=None, fields=None, fixture=None):
@@ -203,22 +242,24 @@ def probe(path, method, query=None, body=None, fields=None, fixture=None):
         parsed = json.loads(text)
         text = json.dumps(redact(parsed), indent=2)
     except ValueError: parsed = None
+    if parsed is None:
+        text = redact(text)
     return {
-        "method": method, "url": url, "requestBody": body, "requestFields": fields,
+        "method": method, "url": redact_url(url), "requestBody": redact(body), "requestFields": redact(fields),
         "httpStatus": int(result.stdout or 0), "contentType": mime, "response": text[:5000],
         "responseTime": round((time.monotonic() - started) * 1000),
         "checkedAt": datetime.datetime.now(datetime.timezone.utc).isoformat(),
-        "error": result.stderr.strip()[:250], "_parsed": parsed,
+        "error": redact(result.stderr.strip())[:250], "_parsed": parsed,
     }
 
 
 def classify(result):
     code, data = result["httpStatus"], result.get("_parsed")
     error = str(data.get("error") or data.get("message") or "") if isinstance(data, dict) else ""
-    if code == 0 or code == 403 or result.get("error"): return "unknown", "The request could not be completed."
+    if code == 0 or code == 403: return "unknown", "The request could not be completed."
     if code in (400, 405, 422): return "requires-parameters", error or "Check the request inputs."
     if code == 404:
-        return ("offline", "Route not found.") if re.search(r"unknown.*endpoint|unknown route", error, re.I) else ("requires-parameters", error or "Resource not found.")
+        return ("offline", "Route not found.") if UNKNOWN_ROUTE.search(error) else ("requires-parameters", error or "Resource not found.")
     if code in (401, 429) or code >= 500: return "degraded", error or f"HTTP {code} from the service."
     if 200 <= code < 400:
         if isinstance(data, dict) and data.get("endpoints") and not urllib.parse.urlsplit(result["url"]).path.endswith("/health"):
@@ -231,6 +272,14 @@ def classify(result):
 def sample_value(name, path, default=""):
     if name in ("q", "query") and (not default or str(default).strip().lower() == "replit"):
         return search_example(path)
+    if name == "messages" and path.endswith("/vision"):
+        return json.dumps([{
+            "role": "user",
+            "content": [
+                {"type": "text", "text": "Describe the main subject in this image."},
+                {"type": "image_url", "image_url": {"url": IMAGE}},
+            ],
+        }], separators=(",", ":"))
     values = {
         "query": "Ada Lovelace", "q": "The Matrix",
         "url": VIDEO, "image": IMAGE, "image_url": IMAGE, "prompt": "A blue sphere on a dark background",
@@ -398,7 +447,7 @@ def update(entry, old, fixture):
     path = entry["path"]
     concrete_path = path
     for name in re.findall(r":(\w+)", path):
-        value = "programming" if name == "subreddit" else SEEDS.get("movie_id", "1399") if name == "id" else SEEDS.get("anime_slug", "") if path.startswith("/anime") else SEEDS.get("movie_slug", "") if name == "slug" else SEEDS.get("poster", "")
+        value = path_parameter_value(name, path)
         concrete_path = concrete_path.replace(":" + name, urllib.parse.quote(str(value), safe="/"))
     evidence = []
     samples = {}
@@ -428,7 +477,7 @@ def update(entry, old, fixture):
             methods.append(method)
     best = next((ev for ev in reversed(evidence) if classify(ev)[0] == "online"), evidence[-1])
     state, note = classify(best)
-    if state == "offline" and not all(any(ev["method"] == m and classify(ev)[0] == "offline" for ev in evidence) for m in ("GET", "POST")):
+    if state == "offline" and not all(any(ev["method"] == m and classify(ev)[0] == "offline" for ev in evidence) for m in entry["requests"]):
         state, note = "unknown", "Route was not found for the tested method."
     sample_method = next((m for m in methods if any(ev["method"] == m and classify(ev)[0] == "online" for ev in evidence)), methods[0] if methods else next(iter(samples)))
     sample = samples[sample_method]
@@ -442,7 +491,7 @@ def update(entry, old, fixture):
         for field in definition.get("fields", []):
             parameters.append({"name": field["name"], "in": "file" if field["isFile"] else "form", "required": None, "example": "sample.jpg" if field["isFile"] else field["value"], "description": "File upload" if field["isFile"] else "Form field", "source": "maintainer"})
     for name in re.findall(r":(\w+)", path):
-        parameters.append({"name": name, "in": "path", "required": True, "example": "programming" if name == "subreddit" else SEEDS.get("anime_slug", ""), "description": "Path parameter", "source": "maintainer"})
+        parameters.append({"name": name, "in": "path", "required": True, "example": path_parameter_value(name, path), "description": "Path parameter", "source": "maintainer"})
     for ev in evidence: ev.pop("_parsed", None)
     title = path.strip("/").split("/")[-1].replace("-", " ").title()
     if path.startswith("/visionai/"): title = path.split("/")[2].title() + " · " + title
@@ -528,6 +577,139 @@ def refine_results(results):
             break
 
 
+def reclassify_existing_inventory(root):
+    """Sanitize saved evidence and recompute status/methods without new API calls."""
+    contract_doc = json.loads((root / "data/contracts.json").read_text())
+    catalog_path = root / "data/catalog.json"
+    catalog_doc = json.loads(catalog_path.read_text())
+    contracts = {entry["path"]: entry for entry in contract_doc["endpoints"]}
+    catalog = {entry["path"]: entry for entry in catalog_doc["endpoints"]}
+    missing = contracts.keys() - catalog.keys()
+    if missing:
+        raise ValueError("Catalog is missing contract routes: " + ", ".join(sorted(missing)))
+
+    def classify_saved(evidence):
+        parsed = None
+        try:
+            parsed = json.loads(evidence.get("response", ""))
+        except (TypeError, ValueError):
+            pass
+        return classify({**evidence, "_parsed": parsed})
+
+    results = []
+    for path, entry in catalog.items():
+        contract = contracts.get(path)
+        if contract is None:
+            continue
+        evidence = entry.get("evidence", [])
+        for item in evidence:
+            if item.get("url"):
+                item["url"] = redact_url(item["url"])
+            if "requestBody" in item:
+                item["requestBody"] = redact(item["requestBody"])
+            if "requestFields" in item:
+                item["requestFields"] = redact(item["requestFields"])
+            try:
+                body = json.loads(item.get("response", ""))
+            except (TypeError, ValueError):
+                item["response"] = redact(item.get("response", ""))
+            else:
+                item["response"] = json.dumps(redact(body), indent=2)[:5000]
+        for sample in [entry.get("sample"), *entry.get("methodSamples", {}).values()]:
+            if not isinstance(sample, dict):
+                continue
+            if sample.get("url"):
+                sample["url"] = redact_url(sample["url"])
+            if "body" in sample:
+                sample["body"] = redact(sample["body"])
+            if "fields" in sample:
+                sample["fields"] = redact(sample["fields"])
+        for parameter in entry.get("parameters", []):
+            if re.search(r"email|e_mail|mailbox|recipient|address", parameter.get("name", ""), re.I):
+                parameter["example"] = "[redacted]"
+        requests = contract.get("requests", {})
+        methods = []
+        for method in requests:
+            method_results = [item for item in evidence if item.get("method") == method]
+            if any(
+                item.get("httpStatus") not in (404, 405)
+                or item.get("httpStatus") == 404 and not UNKNOWN_ROUTE.search(item.get("response", ""))
+                for item in method_results
+            ):
+                methods.append(method)
+
+        classified = [(item, classify_saved(item)) for item in evidence]
+        best = next((item for item, result in reversed(classified) if result[0] == "online"), evidence[-1] if evidence else None)
+        if best is None:
+            state, note = "unknown", "No live request evidence is available."
+            checked_at = None
+        else:
+            state, note = classify_saved(best)
+            if state == "offline" and not all(
+                any(item.get("method") == method and result[0] == "offline" for item, result in classified)
+                for method in requests
+            ):
+                state, note = "unknown", "Route was not found for every documented method."
+            checked_at = best.get("checkedAt")
+
+        entry["service"] = contract["service"]
+        entry["category"] = group(path)
+        entry["providedMethods"] = list(requests)
+        entry["methods"] = methods
+        entry["status"] = {"state": state, "checkedAt": checked_at, "note": note}
+        entry["verified"] = state == "online"
+        entry["safeCheck"] = bool(entry.get("safeCheck")) and state == "online"
+        sample_method = entry.get("sample", {}).get("method")
+        if sample_method not in methods:
+            sample_method = next(
+                (method for method in methods if any(item.get("method") == method and result[0] == "online" for item, result in classified)),
+                methods[0] if methods else None,
+            )
+            if sample_method and sample_method in entry.get("methodSamples", {}):
+                entry["sample"] = entry["methodSamples"][sample_method]
+        results.append(entry)
+
+    catalog_doc["endpoints"] = sorted(results, key=lambda entry: (entry["category"], entry["service"], entry["path"]))
+    catalog_path.write_text(json.dumps(catalog_doc, indent=2))
+    removed = len(catalog) - len(results)
+    print(f"Reclassified {len(results)} routes from saved evidence; removed {removed} routes absent from contracts.")
+
+
+def refresh_selected_paths(root, paths):
+    """Refresh only explicitly selected routes while preserving the full catalog."""
+    contract_doc = json.loads((root / "data/contracts.json").read_text())
+    catalog_path = root / "data/catalog.json"
+    catalog_doc = json.loads(catalog_path.read_text())
+    contracts = {entry["path"]: entry for entry in contract_doc["endpoints"]}
+    catalog = {entry["path"]: entry for entry in catalog_doc["endpoints"]}
+    selected = list(dict.fromkeys(paths))
+    missing = [path for path in selected if path not in contracts or path not in catalog]
+    if missing:
+        raise ValueError("Cannot refresh unknown catalog routes: " + ", ".join(missing))
+
+    selected_entries = [contracts[path] for path in selected]
+    needs_fixture = any(
+        field.get("isFile")
+        for entry in selected_entries
+        for request in entry.get("requests", {}).values()
+        for field in request.get("fields", [])
+    )
+    with tempfile.TemporaryDirectory() as directory:
+        fixture = None
+        if needs_fixture:
+            fixture = directory + "/sample.jpg"
+            subprocess.run(["curl", "-sS", "--fail", "--max-time", "25", IMAGE, "-o", fixture], check=True)
+            if pathlib.Path(fixture).stat().st_size < 100:
+                raise RuntimeError("Real image fixture was not downloaded.")
+        for entry in selected_entries:
+            catalog[entry["path"]] = update(entry, catalog[entry["path"]], fixture)
+
+    catalog_doc["discoveredAt"] = datetime.datetime.now(datetime.timezone.utc).isoformat()
+    catalog_doc["endpoints"] = sorted(catalog.values(), key=lambda entry: (entry["category"], entry["service"], entry["path"]))
+    catalog_path.write_text(json.dumps(catalog_doc, indent=2))
+    print(f"Refreshed {len(selected)} selected routes with live requests; kept {len(catalog) - len(selected)} saved routes.")
+
+
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--spec")
@@ -535,7 +717,19 @@ def main():
     parser.add_argument("--regroup-only", action="store_true", help="Refresh service groups without making any API requests.")
     parser.add_argument("--refresh-examples", action="store_true", help="Refresh query examples offline without changing saved API evidence.")
     parser.add_argument("--probe-source-only", action="store_true", help="Also live-test routes added from source review; this can create jobs, uploads, or provider usage.")
+    parser.add_argument("--reclassify-existing", action="store_true", help="Sanitize evidence and recompute methods/status without API requests.")
+    parser.add_argument("--refresh-path", action="append", help="Live-test one selected catalog path while preserving other routes; repeat as needed.")
     args = parser.parse_args()
+    if args.reclassify_existing:
+        if args.spec or args.resume or args.regroup_only or args.refresh_examples or args.probe_source_only or args.refresh_path:
+            parser.error("--reclassify-existing cannot be combined with other options")
+        reclassify_existing_inventory(ROOT)
+        return
+    if args.refresh_path:
+        if args.spec or args.resume or args.regroup_only or args.refresh_examples or args.probe_source_only:
+            parser.error("--refresh-path cannot be combined with other options")
+        refresh_selected_paths(ROOT, args.refresh_path)
+        return
     if args.refresh_examples:
         if args.spec or args.resume or args.regroup_only or args.probe_source_only: parser.error("--refresh-examples cannot be combined with other options")
         refresh_catalog_examples(ROOT)

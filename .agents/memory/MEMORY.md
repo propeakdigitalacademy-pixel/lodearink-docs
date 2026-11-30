@@ -1,3 +1,4 @@
 - [Vercel fork synchronization](vercel-fork.md) — the hosting build source can differ from the workspace Git remote; verify both before claiming a pushed fix reached Vercel.
 - [Service grouping rules](service-grouping.md) — social downloaders must contain social-media services, not app stores or unrelated download tools.
 - [Hosting and API privacy](hosting-and-api-privacy.md) — keep the API private and separate from the public documentation site.
+- [Live route evidence](live-route-evidence.md) — source lists, global health, service health, and direct operations can disagree; classify routes from all available signals.

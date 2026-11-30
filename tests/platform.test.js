@@ -44,7 +44,7 @@ test('live evidence stays separate from source-audited routes',()=>{
     if(e.safeCheck)assert.ok(!/aivideo|\/generate|\/submit|\/upload|\/tmail\/new$|\/batch|\/download|\/stream/.test(e.path),`Unsafe scheduler entry: ${e.path}`);
   }
 });
-test('sample requests use varied examples and keep historical evidence separate',()=>{
+test('sample requests and live evidence use varied examples without Replit',()=>{
   const values=[];
   for(const endpoint of data.endpoints){
     for(const sample of [endpoint.sample,...Object.values(endpoint.methodSamples||{})]){
@@ -66,7 +66,7 @@ test('sample requests use varied examples and keep historical evidence separate'
   for(const script of ['../scripts/update_catalog.py','../scripts/discover.py']){
     assert.doesNotMatch(readFileSync(new URL(script,import.meta.url),'utf8'),/["'](?:q|query)["']\s*:\s*["']Replit["']/);
   }
-  assert.ok(data.endpoints.some(endpoint=>endpoint.evidence.some(evidence=>evidence.url.includes('q=Replit'))),'historical evidence should remain unchanged');
+  assert.ok(!data.endpoints.some(endpoint=>endpoint.evidence.some(evidence=>/[?&](?:q|query)=Replit(?:&|$)/i.test(evidence.url))),'live request evidence should not repeat Replit');
 });
 test('code generators preserve URLs and never attach a GET body',()=>{
   for(const language of LANGUAGES){

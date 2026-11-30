@@ -14,8 +14,8 @@ print(json.dumps({path:group(path) for path in paths}))
 `],{cwd:root,input:JSON.stringify([...catalog.endpoints.map(e=>e.path),'/unrecognized/download','/playstore-extra/download']),encoding:'utf8'}));
 
 test('source contracts and catalog use the same explicit service taxonomy',()=>{
-  assert.equal(contracts.endpoints.length,386);
-  assert.equal(catalog.endpoints.length,386);
+  assert.equal(contracts.endpoints.length,375);
+  assert.equal(catalog.endpoints.length,375);
   assert.deepEqual(new Set(contracts.endpoints.map(e=>e.path)),new Set(catalog.endpoints.map(e=>e.path)));
   for(const document of [contracts,catalog]){
     for(const entry of document.endpoints){
@@ -39,8 +39,8 @@ test('only social-media providers belong to Social Downloaders',()=>{
     '/soundcloud/download':'Audio & Music','/joox/stream':'Audio & Music',
     '/webtoon/image':'Entertainment','/placeholder/posts':'Developer Tools',
     '/weather/current':'Utilities','/nmail/inbox':'Utilities',
-    '/removebgv3/remove':'Media Tools','/ytdl/video/download':'Social Downloaders',
-    '/cloudstorage/upload':'Uploads','/api.json':'Overview'
+    '/removebgv3/remove':'Media Tools',
+    '/cloudstorage/upload':'Uploads','/web2apk/build':'Developer Tools'
   });
   Object.assign(expected,{
     '/aiartgen/upload':'Uploads','/aiartgen/status':'Media Tools',
@@ -61,6 +61,95 @@ live={"path":"/health"}
 assert not should_probe_route(source)
 assert should_probe_route(source,True)
 assert should_probe_route(live)
+`],{cwd:root,encoding:'utf8'});
+  assert.equal(result,'');
+});
+test('dynamic AI paths use model examples and successful binary responses stay online',()=>{
+  const result=execFileSync('python',['-c',`
+import sys
+sys.path.insert(0,"scripts")
+from update_catalog import classify,path_parameter_value,redact,redact_url
+assert path_parameter_value("slug","/ai/:slug/chat")=="nvidia-nemotron-3-5-lightning-free"
+assert path_parameter_value("slug","/ai/:slug/vision")=="nvidia-nemotron-3-nano-omni-30b-a3b-free"
+assert classify({"httpStatus":200,"contentType":"image/png","error":"curl: (63) Maximum file size exceeded","_parsed":None})[0]=="online"
+assert classify({"httpStatus":404,"response":"Unknown endpoint","_parsed":{"error":"Unknown endpoint"}})[0]=="offline"
+clean=redact({"email":"demo@example.invalid","emailCount":3,"message":"Contact demo@example.invalid","apiKey":"private"})
+assert clean=={"email":"[redacted]","emailCount":3,"message":"Contact [redacted email]","apiKey":"[redacted]"}
+assert "demo%40example.invalid" not in redact_url("https://api.example/test?email=demo%40example.invalid")
+`],{cwd:root,encoding:'utf8'});
+  assert.equal(result,'');
+});
+test('saved evidence reclassification prunes removed routes without API calls',()=>{
+  const result=execFileSync('python',['-c',`
+import contextlib,io,json,pathlib,sys,tempfile
+from unittest.mock import patch
+sys.path.insert(0,"scripts")
+import update_catalog as module
+with tempfile.TemporaryDirectory() as directory:
+ root=pathlib.Path(directory);(root/"data").mkdir()
+ contract={"version":2,"endpoints":[{"path":"/bg/remove","service":"Background Removal","category":"Media Tools","requests":{"GET":{"query":{"url":""}}}}]}
+ catalog={"version":2,"discoveredAt":"kept","endpoints":[
+  {"path":"/bg/remove","service":"Old","category":"Other Tools","methods":[],"providedMethods":[],"sample":{"method":"GET"},"methodSamples":{"GET":{"method":"GET"}},"status":{"state":"unknown"},"verified":False,"safeCheck":False,"evidence":[{"method":"GET","httpStatus":200,"contentType":"image/png","error":"curl: (63) Maximum file size exceeded","response":"","checkedAt":"checked"}]},
+  {"path":"/removed","service":"Old","category":"Other Tools","evidence":[]}
+ ]}
+ (root/"data/contracts.json").write_text(json.dumps(contract))
+ (root/"data/catalog.json").write_text(json.dumps(catalog))
+ with patch.object(module,"ROOT",root),patch.object(sys,"argv",["update_catalog.py","--reclassify-existing"]),patch.object(module,"probe",side_effect=AssertionError("must not probe")),patch.object(module.subprocess,"run",side_effect=AssertionError("must not download")),contextlib.redirect_stdout(io.StringIO()):
+  module.main()
+ updated=json.loads((root/"data/catalog.json").read_text())
+ assert updated["discoveredAt"]=="kept" and len(updated["endpoints"])==1
+ entry=updated["endpoints"][0]
+ assert entry["path"]=="/bg/remove" and entry["service"]=="Background Removal"
+ assert entry["category"]=="Media Tools" and entry["methods"]==["GET"]
+ assert entry["status"]["state"]=="online"
+`],{cwd:root,encoding:'utf8'});
+  assert.equal(result,'');
+});
+test('selected route refresh preserves every unselected catalog record',()=>{
+  const result=execFileSync('python',['-c',`
+import contextlib,io,json,pathlib,sys,tempfile
+from unittest.mock import patch
+sys.path.insert(0,"scripts")
+import update_catalog as module
+with tempfile.TemporaryDirectory() as directory:
+ root=pathlib.Path(directory);(root/"data").mkdir()
+ entries=[
+  {"path":"/ai/:slug/chat","service":"AI Models","category":"Text AI","requests":{"GET":{"query":{"q":"hello"}}}},
+  {"path":"/llama/chat","service":"Llama","category":"Text AI","requests":{"GET":{"query":{"q":"hello"}}}}
+ ]
+ catalog={"version":2,"discoveredAt":"old","endpoints":[
+  {"path":entry["path"],"service":entry["service"],"category":entry["category"],"status":{"state":"unknown"}}
+  for entry in entries
+ ]}
+ (root/"data/contracts.json").write_text(json.dumps({"version":2,"endpoints":entries}))
+ (root/"data/catalog.json").write_text(json.dumps(catalog))
+ def fake_update(entry,old,fixture):
+  return {**old,"status":{"state":"online"},"checked":True}
+ with patch.object(module,"ROOT",root),patch.object(sys,"argv",["update_catalog.py","--refresh-path","/ai/:slug/chat"]),patch.object(module,"update",side_effect=fake_update),patch.object(module.subprocess,"run",side_effect=AssertionError("must not download")),contextlib.redirect_stdout(io.StringIO()):
+  module.main()
+ updated=json.loads((root/"data/catalog.json").read_text())
+ by_path={entry["path"]:entry for entry in updated["endpoints"]}
+ assert by_path["/ai/:slug/chat"]["checked"] is True
+ assert by_path["/llama/chat"]["status"]["state"]=="unknown"
+`],{cwd:root,encoding:'utf8'});
+  assert.equal(result,'');
+});
+test('offline example refresh preserves historical evidence while changing samples',()=>{
+  const result=execFileSync('python',['-c',`
+import contextlib,io,json,pathlib,sys,tempfile
+sys.path.insert(0,"scripts")
+import update_catalog as module
+with tempfile.TemporaryDirectory() as directory:
+ root=pathlib.Path(directory);(root/"data").mkdir()
+ original={"url":"https://api.lodearink.name.ng/search?q=Replit","response":"saved evidence"}
+ catalog={"endpoints":[{"path":"/search","sample":{"method":"GET","url":original["url"]},"methodSamples":{},"parameters":[{"name":"q","example":"Replit"}],"evidence":[original]}]}
+ (root/"data/catalog.json").write_text(json.dumps(catalog))
+ with contextlib.redirect_stdout(io.StringIO()):
+  module.refresh_catalog_examples(root)
+ updated=json.loads((root/"data/catalog.json").read_text())["endpoints"][0]
+ assert "Replit" not in updated["sample"]["url"]
+ assert updated["parameters"][0]["example"]!="Replit"
+ assert updated["evidence"]==[original]
 `],{cwd:root,encoding:'utf8'});
   assert.equal(result,'');
 });

@@ -1,7 +1,7 @@
 {
   "baseUrl": "https://api.lodearink.name.ng",
   "version": 2,
-  "discoveredAt": "2026-11-30T14:07:45.582349+00:00",
+  "discoveredAt": "2026-11-30T14:32:44.494489+00:00",
   "endpoints": [
     {
       "path": "/playstore/app",
@@ -3592,11 +3592,11 @@
         }
       ],
       "status": {
-        "state": "unknown",
+        "state": "online",
         "checkedAt": "2026-11-30T14:03:48.401370+00:00",
-        "note": "The request could not be completed."
+        "note": "Available"
       },
-      "verified": false,
+      "verified": true,
       "listed": true,
       "safeCheck": false
     },
@@ -5924,390 +5924,6 @@
       "safeCheck": true
     },
     {
-      "path": "/web2apk/build",
-      "title": "Build",
-      "category": "Developer Tools",
-      "service": "Ai Model Chat",
-      "description": "Ai Model Chat \u00b7 Build",
-      "methods": [
-        "GET",
-        "POST"
-      ],
-      "providedMethods": [
-        "GET",
-        "POST"
-      ],
-      "parameters": [
-        {
-          "name": "url",
-          "in": "query",
-          "required": null,
-          "example": "https://example.com",
-          "description": "Query parameter",
-          "source": "maintainer"
-        },
-        {
-          "name": "appName",
-          "in": "query",
-          "required": null,
-          "example": "Lodearink Demo",
-          "description": "Query parameter",
-          "source": "maintainer"
-        },
-        {
-          "name": "packageName",
-          "in": "query",
-          "required": null,
-          "example": "com.example.lodearinkdemo",
-          "description": "Query parameter",
-          "source": "maintainer"
-        },
-        {
-          "name": "versionName",
-          "in": "query",
-          "required": null,
-          "example": "1.0.0",
-          "description": "Query parameter",
-          "source": "maintainer"
-        },
-        {
-          "name": "versionCode",
-          "in": "query",
-          "required": null,
-          "example": "1",
-          "description": "Query parameter",
-          "source": "maintainer"
-        },
-        {
-          "name": "outputFormat",
-          "in": "query",
-          "required": null,
-          "example": "apk",
-          "description": "Query parameter",
-          "source": "maintainer"
-        },
-        {
-          "name": "splashType",
-          "in": "query",
-          "required": null,
-          "example": "default",
-          "description": "Query parameter",
-          "source": "maintainer"
-        },
-        {
-          "name": "orientation",
-          "in": "query",
-          "required": null,
-          "example": "auto",
-          "description": "Query parameter",
-          "source": "maintainer"
-        },
-        {
-          "name": "icon_url",
-          "in": "query",
-          "required": null,
-          "example": "",
-          "description": "Query parameter",
-          "source": "maintainer"
-        },
-        {
-          "name": "url",
-          "in": "body",
-          "required": null,
-          "example": "https://example.com",
-          "description": "JSON body field",
-          "source": "maintainer"
-        },
-        {
-          "name": "appName",
-          "in": "body",
-          "required": null,
-          "example": "My Website",
-          "description": "JSON body field",
-          "source": "maintainer"
-        },
-        {
-          "name": "packageName",
-          "in": "body",
-          "required": null,
-          "example": "com.example.mywebsite",
-          "description": "JSON body field",
-          "source": "maintainer"
-        },
-        {
-          "name": "versionName",
-          "in": "body",
-          "required": null,
-          "example": "1.0.0",
-          "description": "JSON body field",
-          "source": "maintainer"
-        },
-        {
-          "name": "versionCode",
-          "in": "body",
-          "required": null,
-          "example": "1",
-          "description": "JSON body field",
-          "source": "maintainer"
-        },
-        {
-          "name": "outputFormat",
-          "in": "body",
-          "required": null,
-          "example": "apk",
-          "description": "JSON body field",
-          "source": "maintainer"
-        },
-        {
-          "name": "splashType",
-          "in": "body",
-          "required": null,
-          "example": "default",
-          "description": "JSON body field",
-          "source": "maintainer"
-        },
-        {
-          "name": "orientation",
-          "in": "body",
-          "required": null,
-          "example": "auto",
-          "description": "JSON body field",
-          "source": "maintainer"
-        },
-        {
-          "name": "icon_url",
-          "in": "body",
-          "required": null,
-          "example": "https://i.ibb.co/V07DrJhG/image-1795678603774.jpg",
-          "description": "JSON body field",
-          "source": "maintainer"
-        }
-      ],
-      "sample": {
-        "method": "GET",
-        "url": "https://api.lodearink.name.ng/web2apk/build?url=https%3A%2F%2Fexample.com&appName=Lodearink+Demo&packageName=com.example.lodearinkdemo&versionName=1.0.0&versionCode=1&outputFormat=apk&splashType=default&orientation=auto",
-        "body": null,
-        "headers": {},
-        "payloadType": "raw",
-        "fields": []
-      },
-      "methodSamples": {
-        "GET": {
-          "method": "GET",
-          "url": "https://api.lodearink.name.ng/web2apk/build?url=https%3A%2F%2Fexample.com&appName=Lodearink+Demo&packageName=com.example.lodearinkdemo&versionName=1.0.0&versionCode=1&outputFormat=apk&splashType=default&orientation=auto",
-          "body": null,
-          "headers": {},
-          "payloadType": "raw",
-          "fields": []
-        },
-        "POST": {
-          "method": "POST",
-          "url": "https://api.lodearink.name.ng/web2apk/build",
-          "body": {
-            "url": "https://example.com",
-            "appName": "My Website",
-            "packageName": "com.example.mywebsite",
-            "versionName": "1.0.0",
-            "versionCode": 1,
-            "outputFormat": "apk",
-            "splashType": "default",
-            "orientation": "auto",
-            "icon_url": "https://i.ibb.co/V07DrJhG/image-1795678603774.jpg"
-          },
-          "headers": {
-            "Content-Type": "application/json"
-          },
-          "payloadType": "json",
-          "fields": []
-        }
-      },
-      "formats": {
-        "GET": {
-          "query": {
-            "url": "https://example.com",
-            "appName": "Lodearink Demo",
-            "packageName": "com.example.lodearinkdemo",
-            "versionName": "1.0.0",
-            "versionCode": "1",
-            "outputFormat": "apk",
-            "splashType": "default",
-            "orientation": "auto",
-            "icon_url": ""
-          }
-        },
-        "POST": {
-          "query": {},
-          "payloadType": "json",
-          "body": {
-            "url": "https://example.com",
-            "appName": "My Website",
-            "packageName": "com.example.mywebsite",
-            "versionName": "1.0.0",
-            "versionCode": 1,
-            "outputFormat": "apk",
-            "splashType": "default",
-            "orientation": "auto",
-            "icon_url": "https://example.com/icon.png"
-          },
-          "alternatives": [
-            {
-              "query": {},
-              "payloadType": "multipart",
-              "fields": [
-                {
-                  "name": "url",
-                  "value": "https://example.com",
-                  "isFile": false
-                },
-                {
-                  "name": "appName",
-                  "value": "My Website",
-                  "isFile": false
-                },
-                {
-                  "name": "packageName",
-                  "value": "com.example.mywebsite",
-                  "isFile": false
-                },
-                {
-                  "name": "versionName",
-                  "value": "1.0.0",
-                  "isFile": false
-                },
-                {
-                  "name": "versionCode",
-                  "value": "1",
-                  "isFile": false
-                },
-                {
-                  "name": "outputFormat",
-                  "value": "apk",
-                  "isFile": false
-                },
-                {
-                  "name": "splashType",
-                  "value": "default",
-                  "isFile": false
-                },
-                {
-                  "name": "orientation",
-                  "value": "auto",
-                  "isFile": false
-                },
-                {
-                  "name": "icon",
-                  "value": "/path/to/icon.png",
-                  "isFile": true
-                }
-              ]
-            }
-          ]
-        }
-      },
-      "evidence": [
-        {
-          "method": "GET",
-          "url": "https://api.lodearink.name.ng/web2apk/build?url=https%3A%2F%2Fexample.com&appName=Lodearink+Demo&packageName=com.example.lodearinkdemo&versionName=1.0.0&versionCode=1&outputFormat=apk&splashType=default&orientation=auto",
-          "requestBody": null,
-          "requestFields": [],
-          "httpStatus": 502,
-          "contentType": "application/json; charset=utf-8",
-          "response": "{\n  \"time\": \"683ms\",\n  \"status\": false,\n  \"error\": \"Upstream returned HTTP 403\",\n  \"owner\": \"Lodearink\"\n}",
-          "responseTime": 730,
-          "checkedAt": "2026-11-30T14:05:02.745508+00:00",
-          "error": ""
-        },
-        {
-          "method": "POST",
-          "url": "https://api.lodearink.name.ng/web2apk/build",
-          "requestBody": {
-            "url": "https://example.com",
-            "appName": "My Website",
-            "packageName": "com.example.mywebsite",
-            "versionName": "1.0.0",
-            "versionCode": 1,
-            "outputFormat": "apk",
-            "splashType": "default",
-            "orientation": "auto",
-            "icon_url": "https://i.ibb.co/V07DrJhG/image-1795678603774.jpg"
-          },
-          "requestFields": [],
-          "httpStatus": 502,
-          "contentType": "application/json; charset=utf-8",
-          "response": "{\n  \"time\": \"190ms\",\n  \"status\": false,\n  \"error\": \"Upstream returned HTTP 403\",\n  \"owner\": \"Lodearink\"\n}",
-          "responseTime": 241,
-          "checkedAt": "2026-11-30T14:05:02.986605+00:00",
-          "error": ""
-        },
-        {
-          "method": "POST",
-          "url": "https://api.lodearink.name.ng/web2apk/build",
-          "requestBody": null,
-          "requestFields": [
-            {
-              "name": "url",
-              "value": "https://example.com",
-              "isFile": false
-            },
-            {
-              "name": "appName",
-              "value": "My Website",
-              "isFile": false
-            },
-            {
-              "name": "packageName",
-              "value": "com.example.mywebsite",
-              "isFile": false
-            },
-            {
-              "name": "versionName",
-              "value": "1.0.0",
-              "isFile": false
-            },
-            {
-              "name": "versionCode",
-              "value": "1",
-              "isFile": false
-            },
-            {
-              "name": "outputFormat",
-              "value": "apk",
-              "isFile": false
-            },
-            {
-              "name": "splashType",
-              "value": "default",
-              "isFile": false
-            },
-            {
-              "name": "orientation",
-              "value": "auto",
-              "isFile": false
-            },
-            {
-              "name": "icon",
-              "value": "sample.jpg",
-              "isFile": true
-            }
-          ],
-          "httpStatus": 502,
-          "contentType": "application/json; charset=utf-8",
-          "response": "{\n  \"time\": \"848ms\",\n  \"status\": false,\n  \"error\": \"Upstream returned HTTP 403\",\n  \"owner\": \"Lodearink\"\n}",
-          "responseTime": 923,
-          "checkedAt": "2026-11-30T14:05:03.910115+00:00",
-          "error": ""
-        }
-      ],
-      "status": {
-        "state": "degraded",
-        "checkedAt": "2026-11-30T14:05:03.910115+00:00",
-        "note": "Upstream returned HTTP 403"
-      },
-      "verified": false,
-      "listed": true,
-      "safeCheck": false
-    },
-    {
       "path": "/web2apk/history",
       "title": "History",
       "category": "Developer Tools",
@@ -6947,7 +6563,7 @@
           "requestFields": [],
           "httpStatus": 200,
           "contentType": "application/json",
-          "response": "{\n  \"owner\": \"Lodearink\",\n  \"ok\": true,\n  \"postId\": null,\n  \"count\": 2,\n  \"total\": 500,\n  \"comments\": [\n    {\n      \"postId\": 1,\n      \"id\": 1,\n      \"name\": \"id labore ex et quam laborum\",\n      \"email\": \"Eliseo@gardner.biz\",\n      \"body\": \"laudantium enim quasi est quidem magnam voluptate ipsam eos\\ntempora quo necessitatibus\\ndolor quam autem quasi\\nreiciendis et nam sapiente accusantium\"\n    },\n    {\n      \"postId\": 1,\n      \"id\": 2,\n      \"name\": \"quo vero reiciendis velit similique earum\",\n      \"email\": \"Jayne_Kuhic@sydney.com\",\n      \"body\": \"est natus enim nihil est dolore omnis voluptatem numquam\\net omnis occaecati quod ullam at\\nvoluptatem error expedita pariatur\\nnihil sint nostrum voluptatem reiciendis et\"\n    }\n  ]\n}",
+          "response": "{\n  \"owner\": \"Lodearink\",\n  \"ok\": true,\n  \"postId\": null,\n  \"count\": 2,\n  \"total\": 500,\n  \"comments\": [\n    {\n      \"postId\": 1,\n      \"id\": 1,\n      \"name\": \"id labore ex et quam laborum\",\n      \"email\": \"[redacted]\",\n      \"body\": \"laudantium enim quasi est quidem magnam voluptate ipsam eos\\ntempora quo necessitatibus\\ndolor quam autem quasi\\nreiciendis et nam sapiente accusantium\"\n    },\n    {\n      \"postId\": 1,\n      \"id\": 2,\n      \"name\": \"quo vero reiciendis velit similique earum\",\n      \"email\": \"[redacted]\",\n      \"body\": \"est natus enim nihil est dolore omnis voluptatem numquam\\net omnis occaecati quod ullam at\\nvoluptatem error expedita pariatur\\nnihil sint nostrum voluptatem reiciendis et\"\n    }\n  ]\n}",
           "responseTime": 66,
           "checkedAt": "2026-11-30T14:05:29.838962+00:00",
           "error": ""
@@ -7724,7 +7340,7 @@
           "requestFields": [],
           "httpStatus": 200,
           "contentType": "application/json",
-          "response": "{\n  \"owner\": \"Lodearink\",\n  \"ok\": true,\n  \"name\": \"express\",\n  \"count\": 5,\n  \"maintainers\": [\n    {\n      \"name\": \"wesleytodd\",\n      \"email\": \"wes@wesleytodd.com\",\n      \"gravatar_url\": \"https://www.gravatar.com/avatar/wes@wesleytodd.com?d=identicon\"\n    },\n    {\n      \"name\": \"jonchurch\",\n      \"email\": \"npm@jonchurch.com\",\n      \"gravatar_url\": \"https://www.gravatar.com/avatar/npm@jonchurch.com?d=identicon\"\n    },\n    {\n      \"name\": \"ctcpip\",\n      \"email\": \"c@labsector.com\",\n      \"gravatar_url\": \"https://www.gravatar.com/avatar/c@labsector.com?d=identicon\"\n    },\n    {\n      \"name\": \"ulisesgascon\",\n      \"email\": \"ulisesgascondev@gmail.com\",\n      \"gravatar_url\": \"https://www.gravatar.com/avatar/ulisesgascondev@gmail.com?d=identicon\"\n    },\n    {\n      \"name\": \"sheplu\",\n      \"email\": \"jean.burellier@gmail.com\",\n      \"gravatar_url\": \"https://www.gravatar.com/avatar/jean.burellier@gmail.com?d=identicon\"\n    }\n  ]\n}",
+          "response": "{\n  \"owner\": \"Lodearink\",\n  \"ok\": true,\n  \"name\": \"express\",\n  \"count\": 5,\n  \"maintainers\": [\n    {\n      \"name\": \"wesleytodd\",\n      \"email\": \"[redacted]\",\n      \"gravatar_url\": \"https://www.gravatar.com/avatar/[redacted email]?d=identicon\"\n    },\n    {\n      \"name\": \"jonchurch\",\n      \"email\": \"[redacted]\",\n      \"gravatar_url\": \"https://www.gravatar.com/avatar/[redacted email]?d=identicon\"\n    },\n    {\n      \"name\": \"ctcpip\",\n      \"email\": \"[redacted]\",\n      \"gravatar_url\": \"https://www.gravatar.com/avatar/[redacted email]?d=identicon\"\n    },\n    {\n      \"name\": \"ulisesgascon\",\n      \"email\": \"[redacted]\",\n      \"gravatar_url\": \"https://www.gravatar.com/avatar/[redacted email]?d=identicon\"\n    },\n    {\n      \"name\": \"sheplu\",\n      \"email\": \"[redacted]\",\n      \"gravatar_url\": \"https://www.gravatar.com/avatar/[redacted email]?d=identicon\"\n    }\n  ]\n}",
           "responseTime": 76,
           "checkedAt": "2026-11-30T14:04:40.059705+00:00",
           "error": ""
@@ -7794,7 +7410,7 @@
           "requestFields": [],
           "httpStatus": 200,
           "contentType": "application/json",
-          "response": "{\n  \"owner\": \"Lodearink\",\n  \"ok\": true,\n  \"name\": \"express\",\n  \"description\": \"Fast, unopinionated, minimalist web framework\",\n  \"license\": \"MIT\",\n  \"homepage\": \"https://expressjs.com/\",\n  \"repository\": \"git+https://github.com/expressjs/express.git\",\n  \"keywords\": [\n    \"express\",\n    \"framework\",\n    \"sinatra\",\n    \"web\",\n    \"http\",\n    \"rest\",\n    \"restful\",\n    \"router\",\n    \"app\",\n    \"api\"\n  ],\n  \"author\": \"TJ Holowaychuk\",\n  \"maintainers\": [\n    {\n      \"name\": \"wesleytodd\",\n      \"email\": \"wes@wesleytodd.com\"\n    },\n    {\n      \"name\": \"jonchurch\",\n      \"email\": \"npm@jonchurch.com\"\n    },\n    {\n      \"name\": \"ctcpip\",\n      \"email\": \"c@labsector.com\"\n    },\n    {\n      \"name\": \"ulisesgascon\",\n      \"email\": \"ulisesgascondev@gmail.com\"\n    },\n    {\n      \"name\": \"sheplu\",\n      \"email\": \"jean.burellier@gmail.com\"\n    }\n  ],\n  \"dist_tags\": {\n    \"latest-4\": \"4.22.3\",\n    \"latest\": \"5.3.0\"\n  },\n  \"total_versions\": 290,\n  \"created\": \"2010-12-29T19:38:25.450Z\",\n  \"modified\": \"2026-11-07T17:35:30.254Z\",\n  \"latest\": {\n    \"name\": \"express\",\n    \"version\": \"5.3.0\",\n    \"description\": \"Fast, unopinionated, minimalist web framework\",\n    \"license\": \"MIT\",\n    \"homepage\": \"https://expressjs.com/\",\n    \"repository\": \"git+https://github.com/expressjs/express.git\",\n    \"bugs\": \"https://github.com/expressjs/express/issues\",\n    \"dependencies\": {\n      \"qs\": \"^6.16.0\",\n      \"depd\": \"^2.0.0\",\n      \"etag\": \"^1.8.1\",\n      \"once\": \"^1.4.0\",\n      \"send\": \"^1.1.0\",\n      \"vary\": \"^1.1.2\",\n      \"debug\": \"^4.4.0\",\n      \"fresh\": \"^2.0.0\",\n      \"cookie\": \"^0.7.1\",\n      \"router\": \"^2.2.0\",\n      \"accepts\": \"^2.0.0\",\n      \"type-is\": \"^2.1.0\",\n      \"parseurl\": \"^1.3.3\",\n      \"statuses\": \"^2.0.1\",\n      \"encodeurl\": \"^2.0.0\",\n      \"mime-types\": \"^3.0.0\",\n      \"proxy-addr\": \"^2.0.8\",\n      \"body-parser\": \"^2.3.0\",\n      \"escape-html\": \"^1.0.3\",\n      \"http-errors\": \"^2.0.0\",\n      \"on-finished\": \"^2.4.1\",\n      \"content-type\": \"^2.0.0\",\n      \"finalhandler\": \"^2.1.0\",\n      \"range-parser\": \"^1.2.1\",\n      \"serve-static\": \"^2.2.0\",\n      \"cookie-signature\": \"^1.2.1\",\n      \"merge-descriptors\": \"^2.0.0\",\n      \"content-disposition\": \"^2.0.1\"\n    },\n    \"dev_dependencies\": {\n      \"ejs\": \"^3.1.10\",\n      \"hbs\": \"4.3.1\",\n      \"nyc\": \"^17.1.0\",\n      \"after\": \"0.8.2\",\n      \"mocha\": \"^11.7.5\",\n      \"vhost\": \"~3.0.2\",\n      \"eslint\": \"8.47.0\",\n      \"marked\": \"^15.0.3\",\n      \"morgan\": \"1.12.1\",\n      \"supertest\": \"^6.3.0\",\n      \"connect-redis\": \"^8.0.1\",\n      \"cookie-parser\": \"1.4.7\",\n      \"cookie-session\": \"2.1.1\",\n      \"express-session\": \"^1.18.1\",\n      \"method-override\": \"3.0.0\",\n      \"pbkdf2-password\": \"[redacted]\"\n    },\n    \"peer_dependencies\": {},\n    \"optional_dependencies\": {},\n    \"engines\": {\n      \"node\": \">= 18\"\n    },\n    \"keywords\": [\n      \"express\",\n      \"framework\",\n      \"sinatra\",\n      \"web\",\n      \"http\",\n      \"rest\",\n      \"restful\",\n      \"router\",\n      \"app\",\n      \"api\"\n    ],\n    \"author\": \"TJ Holowaychuk\",\n    \"contributors\": [\n      \"Aaron Heckmann\",\n      \"Ciaran Jessup\",\n      \"Douglas Christopher Wilson\",\n      \"Guillermo Rauch\",\n      \"Jonathan Ong\",\n      \"Roman Shtylman\",\n      \"Young Jae Sim\"\n    ],\n    \"main\": null,\n    \"module\": null,\n    \"types\": null,\n    \"scripts\": {\n      \"lint\": \"eslint .\",\n      \"test\": \"mocha --require test/support/env --reporter spec --check-leaks test/ test/acceptance/\",\n      \"test-ci\": \"nyc --exclude examples --exclude test --exclude benchmarks --reporter=lcovonly --reporter=text npm test\",\n      \"lint:fix\": \"eslint . --fix\",\n      \"test-cov\": \"nyc --exclude examples --exclude test --exclude benchmarks --reporter=html --reporter=text npm test\",\n      \"test-tap\": \"mocha --require test/support/env --reporter tap --check-leaks test/ test/acceptance/\"\n    },\n    \"tarball\": \"https://registry.npmjs.org/express/-/express-5.3.0.tgz\",\n    \"integrity\": \"sha512-qCqy1xSoaugxOD4IVHb1ZWdkvCF2W3aE2okKouWj8VwJ+ztskSiXoBnCSJqfKT+cVPJhuJqe9YLbY425+Zh00g==\",\n    \"unpacked_size\": 76638,\n    \"file_count\": 10,\n    \"deprecated\": null\n  }\n}",
+          "response": "{\n  \"owner\": \"Lodearink\",\n  \"ok\": true,\n  \"name\": \"express\",\n  \"description\": \"Fast, unopinionated, minimalist web framework\",\n  \"license\": \"MIT\",\n  \"homepage\": \"https://expressjs.com/\",\n  \"repository\": \"git+https://github.com/expressjs/express.git\",\n  \"keywords\": [\n    \"express\",\n    \"framework\",\n    \"sinatra\",\n    \"web\",\n    \"http\",\n    \"rest\",\n    \"restful\",\n    \"router\",\n    \"app\",\n    \"api\"\n  ],\n  \"author\": \"TJ Holowaychuk\",\n  \"maintainers\": [\n    {\n      \"name\": \"wesleytodd\",\n      \"email\": \"[redacted]\"\n    },\n    {\n      \"name\": \"jonchurch\",\n      \"email\": \"[redacted]\"\n    },\n    {\n      \"name\": \"ctcpip\",\n      \"email\": \"[redacted]\"\n    },\n    {\n      \"name\": \"ulisesgascon\",\n      \"email\": \"[redacted]\"\n    },\n    {\n      \"name\": \"sheplu\",\n      \"email\": \"[redacted]\"\n    }\n  ],\n  \"dist_tags\": {\n    \"latest-4\": \"4.22.3\",\n    \"latest\": \"5.3.0\"\n  },\n  \"total_versions\": 290,\n  \"created\": \"2010-12-29T19:38:25.450Z\",\n  \"modified\": \"2026-11-07T17:35:30.254Z\",\n  \"latest\": {\n    \"name\": \"express\",\n    \"version\": \"5.3.0\",\n    \"description\": \"Fast, unopinionated, minimalist web framework\",\n    \"license\": \"MIT\",\n    \"homepage\": \"https://expressjs.com/\",\n    \"repository\": \"git+https://github.com/expressjs/express.git\",\n    \"bugs\": \"https://github.com/expressjs/express/issues\",\n    \"dependencies\": {\n      \"qs\": \"^6.16.0\",\n      \"depd\": \"^2.0.0\",\n      \"etag\": \"^1.8.1\",\n      \"once\": \"^1.4.0\",\n      \"send\": \"^1.1.0\",\n      \"vary\": \"^1.1.2\",\n      \"debug\": \"^4.4.0\",\n      \"fresh\": \"^2.0.0\",\n      \"cookie\": \"^0.7.1\",\n      \"router\": \"^2.2.0\",\n      \"accepts\": \"^2.0.0\",\n      \"type-is\": \"^2.1.0\",\n      \"parseurl\": \"^1.3.3\",\n      \"statuses\": \"^2.0.1\",\n      \"encodeurl\": \"^2.0.0\",\n      \"mime-types\": \"^3.0.0\",\n      \"proxy-addr\": \"^2.0.8\",\n      \"body-parser\": \"^2.3.0\",\n      \"escape-html\": \"^1.0.3\",\n      \"http-errors\": \"^2.0.0\",\n      \"on-finished\": \"^2.4.1\",\n      \"content-type\": \"^2.0.0\",\n      \"finalhandler\": \"^2.1.0\",\n      \"range-parser\": \"^1.2.1\",\n      \"serve-static\": \"^2.2.0\",\n      \"cookie-signature\": \"^1.2.1\",\n      \"merge-descriptors\": \"^2.0.0\",\n      \"content-disposition\": \"^2.0.1\"\n    },\n    \"dev_dependencies\": {\n      \"ejs\": \"^3.1.10\",\n      \"hbs\": \"4.3.1\",\n      \"nyc\": \"^17.1.0\",\n      \"after\": \"0.8.2\",\n      \"mocha\": \"^11.7.5\",\n      \"vhost\": \"~3.0.2\",\n      \"eslint\": \"8.47.0\",\n      \"marked\": \"^15.0.3\",\n      \"morgan\": \"1.12.1\",\n      \"supertest\": \"^6.3.0\",\n      \"connect-redis\": \"^8.0.1\",\n      \"cookie-parser\": \"1.4.7\",\n      \"cookie-session\": \"2.1.1\",\n      \"express-session\": \"^1.18.1\",\n      \"method-override\": \"3.0.0\",\n      \"pbkdf2-password\": \"[redacted]\"\n    },\n    \"peer_dependencies\": {},\n    \"optional_dependencies\": {},\n    \"engines\": {\n      \"node\": \">= 18\"\n    },\n    \"keywords\": [\n      \"express\",\n      \"framework\",\n      \"sinatra\",\n      \"web\",\n      \"http\",\n      \"rest\",\n      \"restful\",\n      \"router\",\n      \"app\",\n      \"api\"\n    ],\n    \"author\": \"TJ Holowaychuk\",\n    \"contributors\": [\n      \"Aaron Heckmann\",\n      \"Ciaran Jessup\",\n      \"Douglas Christopher Wilson\",\n      \"Guillermo Rauch\",\n      \"Jonathan Ong\",\n      \"Roman Shtylman\",\n      \"Young Jae Sim\"\n    ],\n    \"main\": null,\n    \"module\": null,\n    \"types\": null,\n    \"scripts\": {\n      \"lint\": \"eslint .\",\n      \"test\": \"mocha --require test/support/env --reporter spec --check-leaks test/ test/acceptance/\",\n      \"test-ci\": \"nyc --exclude examples --exclude test --exclude benchmarks --reporter=lcovonly --reporter=text npm test\",\n      \"lint:fix\": \"eslint . --fix\",\n      \"test-cov\": \"nyc --exclude examples --exclude test --exclude benchmarks --reporter=html --reporter=text npm test\",\n      \"test-tap\": \"mocha --require test/support/env --reporter tap --check-leaks test/ test/acceptance/\"\n    },\n    \"tarball\": \"https://registry.npmjs.org/express/-/express-5.3.0.tgz\",\n    \"integrity\": \"sha512-qCqy1xSoaugxOD4IVHb1ZWdkvCF2W3aE2okKouWj8VwJ+ztskSiXoBnCSJqfKT+cVPJhuJqe9YLbY425+Zh00g==\",\n    \"unpacked_size\": 76638,\n    \"file_count\": 10,\n    \"deprecated\": null\n  }\n}",
           "responseTime": 66,
           "checkedAt": "2026-11-30T14:04:39.756784+00:00",
           "error": ""
@@ -8372,7 +7988,7 @@
           "requestFields": [],
           "httpStatus": 200,
           "contentType": "application/json",
-          "response": "{\n  \"owner\": \"Lodearink\",\n  \"ok\": true,\n  \"info\": {\n    \"name\": \"requests\",\n    \"version\": \"2.34.2\",\n    \"summary\": \"Python HTTP for Humans.\",\n    \"description\": \"# Requests\\n\\n[![Version](https://img.shields.io/pypi/v/requests.svg?maxAge=86400)](https://pypi.org/project/requests/)\\n[![Supported Versions](https://img.shields.io/pypi/pyversions/requests.svg)](https://pypi.org/project/requests)\\n[![Downloads](https://static.pepy.tech/badge/requests/month)](https://pepy.tech/project/requests)\\n[![Contributors](https://img.shields.io/github/contributors/psf/requests.svg)](https://github.com/psf/requests/graphs/contributors)\\n[![Documentation](https://readthedocs.org/projects/requests/badge/?version=latest)](https://requests.readthedocs.io)\\n\\n**Requests** is a simple, yet elegant, HTTP library.\\n\\n```python\\n>>> import requests\\n>>> r = requests.get('https://httpbin.org/basic-auth/user/pass', auth=('user', 'pass'))\\n>>> r.status_code\\n200\\n>>> r.headers['content-type']\\n'application/json; charset=utf8'\\n>>> r.encoding\\n'utf-8'\\n>>> r.text\\n'{\\\"authenticated\\\": true, ...'\\n>>> r.json()\\n{'authenticated': True, ...}\\n```\\n\\nRequests allows you to send HTTP/1.1 requests extremely easily. There\\u2019s no need to manually add query strings to your URLs, or to form-encode your `PUT` & `POST` data \\u2014 but nowadays, just use the `json` method!\\n\\nRequests is one of the most downloaded Python packages today, pulling in around `300M downloads / week` \\u2014 according to GitHub, Requests is currently [depended upon](https://github.com/psf/requests/network/dependents?package_id=UGFja2FnZS01NzA4OTExNg%3D%3D) by `4,000,000+` repositories.\\n\\n## Installing Requests and Supported Versions\\n\\nRequests is available on PyPI:\\n\\n```console\\n$ python -m pip install requests\\n```\\n\\nRequests officially supports Python 3.10+.\\n\\n## Supported Features & Best\\u2013Practices\\n\\nRequests is ready for the demands of building robust and reliable HTTP\\u2013speaking applications, for the needs of today.\\n\\n- Keep-Alive & Connection Pooling\\n- International Domains and URLs\\n- Sessions with Cookie Persistence\\n- Browser-style TLS/SSL Verification\\n- Basic & Digest Authentication\\n- Familiar `dict`\\u2013like Cookies\\n- Automatic Content Decompression and Decoding\\n- Multi-part File Uploads\\n- SOCKS Proxy Support\\n- Connection Timeouts\\n- Streaming Downloads\\n- Automatic honoring of `.netrc`\\n- Chunked HTTP Requests\\n\\n## Cloning the repository\\n\\nWhen cloning the Requests repository, you may need to add the `-c\\nfetch.fsck.badTimezone=ignore` flag to avoid an error about a bad commit timestamp (see\\n[this issue](https://github.com/psf/requests/issues/2690) for more background):\\n\\n```shell\\ngit clone -c fetch.fsck.badTimezone=ignore https://github.com/psf/requests.git\\n```\\n\\nYou can also apply this setting to your global Git config:\\n\\n```shell\\ngit config --global fetch.fsck.badTimezone ignore\\n```\\n\\n---\\n\\n[![Kenneth Reitz](https://raw.githubusercontent.com/psf/requests/main/ext/kr.png)](https://kennethreitz.org) [![Python Software Foundation](https://raw.githubusercontent.com/psf/requests/main/ext/psf.png)](https://www.python.org/psf)\\n\",\n    \"description_content_type\": \"text/markdown\",\n    \"author\": null,\n    \"author_email\": \"Kenneth Reitz <me@kennethreitz.org>\",\n    \"maintainer\": null,\n    \"maintainer_email\": \"Ian Stapleton Cordasco <graffatcolmingov@gmail.com>, Nate Prewitt <nate.prewitt@gmail.com>\",\n    \"license\": \"Apache-2.0\",\n    \"homepage\": null,\n    \"project_url\": \"https://pypi.org/project/requests/\",\n    \"project_urls\": {\n      \"Documentation\": \"https://requests.readthedocs.io\",\n      \"Source\": \"https://github.com/psf/requests\"\n    },\n    \"package_url\": \"https://pypi.org/project/requests/\",\n    \"release_url\": \"https://pypi.org/project/requests/2.34.2/\",\n    \"bugtrack_url\": null,\n    \"docs_url\": null,\n    \"keywords\": null,\n    \"classifiers\": [\n      \"Development Status :: 5 - Production/Stable\",\n      \"Environment :: Web Environment\",\n      \"Intended Audience :: Developers\",\n      \"License :: OSI Approved :: Apache Software License\",\n      \"Natural Language :: English\",\n      \"Operating System :: OS Independent\",\n      \"Programming Language :: Python\",\n      \"Programming Language :: Python :: 3\",\n      \"Programming Language :: Python :: 3 :: Only\",\n      \"Programming Language :: Python :: 3.10\",\n      \"Programming Language :: Python :: 3.11\",\n      \"Programming Language :: Python :: 3.12\",\n      \"Programming Language :: Python :: 3.13\",\n      \"Programming Language :: Python :: 3.14\",\n      \"Programming Language :: Python :: 3.15\",\n      \"Programming Language :: Python :: Free Threading :: 2 - Beta\",\n      \"Programming Language :: Python :: Implementation :: CPython\",\n      \"Programming Language :: Python :: Implementation :: PyPy\",\n      \"Topic :: Internet :: WWW/HTTP\",\n      \"Topic :: Software Development :: Libraries\"\n    ],\n    \"requires_python\": \">=3.10\",\n    \"requires_dist\": [\n      \"charset_normalizer<4,>=2\",\n      \"idna<",
+          "response": "{\n  \"owner\": \"Lodearink\",\n  \"ok\": true,\n  \"info\": {\n    \"name\": \"requests\",\n    \"version\": \"2.34.2\",\n    \"summary\": \"Python HTTP for Humans.\",\n    \"description\": \"# Requests\\n\\n[![Version](https://img.shields.io/pypi/v/requests.svg?maxAge=86400)](https://pypi.org/project/requests/)\\n[![Supported Versions](https://img.shields.io/pypi/pyversions/requests.svg)](https://pypi.org/project/requests)\\n[![Downloads](https://static.pepy.tech/badge/requests/month)](https://pepy.tech/project/requests)\\n[![Contributors](https://img.shields.io/github/contributors/psf/requests.svg)](https://github.com/psf/requests/graphs/contributors)\\n[![Documentation](https://readthedocs.org/projects/requests/badge/?version=latest)](https://requests.readthedocs.io)\\n\\n**Requests** is a simple, yet elegant, HTTP library.\\n\\n```python\\n>>> import requests\\n>>> r = requests.get('https://httpbin.org/basic-auth/user/pass', auth=('user', 'pass'))\\n>>> r.status_code\\n200\\n>>> r.headers['content-type']\\n'application/json; charset=utf8'\\n>>> r.encoding\\n'utf-8'\\n>>> r.text\\n'{\\\"authenticated\\\": true, ...'\\n>>> r.json()\\n{'authenticated': True, ...}\\n```\\n\\nRequests allows you to send HTTP/1.1 requests extremely easily. There\\u2019s no need to manually add query strings to your URLs, or to form-encode your `PUT` & `POST` data \\u2014 but nowadays, just use the `json` method!\\n\\nRequests is one of the most downloaded Python packages today, pulling in around `300M downloads / week` \\u2014 according to GitHub, Requests is currently [depended upon](https://github.com/psf/requests/network/dependents?package_id=UGFja2FnZS01NzA4OTExNg%3D%3D) by `4,000,000+` repositories.\\n\\n## Installing Requests and Supported Versions\\n\\nRequests is available on PyPI:\\n\\n```console\\n$ python -m pip install requests\\n```\\n\\nRequests officially supports Python 3.10+.\\n\\n## Supported Features & Best\\u2013Practices\\n\\nRequests is ready for the demands of building robust and reliable HTTP\\u2013speaking applications, for the needs of today.\\n\\n- Keep-Alive & Connection Pooling\\n- International Domains and URLs\\n- Sessions with Cookie Persistence\\n- Browser-style TLS/SSL Verification\\n- Basic & Digest Authentication\\n- Familiar `dict`\\u2013like Cookies\\n- Automatic Content Decompression and Decoding\\n- Multi-part File Uploads\\n- SOCKS Proxy Support\\n- Connection Timeouts\\n- Streaming Downloads\\n- Automatic honoring of `.netrc`\\n- Chunked HTTP Requests\\n\\n## Cloning the repository\\n\\nWhen cloning the Requests repository, you may need to add the `-c\\nfetch.fsck.badTimezone=ignore` flag to avoid an error about a bad commit timestamp (see\\n[this issue](https://github.com/psf/requests/issues/2690) for more background):\\n\\n```shell\\ngit clone -c fetch.fsck.badTimezone=ignore https://github.com/psf/requests.git\\n```\\n\\nYou can also apply this setting to your global Git config:\\n\\n```shell\\ngit config --global fetch.fsck.badTimezone ignore\\n```\\n\\n---\\n\\n[![Kenneth Reitz](https://raw.githubusercontent.com/psf/requests/main/ext/kr.png)](https://kennethreitz.org) [![Python Software Foundation](https://raw.githubusercontent.com/psf/requests/main/ext/psf.png)](https://www.python.org/psf)\\n\",\n    \"description_content_type\": \"text/markdown\",\n    \"author\": null,\n    \"author_email\": \"Kenneth Reitz <[redacted email]>\",\n    \"maintainer\": null,\n    \"maintainer_email\": \"Ian Stapleton Cordasco <[redacted email]>, Nate Prewitt <[redacted email]>\",\n    \"license\": \"Apache-2.0\",\n    \"homepage\": null,\n    \"project_url\": \"https://pypi.org/project/requests/\",\n    \"project_urls\": {\n      \"Documentation\": \"https://requests.readthedocs.io\",\n      \"Source\": \"https://github.com/psf/requests\"\n    },\n    \"package_url\": \"https://pypi.org/project/requests/\",\n    \"release_url\": \"https://pypi.org/project/requests/2.34.2/\",\n    \"bugtrack_url\": null,\n    \"docs_url\": null,\n    \"keywords\": null,\n    \"classifiers\": [\n      \"Development Status :: 5 - Production/Stable\",\n      \"Environment :: Web Environment\",\n      \"Intended Audience :: Developers\",\n      \"License :: OSI Approved :: Apache Software License\",\n      \"Natural Language :: English\",\n      \"Operating System :: OS Independent\",\n      \"Programming Language :: Python\",\n      \"Programming Language :: Python :: 3\",\n      \"Programming Language :: Python :: 3 :: Only\",\n      \"Programming Language :: Python :: 3.10\",\n      \"Programming Language :: Python :: 3.11\",\n      \"Programming Language :: Python :: 3.12\",\n      \"Programming Language :: Python :: 3.13\",\n      \"Programming Language :: Python :: 3.14\",\n      \"Programming Language :: Python :: 3.15\",\n      \"Programming Language :: Python :: Free Threading :: 2 - Beta\",\n      \"Programming Language :: Python :: Implementation :: CPython\",\n      \"Programming Language :: Python :: Implementation :: PyPy\",\n      \"Topic :: Internet :: WWW/HTTP\",\n      \"Topic :: Software Development :: Libraries\"\n    ],\n    \"requires_python\": \">=3.10\",\n    \"requires_dist\": [\n      \"charset_normalizer<4,>=2\",\n      \"idna<",
           "responseTime": 93,
           "checkedAt": "2026-11-30T14:04:39.158798+00:00",
           "error": ""
@@ -8794,6 +8410,390 @@
       "safeCheck": false
     },
     {
+      "path": "/web2apk/build",
+      "title": "Build",
+      "category": "Developer Tools",
+      "service": "Web2APK",
+      "description": "Ai Model Chat \u00b7 Build",
+      "methods": [
+        "GET",
+        "POST"
+      ],
+      "providedMethods": [
+        "GET",
+        "POST"
+      ],
+      "parameters": [
+        {
+          "name": "url",
+          "in": "query",
+          "required": null,
+          "example": "https://example.com",
+          "description": "Query parameter",
+          "source": "maintainer"
+        },
+        {
+          "name": "appName",
+          "in": "query",
+          "required": null,
+          "example": "Lodearink Demo",
+          "description": "Query parameter",
+          "source": "maintainer"
+        },
+        {
+          "name": "packageName",
+          "in": "query",
+          "required": null,
+          "example": "com.example.lodearinkdemo",
+          "description": "Query parameter",
+          "source": "maintainer"
+        },
+        {
+          "name": "versionName",
+          "in": "query",
+          "required": null,
+          "example": "1.0.0",
+          "description": "Query parameter",
+          "source": "maintainer"
+        },
+        {
+          "name": "versionCode",
+          "in": "query",
+          "required": null,
+          "example": "1",
+          "description": "Query parameter",
+          "source": "maintainer"
+        },
+        {
+          "name": "outputFormat",
+          "in": "query",
+          "required": null,
+          "example": "apk",
+          "description": "Query parameter",
+          "source": "maintainer"
+        },
+        {
+          "name": "splashType",
+          "in": "query",
+          "required": null,
+          "example": "default",
+          "description": "Query parameter",
+          "source": "maintainer"
+        },
+        {
+          "name": "orientation",
+          "in": "query",
+          "required": null,
+          "example": "auto",
+          "description": "Query parameter",
+          "source": "maintainer"
+        },
+        {
+          "name": "icon_url",
+          "in": "query",
+          "required": null,
+          "example": "",
+          "description": "Query parameter",
+          "source": "maintainer"
+        },
+        {
+          "name": "url",
+          "in": "body",
+          "required": null,
+          "example": "https://example.com",
+          "description": "JSON body field",
+          "source": "maintainer"
+        },
+        {
+          "name": "appName",
+          "in": "body",
+          "required": null,
+          "example": "My Website",
+          "description": "JSON body field",
+          "source": "maintainer"
+        },
+        {
+          "name": "packageName",
+          "in": "body",
+          "required": null,
+          "example": "com.example.mywebsite",
+          "description": "JSON body field",
+          "source": "maintainer"
+        },
+        {
+          "name": "versionName",
+          "in": "body",
+          "required": null,
+          "example": "1.0.0",
+          "description": "JSON body field",
+          "source": "maintainer"
+        },
+        {
+          "name": "versionCode",
+          "in": "body",
+          "required": null,
+          "example": "1",
+          "description": "JSON body field",
+          "source": "maintainer"
+        },
+        {
+          "name": "outputFormat",
+          "in": "body",
+          "required": null,
+          "example": "apk",
+          "description": "JSON body field",
+          "source": "maintainer"
+        },
+        {
+          "name": "splashType",
+          "in": "body",
+          "required": null,
+          "example": "default",
+          "description": "JSON body field",
+          "source": "maintainer"
+        },
+        {
+          "name": "orientation",
+          "in": "body",
+          "required": null,
+          "example": "auto",
+          "description": "JSON body field",
+          "source": "maintainer"
+        },
+        {
+          "name": "icon_url",
+          "in": "body",
+          "required": null,
+          "example": "https://i.ibb.co/V07DrJhG/image-1795678603774.jpg",
+          "description": "JSON body field",
+          "source": "maintainer"
+        }
+      ],
+      "sample": {
+        "method": "GET",
+        "url": "https://api.lodearink.name.ng/web2apk/build?url=https%3A%2F%2Fexample.com&appName=Lodearink+Demo&packageName=com.example.lodearinkdemo&versionName=1.0.0&versionCode=1&outputFormat=apk&splashType=default&orientation=auto",
+        "body": null,
+        "headers": {},
+        "payloadType": "raw",
+        "fields": []
+      },
+      "methodSamples": {
+        "GET": {
+          "method": "GET",
+          "url": "https://api.lodearink.name.ng/web2apk/build?url=https%3A%2F%2Fexample.com&appName=Lodearink+Demo&packageName=com.example.lodearinkdemo&versionName=1.0.0&versionCode=1&outputFormat=apk&splashType=default&orientation=auto",
+          "body": null,
+          "headers": {},
+          "payloadType": "raw",
+          "fields": []
+        },
+        "POST": {
+          "method": "POST",
+          "url": "https://api.lodearink.name.ng/web2apk/build",
+          "body": {
+            "url": "https://example.com",
+            "appName": "My Website",
+            "packageName": "com.example.mywebsite",
+            "versionName": "1.0.0",
+            "versionCode": 1,
+            "outputFormat": "apk",
+            "splashType": "default",
+            "orientation": "auto",
+            "icon_url": "https://i.ibb.co/V07DrJhG/image-1795678603774.jpg"
+          },
+          "headers": {
+            "Content-Type": "application/json"
+          },
+          "payloadType": "json",
+          "fields": []
+        }
+      },
+      "formats": {
+        "GET": {
+          "query": {
+            "url": "https://example.com",
+            "appName": "Lodearink Demo",
+            "packageName": "com.example.lodearinkdemo",
+            "versionName": "1.0.0",
+            "versionCode": "1",
+            "outputFormat": "apk",
+            "splashType": "default",
+            "orientation": "auto",
+            "icon_url": ""
+          }
+        },
+        "POST": {
+          "query": {},
+          "payloadType": "json",
+          "body": {
+            "url": "https://example.com",
+            "appName": "My Website",
+            "packageName": "com.example.mywebsite",
+            "versionName": "1.0.0",
+            "versionCode": 1,
+            "outputFormat": "apk",
+            "splashType": "default",
+            "orientation": "auto",
+            "icon_url": "https://example.com/icon.png"
+          },
+          "alternatives": [
+            {
+              "query": {},
+              "payloadType": "multipart",
+              "fields": [
+                {
+                  "name": "url",
+                  "value": "https://example.com",
+                  "isFile": false
+                },
+                {
+                  "name": "appName",
+                  "value": "My Website",
+                  "isFile": false
+                },
+                {
+                  "name": "packageName",
+                  "value": "com.example.mywebsite",
+                  "isFile": false
+                },
+                {
+                  "name": "versionName",
+                  "value": "1.0.0",
+                  "isFile": false
+                },
+                {
+                  "name": "versionCode",
+                  "value": "1",
+                  "isFile": false
+                },
+                {
+                  "name": "outputFormat",
+                  "value": "apk",
+                  "isFile": false
+                },
+                {
+                  "name": "splashType",
+                  "value": "default",
+                  "isFile": false
+                },
+                {
+                  "name": "orientation",
+                  "value": "auto",
+                  "isFile": false
+                },
+                {
+                  "name": "icon",
+                  "value": "/path/to/icon.png",
+                  "isFile": true
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "evidence": [
+        {
+          "method": "GET",
+          "url": "https://api.lodearink.name.ng/web2apk/build?url=https%3A%2F%2Fexample.com&appName=Lodearink+Demo&packageName=com.example.lodearinkdemo&versionName=1.0.0&versionCode=1&outputFormat=apk&splashType=default&orientation=auto",
+          "requestBody": null,
+          "requestFields": [],
+          "httpStatus": 502,
+          "contentType": "application/json; charset=utf-8",
+          "response": "{\n  \"time\": \"683ms\",\n  \"status\": false,\n  \"error\": \"Upstream returned HTTP 403\",\n  \"owner\": \"Lodearink\"\n}",
+          "responseTime": 730,
+          "checkedAt": "2026-11-30T14:05:02.745508+00:00",
+          "error": ""
+        },
+        {
+          "method": "POST",
+          "url": "https://api.lodearink.name.ng/web2apk/build",
+          "requestBody": {
+            "url": "https://example.com",
+            "appName": "My Website",
+            "packageName": "com.example.mywebsite",
+            "versionName": "1.0.0",
+            "versionCode": 1,
+            "outputFormat": "apk",
+            "splashType": "default",
+            "orientation": "auto",
+            "icon_url": "https://i.ibb.co/V07DrJhG/image-1795678603774.jpg"
+          },
+          "requestFields": [],
+          "httpStatus": 502,
+          "contentType": "application/json; charset=utf-8",
+          "response": "{\n  \"time\": \"190ms\",\n  \"status\": false,\n  \"error\": \"Upstream returned HTTP 403\",\n  \"owner\": \"Lodearink\"\n}",
+          "responseTime": 241,
+          "checkedAt": "2026-11-30T14:05:02.986605+00:00",
+          "error": ""
+        },
+        {
+          "method": "POST",
+          "url": "https://api.lodearink.name.ng/web2apk/build",
+          "requestBody": null,
+          "requestFields": [
+            {
+              "name": "url",
+              "value": "https://example.com",
+              "isFile": false
+            },
+            {
+              "name": "appName",
+              "value": "My Website",
+              "isFile": false
+            },
+            {
+              "name": "packageName",
+              "value": "com.example.mywebsite",
+              "isFile": false
+            },
+            {
+              "name": "versionName",
+              "value": "1.0.0",
+              "isFile": false
+            },
+            {
+              "name": "versionCode",
+              "value": "1",
+              "isFile": false
+            },
+            {
+              "name": "outputFormat",
+              "value": "apk",
+              "isFile": false
+            },
+            {
+              "name": "splashType",
+              "value": "default",
+              "isFile": false
+            },
+            {
+              "name": "orientation",
+              "value": "auto",
+              "isFile": false
+            },
+            {
+              "name": "icon",
+              "value": "sample.jpg",
+              "isFile": true
+            }
+          ],
+          "httpStatus": 502,
+          "contentType": "application/json; charset=utf-8",
+          "response": "{\n  \"time\": \"848ms\",\n  \"status\": false,\n  \"error\": \"Upstream returned HTTP 403\",\n  \"owner\": \"Lodearink\"\n}",
+          "responseTime": 923,
+          "checkedAt": "2026-11-30T14:05:03.910115+00:00",
+          "error": ""
+        }
+      ],
+      "status": {
+        "state": "degraded",
+        "checkedAt": "2026-11-30T14:05:03.910115+00:00",
+        "note": "Upstream returned HTTP 403"
+      },
+      "verified": false,
+      "listed": true,
+      "safeCheck": false
+    },
+    {
       "path": "/anime/bulk",
       "title": "Bulk",
       "category": "Entertainment",
@@ -9070,11 +9070,11 @@
         }
       ],
       "status": {
-        "state": "unknown",
+        "state": "online",
         "checkedAt": "2026-11-30T14:02:37.093557+00:00",
-        "note": "The request could not be completed."
+        "note": "Available"
       },
-      "verified": false,
+      "verified": true,
       "listed": true,
       "safeCheck": false
     },
@@ -9443,8 +9443,8 @@
       ],
       "status": {
         "state": "online",
-        "note": "Available",
-        "checkedAt": "2026-11-30T14:07:24.730969+00:00"
+        "checkedAt": "2026-11-30T14:07:24.730969+00:00",
+        "note": "Available"
       },
       "verified": true,
       "listed": true,
@@ -9543,8 +9543,8 @@
       ],
       "status": {
         "state": "online",
-        "note": "Available",
-        "checkedAt": "2026-11-30T14:07:20.004909+00:00"
+        "checkedAt": "2026-11-30T14:07:20.004909+00:00",
+        "note": "Available"
       },
       "verified": true,
       "listed": true,
@@ -9643,8 +9643,8 @@
       ],
       "status": {
         "state": "online",
-        "note": "Available",
-        "checkedAt": "2026-11-30T14:07:21.176443+00:00"
+        "checkedAt": "2026-11-30T14:07:21.176443+00:00",
+        "note": "Available"
       },
       "verified": true,
       "listed": true,
@@ -11265,11 +11265,11 @@
         }
       ],
       "status": {
-        "state": "unknown",
+        "state": "online",
         "checkedAt": "2026-11-30T14:02:38.917825+00:00",
-        "note": "The request could not be completed."
+        "note": "Available"
       },
-      "verified": false,
+      "verified": true,
       "listed": true,
       "safeCheck": false
     },
@@ -11536,11 +11536,11 @@
         }
       ],
       "status": {
-        "state": "unknown",
+        "state": "online",
         "checkedAt": "2026-11-30T14:05:34.742524+00:00",
-        "note": "The request could not be completed."
+        "note": "Available"
       },
-      "verified": false,
+      "verified": true,
       "listed": true,
       "safeCheck": false
     },
@@ -13931,682 +13931,6 @@
       "safeCheck": false
     },
     {
-      "path": "/image/flux/generate",
-      "title": "Generate",
-      "category": "Image AI",
-      "service": "Flux Image Generation",
-      "description": "Flux Image Generation \u00b7 Generate",
-      "methods": [],
-      "providedMethods": [
-        "GET",
-        "POST"
-      ],
-      "parameters": [
-        {
-          "name": "prompt",
-          "in": "query",
-          "required": null,
-          "example": "A tiny robot tending a rooftop garden in Seoul",
-          "description": "Query parameter",
-          "source": "maintainer"
-        },
-        {
-          "name": "ratio",
-          "in": "query",
-          "required": null,
-          "example": "16:9",
-          "description": "Query parameter",
-          "source": "maintainer"
-        },
-        {
-          "name": "prompt",
-          "in": "body",
-          "required": null,
-          "example": "A futuristic city",
-          "description": "JSON body field",
-          "source": "maintainer"
-        },
-        {
-          "name": "ratio",
-          "in": "body",
-          "required": null,
-          "example": "16:9",
-          "description": "JSON body field",
-          "source": "maintainer"
-        }
-      ],
-      "sample": {
-        "method": "GET",
-        "url": "https://api.lodearink.name.ng/image/flux/generate?prompt=A+tiny+robot+tending+a+rooftop+garden+in+Seoul&ratio=16%3A9",
-        "body": null,
-        "headers": {},
-        "payloadType": "raw",
-        "fields": []
-      },
-      "methodSamples": {
-        "GET": {
-          "method": "GET",
-          "url": "https://api.lodearink.name.ng/image/flux/generate?prompt=A+tiny+robot+tending+a+rooftop+garden+in+Seoul&ratio=16%3A9",
-          "body": null,
-          "headers": {},
-          "payloadType": "raw",
-          "fields": []
-        },
-        "POST": {
-          "method": "POST",
-          "url": "https://api.lodearink.name.ng/image/flux/generate",
-          "body": {
-            "prompt": "A futuristic city",
-            "ratio": "16:9"
-          },
-          "headers": {
-            "Content-Type": "application/json"
-          },
-          "payloadType": "json",
-          "fields": []
-        }
-      },
-      "formats": {
-        "GET": {
-          "query": {
-            "prompt": "A tiny robot tending a rooftop garden in Seoul",
-            "ratio": "16:9"
-          }
-        },
-        "POST": {
-          "query": {},
-          "payloadType": "json",
-          "body": {
-            "prompt": "A futuristic city",
-            "ratio": "16:9"
-          }
-        }
-      },
-      "evidence": [
-        {
-          "method": "GET",
-          "url": "https://api.lodearink.name.ng/image/flux/generate?prompt=A+tiny+robot+tending+a+rooftop+garden+in+Seoul&ratio=16%3A9",
-          "requestBody": null,
-          "requestFields": [],
-          "httpStatus": 404,
-          "contentType": "application/json",
-          "response": "{\n  \"owner\": \"Lodearink\",\n  \"ok\": false,\n  \"error\": \"Unknown endpoint: /image/flux/generate. Visit /health for the full directory.\"\n}",
-          "responseTime": 47,
-          "checkedAt": "2026-11-30T14:05:00.478630+00:00",
-          "error": ""
-        },
-        {
-          "method": "POST",
-          "url": "https://api.lodearink.name.ng/image/flux/generate",
-          "requestBody": {
-            "prompt": "A futuristic city",
-            "ratio": "16:9"
-          },
-          "requestFields": [],
-          "httpStatus": 404,
-          "contentType": "application/json",
-          "response": "{\n  \"owner\": \"Lodearink\",\n  \"ok\": false,\n  \"error\": \"Unknown endpoint: /image/flux/generate. Visit /health for the full directory.\"\n}",
-          "responseTime": 66,
-          "checkedAt": "2026-11-30T14:05:00.544446+00:00",
-          "error": ""
-        }
-      ],
-      "status": {
-        "state": "offline",
-        "checkedAt": "2026-11-30T14:05:00.544446+00:00",
-        "note": "Route not found."
-      },
-      "verified": false,
-      "listed": true,
-      "safeCheck": false
-    },
-    {
-      "path": "/image/flux/submit",
-      "title": "Submit",
-      "category": "Image AI",
-      "service": "Flux Image Generation",
-      "description": "Flux Image Generation \u00b7 Submit",
-      "methods": [],
-      "providedMethods": [
-        "GET",
-        "POST"
-      ],
-      "parameters": [
-        {
-          "name": "prompt",
-          "in": "query",
-          "required": null,
-          "example": "A tiny robot tending a rooftop garden in Seoul",
-          "description": "Query parameter",
-          "source": "maintainer"
-        },
-        {
-          "name": "ratio",
-          "in": "query",
-          "required": null,
-          "example": "16:9",
-          "description": "Query parameter",
-          "source": "maintainer"
-        },
-        {
-          "name": "prompt",
-          "in": "body",
-          "required": null,
-          "example": "A futuristic city",
-          "description": "JSON body field",
-          "source": "maintainer"
-        },
-        {
-          "name": "ratio",
-          "in": "body",
-          "required": null,
-          "example": "16:9",
-          "description": "JSON body field",
-          "source": "maintainer"
-        }
-      ],
-      "sample": {
-        "method": "GET",
-        "url": "https://api.lodearink.name.ng/image/flux/submit?prompt=A+tiny+robot+tending+a+rooftop+garden+in+Seoul&ratio=16%3A9",
-        "body": null,
-        "headers": {},
-        "payloadType": "raw",
-        "fields": []
-      },
-      "methodSamples": {
-        "GET": {
-          "method": "GET",
-          "url": "https://api.lodearink.name.ng/image/flux/submit?prompt=A+tiny+robot+tending+a+rooftop+garden+in+Seoul&ratio=16%3A9",
-          "body": null,
-          "headers": {},
-          "payloadType": "raw",
-          "fields": []
-        },
-        "POST": {
-          "method": "POST",
-          "url": "https://api.lodearink.name.ng/image/flux/submit",
-          "body": {
-            "prompt": "A futuristic city",
-            "ratio": "16:9"
-          },
-          "headers": {
-            "Content-Type": "application/json"
-          },
-          "payloadType": "json",
-          "fields": []
-        }
-      },
-      "formats": {
-        "GET": {
-          "query": {
-            "prompt": "A tiny robot tending a rooftop garden in Seoul",
-            "ratio": "16:9"
-          }
-        },
-        "POST": {
-          "query": {},
-          "payloadType": "json",
-          "body": {
-            "prompt": "A futuristic city",
-            "ratio": "16:9"
-          }
-        }
-      },
-      "evidence": [
-        {
-          "method": "GET",
-          "url": "https://api.lodearink.name.ng/image/flux/submit?prompt=A+tiny+robot+tending+a+rooftop+garden+in+Seoul&ratio=16%3A9",
-          "requestBody": null,
-          "requestFields": [],
-          "httpStatus": 404,
-          "contentType": "application/json",
-          "response": "{\n  \"owner\": \"Lodearink\",\n  \"ok\": false,\n  \"error\": \"Unknown endpoint: /image/flux/submit. Visit /health for the full directory.\"\n}",
-          "responseTime": 56,
-          "checkedAt": "2026-11-30T14:05:00.600899+00:00",
-          "error": ""
-        },
-        {
-          "method": "POST",
-          "url": "https://api.lodearink.name.ng/image/flux/submit",
-          "requestBody": {
-            "prompt": "A futuristic city",
-            "ratio": "16:9"
-          },
-          "requestFields": [],
-          "httpStatus": 404,
-          "contentType": "application/json",
-          "response": "{\n  \"owner\": \"Lodearink\",\n  \"ok\": false,\n  \"error\": \"Unknown endpoint: /image/flux/submit. Visit /health for the full directory.\"\n}",
-          "responseTime": 68,
-          "checkedAt": "2026-11-30T14:05:00.669419+00:00",
-          "error": ""
-        }
-      ],
-      "status": {
-        "state": "offline",
-        "checkedAt": "2026-11-30T14:05:00.669419+00:00",
-        "note": "Route not found."
-      },
-      "verified": false,
-      "listed": true,
-      "safeCheck": false
-    },
-    {
-      "path": "/image/flux-dev/generate",
-      "title": "Generate",
-      "category": "Image AI",
-      "service": "Image Generation",
-      "description": "Image Generation \u00b7 Generate",
-      "methods": [],
-      "providedMethods": [
-        "GET",
-        "POST"
-      ],
-      "parameters": [
-        {
-          "name": "prompt",
-          "in": "query",
-          "required": null,
-          "example": "A blue sphere on a dark background",
-          "description": "Query parameter",
-          "source": "maintainer"
-        },
-        {
-          "name": "ratio",
-          "in": "query",
-          "required": null,
-          "example": "",
-          "description": "Query parameter",
-          "source": "maintainer"
-        },
-        {
-          "name": "prompt",
-          "in": "body",
-          "required": null,
-          "example": "A cinematic night market in Lagos at blue hour",
-          "description": "JSON body field",
-          "source": "maintainer"
-        },
-        {
-          "name": "ratio",
-          "in": "body",
-          "required": null,
-          "example": "16:9",
-          "description": "JSON body field",
-          "source": "maintainer"
-        }
-      ],
-      "sample": {
-        "method": "GET",
-        "url": "https://api.lodearink.name.ng/image/flux-dev/generate?prompt=A+blue+sphere+on+a+dark+background",
-        "body": null,
-        "headers": {},
-        "payloadType": "raw",
-        "fields": []
-      },
-      "methodSamples": {
-        "GET": {
-          "method": "GET",
-          "url": "https://api.lodearink.name.ng/image/flux-dev/generate?prompt=A+blue+sphere+on+a+dark+background",
-          "body": null,
-          "headers": {},
-          "payloadType": "raw",
-          "fields": []
-        },
-        "POST": {
-          "method": "POST",
-          "url": "https://api.lodearink.name.ng/image/flux-dev/generate",
-          "body": {
-            "prompt": "A cinematic night market in Lagos at blue hour",
-            "ratio": "16:9"
-          },
-          "headers": {
-            "Content-Type": "application/json"
-          },
-          "payloadType": "json",
-          "fields": []
-        }
-      },
-      "formats": {
-        "GET": {
-          "query": {
-            "prompt": "",
-            "ratio": ""
-          }
-        },
-        "POST": {
-          "query": {},
-          "payloadType": "json",
-          "body": {
-            "prompt": "A cinematic night market in Lagos at blue hour",
-            "ratio": "16:9"
-          }
-        }
-      },
-      "evidence": [
-        {
-          "method": "GET",
-          "url": "https://api.lodearink.name.ng/image/flux-dev/generate?prompt=A+blue+sphere+on+a+dark+background",
-          "requestBody": null,
-          "requestFields": [],
-          "httpStatus": 404,
-          "contentType": "application/json",
-          "response": "{\n  \"owner\": \"Lodearink\",\n  \"ok\": false,\n  \"error\": \"Unknown endpoint: /image/flux-dev/generate. Visit /health for the full directory.\"\n}",
-          "responseTime": 68,
-          "checkedAt": "2026-11-30T14:05:46.912890+00:00",
-          "error": ""
-        },
-        {
-          "method": "POST",
-          "url": "https://api.lodearink.name.ng/image/flux-dev/generate",
-          "requestBody": {
-            "prompt": "A cinematic night market in Lagos at blue hour",
-            "ratio": "16:9"
-          },
-          "requestFields": [],
-          "httpStatus": 404,
-          "contentType": "application/json",
-          "response": "{\n  \"owner\": \"Lodearink\",\n  \"ok\": false,\n  \"error\": \"Unknown endpoint: /image/flux-dev/generate. Visit /health for the full directory.\"\n}",
-          "responseTime": 84,
-          "checkedAt": "2026-11-30T14:05:46.996476+00:00",
-          "error": ""
-        }
-      ],
-      "status": {
-        "state": "offline",
-        "checkedAt": "2026-11-30T14:05:46.996476+00:00",
-        "note": "Route not found."
-      },
-      "verified": false,
-      "listed": true,
-      "safeCheck": false
-    },
-    {
-      "path": "/image/flux-dev/status",
-      "title": "Status",
-      "category": "Image AI",
-      "service": "Image Generation",
-      "description": "Image Generation \u00b7 Status",
-      "methods": [],
-      "providedMethods": [
-        "GET"
-      ],
-      "parameters": [
-        {
-          "name": "task_id",
-          "in": "query",
-          "required": null,
-          "example": "",
-          "description": "Query parameter",
-          "source": "maintainer"
-        }
-      ],
-      "sample": {
-        "method": "GET",
-        "url": "https://api.lodearink.name.ng/image/flux-dev/status",
-        "body": null,
-        "headers": {},
-        "payloadType": "raw",
-        "fields": []
-      },
-      "methodSamples": {
-        "GET": {
-          "method": "GET",
-          "url": "https://api.lodearink.name.ng/image/flux-dev/status",
-          "body": null,
-          "headers": {},
-          "payloadType": "raw",
-          "fields": []
-        }
-      },
-      "formats": {
-        "GET": {
-          "query": {
-            "task_id": ""
-          }
-        }
-      },
-      "evidence": [
-        {
-          "method": "GET",
-          "url": "https://api.lodearink.name.ng/image/flux-dev/status",
-          "requestBody": null,
-          "requestFields": [],
-          "httpStatus": 404,
-          "contentType": "application/json",
-          "response": "{\n  \"owner\": \"Lodearink\",\n  \"ok\": false,\n  \"error\": \"Unknown endpoint: /image/flux-dev/status. Visit /health for the full directory.\"\n}",
-          "responseTime": 50,
-          "checkedAt": "2026-11-30T14:05:47.046747+00:00",
-          "error": ""
-        }
-      ],
-      "status": {
-        "state": "unknown",
-        "checkedAt": "2026-11-30T14:05:47.046747+00:00",
-        "note": "Route was not found for the tested method."
-      },
-      "verified": false,
-      "listed": true,
-      "safeCheck": false
-    },
-    {
-      "path": "/image/flux-dev/submit",
-      "title": "Submit",
-      "category": "Image AI",
-      "service": "Image Generation",
-      "description": "Image Generation \u00b7 Submit",
-      "methods": [],
-      "providedMethods": [
-        "GET",
-        "POST"
-      ],
-      "parameters": [
-        {
-          "name": "prompt",
-          "in": "query",
-          "required": null,
-          "example": "A blue sphere on a dark background",
-          "description": "Query parameter",
-          "source": "maintainer"
-        },
-        {
-          "name": "ratio",
-          "in": "query",
-          "required": null,
-          "example": "",
-          "description": "Query parameter",
-          "source": "maintainer"
-        },
-        {
-          "name": "model",
-          "in": "query",
-          "required": null,
-          "example": "",
-          "description": "Query parameter",
-          "source": "maintainer"
-        },
-        {
-          "name": "prompt",
-          "in": "body",
-          "required": null,
-          "example": "A cinematic night market in Lagos at blue hour",
-          "description": "JSON body field",
-          "source": "maintainer"
-        },
-        {
-          "name": "ratio",
-          "in": "body",
-          "required": null,
-          "example": "16:9",
-          "description": "JSON body field",
-          "source": "maintainer"
-        },
-        {
-          "name": "model",
-          "in": "body",
-          "required": null,
-          "example": "stablediffusion_1_5",
-          "description": "JSON body field",
-          "source": "maintainer"
-        }
-      ],
-      "sample": {
-        "method": "GET",
-        "url": "https://api.lodearink.name.ng/image/flux-dev/submit?prompt=A+blue+sphere+on+a+dark+background",
-        "body": null,
-        "headers": {},
-        "payloadType": "raw",
-        "fields": []
-      },
-      "methodSamples": {
-        "GET": {
-          "method": "GET",
-          "url": "https://api.lodearink.name.ng/image/flux-dev/submit?prompt=A+blue+sphere+on+a+dark+background",
-          "body": null,
-          "headers": {},
-          "payloadType": "raw",
-          "fields": []
-        },
-        "POST": {
-          "method": "POST",
-          "url": "https://api.lodearink.name.ng/image/flux-dev/submit",
-          "body": {
-            "prompt": "A cinematic night market in Lagos at blue hour",
-            "ratio": "16:9",
-            "model": "stablediffusion_1_5"
-          },
-          "headers": {
-            "Content-Type": "application/json"
-          },
-          "payloadType": "json",
-          "fields": []
-        }
-      },
-      "formats": {
-        "GET": {
-          "query": {
-            "prompt": "",
-            "ratio": "",
-            "model": ""
-          }
-        },
-        "POST": {
-          "query": {},
-          "payloadType": "json",
-          "body": {
-            "prompt": "A cinematic night market in Lagos at blue hour",
-            "ratio": "16:9",
-            "model": "stablediffusion_1_5"
-          }
-        }
-      },
-      "evidence": [
-        {
-          "method": "GET",
-          "url": "https://api.lodearink.name.ng/image/flux-dev/submit?prompt=A+blue+sphere+on+a+dark+background",
-          "requestBody": null,
-          "requestFields": [],
-          "httpStatus": 404,
-          "contentType": "application/json",
-          "response": "{\n  \"owner\": \"Lodearink\",\n  \"ok\": false,\n  \"error\": \"Unknown endpoint: /image/flux-dev/submit. Visit /health for the full directory.\"\n}",
-          "responseTime": 57,
-          "checkedAt": "2026-11-30T14:05:47.103960+00:00",
-          "error": ""
-        },
-        {
-          "method": "POST",
-          "url": "https://api.lodearink.name.ng/image/flux-dev/submit",
-          "requestBody": {
-            "prompt": "A cinematic night market in Lagos at blue hour",
-            "ratio": "16:9",
-            "model": "stablediffusion_1_5"
-          },
-          "requestFields": [],
-          "httpStatus": 404,
-          "contentType": "application/json",
-          "response": "{\n  \"owner\": \"Lodearink\",\n  \"ok\": false,\n  \"error\": \"Unknown endpoint: /image/flux-dev/submit. Visit /health for the full directory.\"\n}",
-          "responseTime": 45,
-          "checkedAt": "2026-11-30T14:05:47.148594+00:00",
-          "error": ""
-        }
-      ],
-      "status": {
-        "state": "offline",
-        "checkedAt": "2026-11-30T14:05:47.148594+00:00",
-        "note": "Route not found."
-      },
-      "verified": false,
-      "listed": true,
-      "safeCheck": false
-    },
-    {
-      "path": "/image/flux/status",
-      "title": "Status",
-      "category": "Image AI",
-      "service": "Image Generation",
-      "description": "Image Generation \u00b7 Status",
-      "methods": [],
-      "providedMethods": [
-        "GET"
-      ],
-      "parameters": [
-        {
-          "name": "task_id",
-          "in": "query",
-          "required": null,
-          "example": "",
-          "description": "Query parameter",
-          "source": "maintainer"
-        }
-      ],
-      "sample": {
-        "method": "GET",
-        "url": "https://api.lodearink.name.ng/image/flux/status",
-        "body": null,
-        "headers": {},
-        "payloadType": "raw",
-        "fields": []
-      },
-      "methodSamples": {
-        "GET": {
-          "method": "GET",
-          "url": "https://api.lodearink.name.ng/image/flux/status",
-          "body": null,
-          "headers": {},
-          "payloadType": "raw",
-          "fields": []
-        }
-      },
-      "formats": {
-        "GET": {
-          "query": {
-            "task_id": ""
-          }
-        }
-      },
-      "evidence": [
-        {
-          "method": "GET",
-          "url": "https://api.lodearink.name.ng/image/flux/status",
-          "requestBody": null,
-          "requestFields": [],
-          "httpStatus": 404,
-          "contentType": "application/json",
-          "response": "{\n  \"owner\": \"Lodearink\",\n  \"ok\": false,\n  \"error\": \"Unknown endpoint: /image/flux/status. Visit /health for the full directory.\"\n}",
-          "responseTime": 59,
-          "checkedAt": "2026-11-30T14:05:47.207961+00:00",
-          "error": ""
-        }
-      ],
-      "status": {
-        "state": "unknown",
-        "checkedAt": "2026-11-30T14:05:47.207961+00:00",
-        "note": "Route was not found for the tested method."
-      },
-      "verified": false,
-      "listed": true,
-      "safeCheck": false
-    },
-    {
       "path": "/image/generate",
       "title": "Generate",
       "category": "Image AI",
@@ -15276,8 +14600,8 @@
       ],
       "status": {
         "state": "online",
-        "note": "Available",
-        "checkedAt": "2026-11-30T14:07:45.579148+00:00"
+        "checkedAt": "2026-11-30T14:07:45.579148+00:00",
+        "note": "Available"
       },
       "verified": true,
       "listed": true,
@@ -20339,8 +19663,8 @@
       ],
       "status": {
         "state": "online",
-        "note": "Available",
-        "checkedAt": "2026-11-30T14:07:42.379427+00:00"
+        "checkedAt": "2026-11-30T14:07:42.379427+00:00",
+        "note": "Available"
       },
       "verified": true,
       "listed": true,
@@ -20531,11 +19855,11 @@
         }
       ],
       "status": {
-        "state": "unknown",
+        "state": "online",
         "checkedAt": "2026-11-30T14:05:07.047727+00:00",
-        "note": "The request could not be completed."
+        "note": "Available"
       },
-      "verified": false,
+      "verified": true,
       "listed": true,
       "safeCheck": false
     },
@@ -20788,11 +20112,11 @@
         }
       ],
       "status": {
-        "state": "unknown",
+        "state": "online",
         "checkedAt": "2026-11-30T14:05:11.512061+00:00",
-        "note": "The request could not be completed."
+        "note": "Available"
       },
-      "verified": false,
+      "verified": true,
       "listed": true,
       "safeCheck": false
     },
@@ -21533,11 +20857,11 @@
         }
       ],
       "status": {
-        "state": "unknown",
+        "state": "online",
         "checkedAt": "2026-11-30T14:06:58.174292+00:00",
-        "note": "The request could not be completed."
+        "note": "Available"
       },
-      "verified": false,
+      "verified": true,
       "listed": true,
       "safeCheck": false
     },
@@ -21779,11 +21103,11 @@
         }
       ],
       "status": {
-        "state": "unknown",
+        "state": "online",
         "checkedAt": "2026-11-30T14:07:06.399213+00:00",
-        "note": "The request could not be completed."
+        "note": "Available"
       },
-      "verified": false,
+      "verified": true,
       "listed": true,
       "safeCheck": false
     },
@@ -22992,8 +22316,8 @@
       ],
       "status": {
         "state": "online",
-        "note": "Available",
-        "checkedAt": "2026-11-30T14:07:26.068484+00:00"
+        "checkedAt": "2026-11-30T14:07:26.068484+00:00",
+        "note": "Available"
       },
       "verified": true,
       "listed": true,
@@ -23086,8 +22410,8 @@
       ],
       "status": {
         "state": "online",
-        "note": "Available",
-        "checkedAt": "2026-11-30T14:07:37.177402+00:00"
+        "checkedAt": "2026-11-30T14:07:37.177402+00:00",
+        "note": "Available"
       },
       "verified": true,
       "listed": true,
@@ -23160,63 +22484,6 @@
         "note": "Available"
       },
       "verified": true,
-      "listed": true,
-      "safeCheck": false
-    },
-    {
-      "path": "/api.json",
-      "title": "Api.Json",
-      "category": "Overview",
-      "service": "API Directory",
-      "description": "API Directory \u00b7 Api.Json",
-      "methods": [],
-      "providedMethods": [
-        "GET"
-      ],
-      "parameters": [],
-      "sample": {
-        "method": "GET",
-        "url": "https://api.lodearink.name.ng/api.json",
-        "body": null,
-        "headers": {},
-        "payloadType": "raw",
-        "fields": []
-      },
-      "methodSamples": {
-        "GET": {
-          "method": "GET",
-          "url": "https://api.lodearink.name.ng/api.json",
-          "body": null,
-          "headers": {},
-          "payloadType": "raw",
-          "fields": []
-        }
-      },
-      "formats": {
-        "GET": {
-          "query": {}
-        }
-      },
-      "evidence": [
-        {
-          "method": "GET",
-          "url": "https://api.lodearink.name.ng/api.json",
-          "requestBody": null,
-          "requestFields": [],
-          "httpStatus": 404,
-          "contentType": "application/json",
-          "response": "{\n  \"owner\": \"Lodearink\",\n  \"ok\": false,\n  \"error\": \"Unknown endpoint: /api.json. Visit /health for the full directory.\"\n}",
-          "responseTime": 61,
-          "checkedAt": "2026-11-30T14:07:00.151557+00:00",
-          "error": ""
-        }
-      ],
-      "status": {
-        "state": "unknown",
-        "checkedAt": "2026-11-30T14:07:00.151557+00:00",
-        "note": "Route was not found for the tested method."
-      },
-      "verified": false,
       "listed": true,
       "safeCheck": false
     },
@@ -23569,11 +22836,11 @@
         }
       ],
       "status": {
-        "state": "unknown",
+        "state": "online",
         "checkedAt": "2026-11-30T14:02:39.387743+00:00",
-        "note": "The request could not be completed."
+        "note": "Available"
       },
-      "verified": false,
+      "verified": true,
       "listed": true,
       "safeCheck": false
     },
@@ -26310,303 +25577,6 @@
       "safeCheck": false
     },
     {
-      "path": "/ytdl/video/download",
-      "title": "Download",
-      "category": "Social Downloaders",
-      "service": "YouTube Video Downloader",
-      "description": "YouTube Video Downloader \u00b7 Download",
-      "methods": [],
-      "providedMethods": [
-        "GET"
-      ],
-      "parameters": [
-        {
-          "name": "url",
-          "in": "query",
-          "required": null,
-          "example": "https://www.youtube.com/watch?v=Wi-HjAXdKoA",
-          "description": "Query parameter",
-          "source": "maintainer"
-        },
-        {
-          "name": "format",
-          "in": "query",
-          "required": null,
-          "example": "mp3",
-          "description": "Query parameter",
-          "source": "maintainer"
-        },
-        {
-          "name": "quality",
-          "in": "query",
-          "required": null,
-          "example": "hqdefault",
-          "description": "Query parameter",
-          "source": "maintainer"
-        },
-        {
-          "name": "redirect",
-          "in": "query",
-          "required": null,
-          "example": "",
-          "description": "Query parameter",
-          "source": "maintainer"
-        },
-        {
-          "name": "direct",
-          "in": "query",
-          "required": null,
-          "example": "",
-          "description": "Query parameter",
-          "source": "maintainer"
-        }
-      ],
-      "sample": {
-        "method": "GET",
-        "url": "https://api.lodearink.name.ng/ytdl/video/download?url=https%3A%2F%2Fwww.youtube.com%2Fwatch%3Fv%3DWi-HjAXdKoA&format=mp3&quality=hqdefault",
-        "body": null,
-        "headers": {},
-        "payloadType": "raw",
-        "fields": []
-      },
-      "methodSamples": {
-        "GET": {
-          "method": "GET",
-          "url": "https://api.lodearink.name.ng/ytdl/video/download?url=https%3A%2F%2Fwww.youtube.com%2Fwatch%3Fv%3DWi-HjAXdKoA&format=mp3&quality=hqdefault",
-          "body": null,
-          "headers": {},
-          "payloadType": "raw",
-          "fields": []
-        }
-      },
-      "formats": {
-        "GET": {
-          "query": {
-            "url": "",
-            "format": "",
-            "quality": "",
-            "redirect": "",
-            "direct": ""
-          }
-        }
-      },
-      "evidence": [
-        {
-          "method": "GET",
-          "url": "https://api.lodearink.name.ng/ytdl/video/download?url=https%3A%2F%2Fwww.youtube.com%2Fwatch%3Fv%3DWi-HjAXdKoA&format=mp3&quality=hqdefault",
-          "requestBody": null,
-          "requestFields": [],
-          "httpStatus": 404,
-          "contentType": "application/json",
-          "response": "{\n  \"owner\": \"Lodearink\",\n  \"ok\": false,\n  \"error\": \"Unknown ytdl endpoint. Try /ytdl/info, /ytdl/url, /ytdl/download, /ytdl/stream, /ytdl/search, /ytdl/thumb, /ytdl/batch\"\n}",
-          "responseTime": 69,
-          "checkedAt": "2026-11-30T14:07:02.282257+00:00",
-          "error": ""
-        }
-      ],
-      "status": {
-        "state": "unknown",
-        "checkedAt": "2026-11-30T14:07:02.282257+00:00",
-        "note": "Route was not found for the tested method."
-      },
-      "verified": false,
-      "listed": true,
-      "safeCheck": false
-    },
-    {
-      "path": "/ytdl/video/formats",
-      "title": "Formats",
-      "category": "Social Downloaders",
-      "service": "YouTube Video Downloader",
-      "description": "YouTube Video Downloader \u00b7 Formats",
-      "methods": [],
-      "providedMethods": [
-        "GET"
-      ],
-      "parameters": [
-        {
-          "name": "url",
-          "in": "query",
-          "required": null,
-          "example": "https://www.youtube.com/watch?v=Wi-HjAXdKoA",
-          "description": "Query parameter",
-          "source": "maintainer"
-        }
-      ],
-      "sample": {
-        "method": "GET",
-        "url": "https://api.lodearink.name.ng/ytdl/video/formats?url=https%3A%2F%2Fwww.youtube.com%2Fwatch%3Fv%3DWi-HjAXdKoA",
-        "body": null,
-        "headers": {},
-        "payloadType": "raw",
-        "fields": []
-      },
-      "methodSamples": {
-        "GET": {
-          "method": "GET",
-          "url": "https://api.lodearink.name.ng/ytdl/video/formats?url=https%3A%2F%2Fwww.youtube.com%2Fwatch%3Fv%3DWi-HjAXdKoA",
-          "body": null,
-          "headers": {},
-          "payloadType": "raw",
-          "fields": []
-        }
-      },
-      "formats": {
-        "GET": {
-          "query": {
-            "url": ""
-          }
-        }
-      },
-      "evidence": [
-        {
-          "method": "GET",
-          "url": "https://api.lodearink.name.ng/ytdl/video/formats?url=https%3A%2F%2Fwww.youtube.com%2Fwatch%3Fv%3DWi-HjAXdKoA",
-          "requestBody": null,
-          "requestFields": [],
-          "httpStatus": 404,
-          "contentType": "application/json",
-          "response": "{\n  \"owner\": \"Lodearink\",\n  \"ok\": false,\n  \"error\": \"Unknown ytdl endpoint. Try /ytdl/info, /ytdl/url, /ytdl/download, /ytdl/stream, /ytdl/search, /ytdl/thumb, /ytdl/batch\"\n}",
-          "responseTime": 60,
-          "checkedAt": "2026-11-30T14:07:02.342808+00:00",
-          "error": ""
-        }
-      ],
-      "status": {
-        "state": "unknown",
-        "checkedAt": "2026-11-30T14:07:02.342808+00:00",
-        "note": "Route was not found for the tested method."
-      },
-      "verified": false,
-      "listed": true,
-      "safeCheck": false
-    },
-    {
-      "path": "/ytdl/video/health",
-      "title": "Health",
-      "category": "Social Downloaders",
-      "service": "YouTube Video Downloader",
-      "description": "YouTube Video Downloader \u00b7 Health",
-      "methods": [],
-      "providedMethods": [
-        "GET"
-      ],
-      "parameters": [],
-      "sample": {
-        "method": "GET",
-        "url": "https://api.lodearink.name.ng/ytdl/video/health",
-        "body": null,
-        "headers": {},
-        "payloadType": "raw",
-        "fields": []
-      },
-      "methodSamples": {
-        "GET": {
-          "method": "GET",
-          "url": "https://api.lodearink.name.ng/ytdl/video/health",
-          "body": null,
-          "headers": {},
-          "payloadType": "raw",
-          "fields": []
-        }
-      },
-      "formats": {
-        "GET": {
-          "query": {}
-        }
-      },
-      "evidence": [
-        {
-          "method": "GET",
-          "url": "https://api.lodearink.name.ng/ytdl/video/health",
-          "requestBody": null,
-          "requestFields": [],
-          "httpStatus": 404,
-          "contentType": "application/json",
-          "response": "{\n  \"owner\": \"Lodearink\",\n  \"ok\": false,\n  \"error\": \"Unknown ytdl endpoint. Try /ytdl/info, /ytdl/url, /ytdl/download, /ytdl/stream, /ytdl/search, /ytdl/thumb, /ytdl/batch\"\n}",
-          "responseTime": 54,
-          "checkedAt": "2026-11-30T14:07:02.396741+00:00",
-          "error": ""
-        }
-      ],
-      "status": {
-        "state": "unknown",
-        "checkedAt": "2026-11-30T14:07:02.396741+00:00",
-        "note": "Route was not found for the tested method."
-      },
-      "verified": false,
-      "listed": true,
-      "safeCheck": false
-    },
-    {
-      "path": "/ytdl/video/info",
-      "title": "Info",
-      "category": "Social Downloaders",
-      "service": "YouTube Video Downloader",
-      "description": "YouTube Video Downloader \u00b7 Info",
-      "methods": [],
-      "providedMethods": [
-        "GET"
-      ],
-      "parameters": [
-        {
-          "name": "url",
-          "in": "query",
-          "required": null,
-          "example": "https://www.youtube.com/watch?v=Wi-HjAXdKoA",
-          "description": "Query parameter",
-          "source": "maintainer"
-        }
-      ],
-      "sample": {
-        "method": "GET",
-        "url": "https://api.lodearink.name.ng/ytdl/video/info?url=https%3A%2F%2Fwww.youtube.com%2Fwatch%3Fv%3DWi-HjAXdKoA",
-        "body": null,
-        "headers": {},
-        "payloadType": "raw",
-        "fields": []
-      },
-      "methodSamples": {
-        "GET": {
-          "method": "GET",
-          "url": "https://api.lodearink.name.ng/ytdl/video/info?url=https%3A%2F%2Fwww.youtube.com%2Fwatch%3Fv%3DWi-HjAXdKoA",
-          "body": null,
-          "headers": {},
-          "payloadType": "raw",
-          "fields": []
-        }
-      },
-      "formats": {
-        "GET": {
-          "query": {
-            "url": ""
-          }
-        }
-      },
-      "evidence": [
-        {
-          "method": "GET",
-          "url": "https://api.lodearink.name.ng/ytdl/video/info?url=https%3A%2F%2Fwww.youtube.com%2Fwatch%3Fv%3DWi-HjAXdKoA",
-          "requestBody": null,
-          "requestFields": [],
-          "httpStatus": 404,
-          "contentType": "application/json",
-          "response": "{\n  \"owner\": \"Lodearink\",\n  \"ok\": false,\n  \"error\": \"Unknown ytdl endpoint. Try /ytdl/info, /ytdl/url, /ytdl/download, /ytdl/stream, /ytdl/search, /ytdl/thumb, /ytdl/batch\"\n}",
-          "responseTime": 57,
-          "checkedAt": "2026-11-30T14:07:02.453925+00:00",
-          "error": ""
-        }
-      ],
-      "status": {
-        "state": "unknown",
-        "checkedAt": "2026-11-30T14:07:02.453925+00:00",
-        "note": "Route was not found for the tested method."
-      },
-      "verified": false,
-      "listed": true,
-      "safeCheck": false
-    },
-    {
       "path": "/ytdl/batch",
       "title": "Batch",
       "category": "Social Downloaders",
@@ -27473,8 +26443,8 @@
       ],
       "status": {
         "state": "online",
-        "note": "Available",
-        "checkedAt": "2026-11-30T14:07:18.171704+00:00"
+        "checkedAt": "2026-11-30T14:07:18.171704+00:00",
+        "note": "Available"
       },
       "verified": true,
       "listed": true,
@@ -27555,8 +26525,8 @@
       ],
       "status": {
         "state": "online",
-        "note": "Available",
-        "checkedAt": "2026-11-30T14:07:18.054355+00:00"
+        "checkedAt": "2026-11-30T14:07:18.054355+00:00",
+        "note": "Available"
       },
       "verified": true,
       "listed": true,
@@ -27777,8 +26747,8 @@
       ],
       "status": {
         "state": "online",
-        "note": "Available",
-        "checkedAt": "2026-11-30T14:07:17.969048+00:00"
+        "checkedAt": "2026-11-30T14:07:17.969048+00:00",
+        "note": "Available"
       },
       "verified": true,
       "listed": true,
@@ -27859,8 +26829,8 @@
       ],
       "status": {
         "state": "online",
-        "note": "Available",
-        "checkedAt": "2026-11-30T14:07:17.868915+00:00"
+        "checkedAt": "2026-11-30T14:07:17.868915+00:00",
+        "note": "Available"
       },
       "verified": true,
       "listed": true,
@@ -28303,7 +27273,10 @@
       "category": "Text AI",
       "service": "AI Models",
       "description": "AI Models \u00b7 :Slug",
-      "methods": [],
+      "methods": [
+        "GET",
+        "POST"
+      ],
       "providedMethods": [
         "GET",
         "POST"
@@ -28329,14 +27302,14 @@
           "name": "slug",
           "in": "path",
           "required": true,
-          "example": "pfp-irby63cv",
+          "example": "nvidia-nemotron-3-5-lightning-free",
           "description": "Path parameter",
           "source": "maintainer"
         }
       ],
       "sample": {
         "method": "GET",
-        "url": "https://api.lodearink.name.ng/ai/love-case?q=Who+directed+the+movie+Arrival%3F",
+        "url": "https://api.lodearink.name.ng/ai/nvidia-nemotron-3-5-lightning-free?q=Who+directed+the+movie+Arrival%3F",
         "body": null,
         "headers": {},
         "payloadType": "raw",
@@ -28345,7 +27318,7 @@
       "methodSamples": {
         "GET": {
           "method": "GET",
-          "url": "https://api.lodearink.name.ng/ai/love-case?q=Who+directed+the+movie+Arrival%3F",
+          "url": "https://api.lodearink.name.ng/ai/nvidia-nemotron-3-5-lightning-free?q=Who+directed+the+movie+Arrival%3F",
           "body": null,
           "headers": {},
           "payloadType": "raw",
@@ -28353,7 +27326,7 @@
         },
         "POST": {
           "method": "POST",
-          "url": "https://api.lodearink.name.ng/ai/love-case",
+          "url": "https://api.lodearink.name.ng/ai/nvidia-nemotron-3-5-lightning-free",
           "body": {
             "messages": [
               {
@@ -28391,19 +27364,19 @@
       "evidence": [
         {
           "method": "GET",
-          "url": "https://api.lodearink.name.ng/ai/love-case?q=Who+directed+the+movie+Arrival%3F",
+          "url": "https://api.lodearink.name.ng/ai/nvidia-nemotron-3-5-lightning-free?q=Who+directed+the+movie+Arrival%3F",
           "requestBody": null,
           "requestFields": [],
-          "httpStatus": 404,
+          "httpStatus": 502,
           "contentType": "application/json",
-          "response": "{\n  \"owner\": \"Lodearink\",\n  \"ok\": false,\n  \"error\": \"Unknown endpoint: /ai/love-case. Visit /health for the full directory.\"\n}",
-          "responseTime": 65,
-          "checkedAt": "2026-11-30T14:07:02.838251+00:00",
+          "response": "{\n  \"owner\": \"Lodearink\",\n  \"ok\": false,\n  \"error\": \"Upstream 401: Your authentication token is invalid. Please sign in again.\"\n}",
+          "responseTime": 415,
+          "checkedAt": "2026-11-30T14:32:42.415475+00:00",
           "error": ""
         },
         {
           "method": "POST",
-          "url": "https://api.lodearink.name.ng/ai/love-case",
+          "url": "https://api.lodearink.name.ng/ai/nvidia-nemotron-3-5-lightning-free",
           "requestBody": {
             "messages": [
               {
@@ -28413,18 +27386,18 @@
             ]
           },
           "requestFields": [],
-          "httpStatus": 404,
+          "httpStatus": 502,
           "contentType": "application/json",
-          "response": "{\n  \"owner\": \"Lodearink\",\n  \"ok\": false,\n  \"error\": \"Unknown endpoint: /ai/love-case. Visit /health for the full directory.\"\n}",
-          "responseTime": 58,
-          "checkedAt": "2026-11-30T14:07:02.896307+00:00",
+          "response": "{\n  \"owner\": \"Lodearink\",\n  \"ok\": false,\n  \"error\": \"Upstream 401: Your authentication token is invalid. Please sign in again.\"\n}",
+          "responseTime": 273,
+          "checkedAt": "2026-11-30T14:32:42.688884+00:00",
           "error": ""
         }
       ],
       "status": {
-        "state": "offline",
-        "checkedAt": "2026-11-30T14:07:02.896307+00:00",
-        "note": "Route not found."
+        "state": "degraded",
+        "checkedAt": "2026-11-30T14:32:42.688884+00:00",
+        "note": "Upstream 401: Your authentication token is invalid. Please sign in again."
       },
       "verified": false,
       "listed": true,
@@ -28436,7 +27409,10 @@
       "category": "Text AI",
       "service": "AI Models",
       "description": "AI Models \u00b7 Chat",
-      "methods": [],
+      "methods": [
+        "GET",
+        "POST"
+      ],
       "providedMethods": [
         "GET",
         "POST"
@@ -28462,14 +27438,14 @@
           "name": "slug",
           "in": "path",
           "required": true,
-          "example": "pfp-irby63cv",
+          "example": "nvidia-nemotron-3-5-lightning-free",
           "description": "Path parameter",
           "source": "maintainer"
         }
       ],
       "sample": {
         "method": "GET",
-        "url": "https://api.lodearink.name.ng/ai/love-case/chat?q=Name+three+memorable+science+fiction+films.",
+        "url": "https://api.lodearink.name.ng/ai/nvidia-nemotron-3-5-lightning-free/chat?q=Name+three+memorable+science+fiction+films.",
         "body": null,
         "headers": {},
         "payloadType": "raw",
@@ -28478,7 +27454,7 @@
       "methodSamples": {
         "GET": {
           "method": "GET",
-          "url": "https://api.lodearink.name.ng/ai/love-case/chat?q=Name+three+memorable+science+fiction+films.",
+          "url": "https://api.lodearink.name.ng/ai/nvidia-nemotron-3-5-lightning-free/chat?q=Name+three+memorable+science+fiction+films.",
           "body": null,
           "headers": {},
           "payloadType": "raw",
@@ -28486,7 +27462,7 @@
         },
         "POST": {
           "method": "POST",
-          "url": "https://api.lodearink.name.ng/ai/love-case/chat",
+          "url": "https://api.lodearink.name.ng/ai/nvidia-nemotron-3-5-lightning-free/chat",
           "body": {
             "messages": [
               {
@@ -28524,19 +27500,19 @@
       "evidence": [
         {
           "method": "GET",
-          "url": "https://api.lodearink.name.ng/ai/love-case/chat?q=Name+three+memorable+science+fiction+films.",
+          "url": "https://api.lodearink.name.ng/ai/nvidia-nemotron-3-5-lightning-free/chat?q=Name+three+memorable+science+fiction+films.",
           "requestBody": null,
           "requestFields": [],
-          "httpStatus": 404,
+          "httpStatus": 502,
           "contentType": "application/json",
-          "response": "{\n  \"owner\": \"Lodearink\",\n  \"ok\": false,\n  \"error\": \"Unknown endpoint: /ai/love-case/chat. Visit /health for the full directory.\"\n}",
-          "responseTime": 83,
-          "checkedAt": "2026-11-30T14:07:02.963366+00:00",
+          "response": "{\n  \"owner\": \"Lodearink\",\n  \"ok\": false,\n  \"error\": \"Upstream 401: Your authentication token is invalid. Please sign in again.\"\n}",
+          "responseTime": 283,
+          "checkedAt": "2026-11-30T14:32:42.971865+00:00",
           "error": ""
         },
         {
           "method": "POST",
-          "url": "https://api.lodearink.name.ng/ai/love-case/chat",
+          "url": "https://api.lodearink.name.ng/ai/nvidia-nemotron-3-5-lightning-free/chat",
           "requestBody": {
             "messages": [
               {
@@ -28546,18 +27522,18 @@
             ]
           },
           "requestFields": [],
-          "httpStatus": 404,
+          "httpStatus": 502,
           "contentType": "application/json",
-          "response": "{\n  \"owner\": \"Lodearink\",\n  \"ok\": false,\n  \"error\": \"Unknown endpoint: /ai/love-case/chat. Visit /health for the full directory.\"\n}",
-          "responseTime": 57,
-          "checkedAt": "2026-11-30T14:07:03.019907+00:00",
+          "response": "{\n  \"owner\": \"Lodearink\",\n  \"ok\": false,\n  \"error\": \"Upstream 401: Your authentication token is invalid. Please sign in again.\"\n}",
+          "responseTime": 264,
+          "checkedAt": "2026-11-30T14:32:43.235922+00:00",
           "error": ""
         }
       ],
       "status": {
-        "state": "offline",
-        "checkedAt": "2026-11-30T14:07:03.019907+00:00",
-        "note": "Route not found."
+        "state": "degraded",
+        "checkedAt": "2026-11-30T14:32:43.235922+00:00",
+        "note": "Upstream 401: Your authentication token is invalid. Please sign in again."
       },
       "verified": false,
       "listed": true,
@@ -28569,7 +27545,9 @@
       "category": "Text AI",
       "service": "AI Models",
       "description": "AI Models \u00b7 Health",
-      "methods": [],
+      "methods": [
+        "GET"
+      ],
       "providedMethods": [
         "GET"
       ],
@@ -28578,14 +27556,14 @@
           "name": "slug",
           "in": "path",
           "required": true,
-          "example": "pfp-irby63cv",
+          "example": "nvidia-nemotron-3-5-lightning-free",
           "description": "Path parameter",
           "source": "maintainer"
         }
       ],
       "sample": {
         "method": "GET",
-        "url": "https://api.lodearink.name.ng/ai/love-case/health",
+        "url": "https://api.lodearink.name.ng/ai/nvidia-nemotron-3-5-lightning-free/health",
         "body": null,
         "headers": {},
         "payloadType": "raw",
@@ -28594,7 +27572,7 @@
       "methodSamples": {
         "GET": {
           "method": "GET",
-          "url": "https://api.lodearink.name.ng/ai/love-case/health",
+          "url": "https://api.lodearink.name.ng/ai/nvidia-nemotron-3-5-lightning-free/health",
           "body": null,
           "headers": {},
           "payloadType": "raw",
@@ -28609,23 +27587,23 @@
       "evidence": [
         {
           "method": "GET",
-          "url": "https://api.lodearink.name.ng/ai/love-case/health",
+          "url": "https://api.lodearink.name.ng/ai/nvidia-nemotron-3-5-lightning-free/health",
           "requestBody": null,
           "requestFields": [],
-          "httpStatus": 404,
+          "httpStatus": 200,
           "contentType": "application/json",
-          "response": "{\n  \"owner\": \"Lodearink\",\n  \"ok\": false,\n  \"error\": \"Unknown endpoint: /ai/love-case/health. Visit /health for the full directory.\"\n}",
-          "responseTime": 60,
-          "checkedAt": "2026-11-30T14:07:02.956489+00:00",
+          "response": "{\n  \"owner\": \"Lodearink\",\n  \"ok\": true,\n  \"model\": \"nvidia/nemotron-3.5-lightning:free\",\n  \"label\": \"NVIDIA Nemotron 3.5 Lightning\",\n  \"context\": \"1M\",\n  \"vision\": false,\n  \"provider\": \"KiloCode Gateway\",\n  \"endpoints\": {\n    \"GET /ai/nvidia-nemotron-3-5-lightning-free/chat?q=\": \"simple GET\",\n    \"POST /ai/nvidia-nemotron-3-5-lightning-free/chat\": \"{messages}\",\n    \"POST /ai/nvidia-nemotron-3-5-lightning-free/v1/chat/completions\": \"OpenAI-compatible\",\n    \"POST /ai/nvidia-nemotron-3-5-lightning-free/v1/messages\": \"Anthropic-compatible\"\n  }\n}",
+          "responseTime": 132,
+          "checkedAt": "2026-11-30T14:32:43.367776+00:00",
           "error": ""
         }
       ],
       "status": {
-        "state": "unknown",
-        "checkedAt": "2026-11-30T14:07:02.956489+00:00",
-        "note": "Route was not found for the tested method."
+        "state": "online",
+        "checkedAt": "2026-11-30T14:32:43.367776+00:00",
+        "note": "Available"
       },
-      "verified": false,
+      "verified": true,
       "listed": true,
       "safeCheck": false
     },
@@ -28635,7 +27613,9 @@
       "category": "Text AI",
       "service": "AI Models",
       "description": "AI Models \u00b7 Completions",
-      "methods": [],
+      "methods": [
+        "POST"
+      ],
       "providedMethods": [
         "POST"
       ],
@@ -28652,14 +27632,14 @@
           "name": "slug",
           "in": "path",
           "required": true,
-          "example": "pfp-irby63cv",
+          "example": "nvidia-nemotron-3-5-lightning-free",
           "description": "Path parameter",
           "source": "maintainer"
         }
       ],
       "sample": {
         "method": "POST",
-        "url": "https://api.lodearink.name.ng/ai/love-case/v1/chat/completions",
+        "url": "https://api.lodearink.name.ng/ai/nvidia-nemotron-3-5-lightning-free/v1/chat/completions",
         "body": {
           "messages": [
             {
@@ -28677,7 +27657,7 @@
       "methodSamples": {
         "POST": {
           "method": "POST",
-          "url": "https://api.lodearink.name.ng/ai/love-case/v1/chat/completions",
+          "url": "https://api.lodearink.name.ng/ai/nvidia-nemotron-3-5-lightning-free/v1/chat/completions",
           "body": {
             "messages": [
               {
@@ -28710,7 +27690,7 @@
       "evidence": [
         {
           "method": "POST",
-          "url": "https://api.lodearink.name.ng/ai/love-case/v1/chat/completions",
+          "url": "https://api.lodearink.name.ng/ai/nvidia-nemotron-3-5-lightning-free/v1/chat/completions",
           "requestBody": {
             "messages": [
               {
@@ -28720,18 +27700,18 @@
             ]
           },
           "requestFields": [],
-          "httpStatus": 404,
+          "httpStatus": 502,
           "contentType": "application/json",
-          "response": "{\n  \"owner\": \"Lodearink\",\n  \"ok\": false,\n  \"error\": \"Unknown endpoint: /ai/love-case/v1/chat/completions. Visit /health for the full directory.\"\n}",
-          "responseTime": 98,
-          "checkedAt": "2026-11-30T14:07:03.054561+00:00",
+          "response": "{\n  \"owner\": \"Lodearink\",\n  \"ok\": false,\n  \"error\": \"Upstream 401: Your authentication token is invalid. Please sign in again.\"\n}",
+          "responseTime": 285,
+          "checkedAt": "2026-11-30T14:32:43.653119+00:00",
           "error": ""
         }
       ],
       "status": {
-        "state": "unknown",
-        "checkedAt": "2026-11-30T14:07:03.054561+00:00",
-        "note": "Route was not found for the tested method."
+        "state": "degraded",
+        "checkedAt": "2026-11-30T14:32:43.653119+00:00",
+        "note": "Upstream 401: Your authentication token is invalid. Please sign in again."
       },
       "verified": false,
       "listed": true,
@@ -28743,7 +27723,9 @@
       "category": "Text AI",
       "service": "AI Models",
       "description": "AI Models \u00b7 Messages",
-      "methods": [],
+      "methods": [
+        "POST"
+      ],
       "providedMethods": [
         "POST"
       ],
@@ -28760,14 +27742,14 @@
           "name": "slug",
           "in": "path",
           "required": true,
-          "example": "pfp-irby63cv",
+          "example": "nvidia-nemotron-3-5-lightning-free",
           "description": "Path parameter",
           "source": "maintainer"
         }
       ],
       "sample": {
         "method": "POST",
-        "url": "https://api.lodearink.name.ng/ai/love-case/v1/messages",
+        "url": "https://api.lodearink.name.ng/ai/nvidia-nemotron-3-5-lightning-free/v1/messages",
         "body": {
           "messages": [
             {
@@ -28785,7 +27767,7 @@
       "methodSamples": {
         "POST": {
           "method": "POST",
-          "url": "https://api.lodearink.name.ng/ai/love-case/v1/messages",
+          "url": "https://api.lodearink.name.ng/ai/nvidia-nemotron-3-5-lightning-free/v1/messages",
           "body": {
             "messages": [
               {
@@ -28818,7 +27800,7 @@
       "evidence": [
         {
           "method": "POST",
-          "url": "https://api.lodearink.name.ng/ai/love-case/v1/messages",
+          "url": "https://api.lodearink.name.ng/ai/nvidia-nemotron-3-5-lightning-free/v1/messages",
           "requestBody": {
             "messages": [
               {
@@ -28828,18 +27810,18 @@
             ]
           },
           "requestFields": [],
-          "httpStatus": 404,
+          "httpStatus": 502,
           "contentType": "application/json",
-          "response": "{\n  \"owner\": \"Lodearink\",\n  \"ok\": false,\n  \"error\": \"Unknown endpoint: /ai/love-case/v1/messages. Visit /health for the full directory.\"\n}",
-          "responseTime": 75,
-          "checkedAt": "2026-11-30T14:07:03.046320+00:00",
+          "response": "{\n  \"owner\": \"Lodearink\",\n  \"ok\": false,\n  \"error\": \"Upstream 401: Your authentication token is invalid. Please sign in again.\"\n}",
+          "responseTime": 323,
+          "checkedAt": "2026-11-30T14:32:43.976721+00:00",
           "error": ""
         }
       ],
       "status": {
-        "state": "unknown",
-        "checkedAt": "2026-11-30T14:07:03.046320+00:00",
-        "note": "Route was not found for the tested method."
+        "state": "degraded",
+        "checkedAt": "2026-11-30T14:32:43.976721+00:00",
+        "note": "Upstream 401: Your authentication token is invalid. Please sign in again."
       },
       "verified": false,
       "listed": true,
@@ -31324,7 +30306,7 @@
           "name": "address",
           "in": "query",
           "required": null,
-          "example": "",
+          "example": "[redacted]",
           "description": "Query parameter",
           "source": "maintainer"
         },
@@ -31389,7 +30371,7 @@
           "requestFields": [],
           "httpStatus": 200,
           "contentType": "application/json; charset=utf-8",
-          "response": "{\n  \"owner\": \"Lodearink\",\n  \"ok\": true,\n  \"success\": true,\n  \"inbox\": {\n    \"_id\": \"e3f58fb4-b757-4385-b2d7-eb59390c9f78\",\n    \"address\": \"mekt8mdk@noxxyrorr.biz.id\",\n    \"username\": \"mekt8mdk\",\n    \"domain\": \"noxxyrorr.biz.id\",\n    \"sessionId\": \"c05b7314-35d5-4481-aaf9-757b68423ceb\",\n    \"emailCount\": 0,\n    \"lastActivity\": \"2026-11-30T14:07:09.196Z\",\n    \"expiresAt\": \"2026-12-01T14:07:09.196Z\",\n    \"active\": true,\n    \"createdAt\": \"2026-11-30T14:07:09.196Z\"\n  },\n  \"emails\": [],\n  \"sessionId\": \"c05b7314-35d5-4481-aaf9-757b68423ceb\"\n}",
+          "response": "{\n  \"owner\": \"Lodearink\",\n  \"ok\": true,\n  \"success\": true,\n  \"inbox\": {\n    \"_id\": \"e3f58fb4-b757-4385-b2d7-eb59390c9f78\",\n    \"address\": \"[redacted email]\",\n    \"username\": \"mekt8mdk\",\n    \"domain\": \"noxxyrorr.biz.id\",\n    \"sessionId\": \"c05b7314-35d5-4481-aaf9-757b68423ceb\",\n    \"emailCount\": 0,\n    \"lastActivity\": \"2026-11-30T14:07:09.196Z\",\n    \"expiresAt\": \"2026-12-01T14:07:09.196Z\",\n    \"active\": true,\n    \"createdAt\": \"2026-11-30T14:07:09.196Z\"\n  },\n  \"emails\": [],\n  \"sessionId\": \"c05b7314-35d5-4481-aaf9-757b68423ceb\"\n}",
           "responseTime": 1152,
           "checkedAt": "2026-11-30T14:07:10.035440+00:00",
           "error": ""
@@ -31403,7 +30385,7 @@
           "requestFields": [],
           "httpStatus": 200,
           "contentType": "application/json; charset=utf-8",
-          "response": "{\n  \"owner\": \"Lodearink\",\n  \"ok\": true,\n  \"success\": true,\n  \"inbox\": {\n    \"_id\": \"1a192dee-7748-42be-b4a6-9cc40c92788d\",\n    \"address\": \"sample-user@noxxyrorr.biz.id\",\n    \"username\": \"sample-user\",\n    \"domain\": \"noxxyrorr.biz.id\",\n    \"sessionId\": \"c9a90853-02ad-4612-8ea2-82cf6b0e88a2\",\n    \"emailCount\": 0,\n    \"lastActivity\": \"2026-11-30T14:07:10.138Z\",\n    \"expiresAt\": \"2026-12-01T14:07:10.138Z\",\n    \"active\": true,\n    \"createdAt\": \"2026-11-30T14:07:10.138Z\"\n  },\n  \"emails\": [],\n  \"sessionId\": \"c9a90853-02ad-4612-8ea2-82cf6b0e88a2\"\n}",
+          "response": "{\n  \"owner\": \"Lodearink\",\n  \"ok\": true,\n  \"success\": true,\n  \"inbox\": {\n    \"_id\": \"1a192dee-7748-42be-b4a6-9cc40c92788d\",\n    \"address\": \"[redacted email]\",\n    \"username\": \"sample-user\",\n    \"domain\": \"noxxyrorr.biz.id\",\n    \"sessionId\": \"c9a90853-02ad-4612-8ea2-82cf6b0e88a2\",\n    \"emailCount\": 0,\n    \"lastActivity\": \"2026-11-30T14:07:10.138Z\",\n    \"expiresAt\": \"2026-12-01T14:07:10.138Z\",\n    \"active\": true,\n    \"createdAt\": \"2026-11-30T14:07:10.138Z\"\n  },\n  \"emails\": [],\n  \"sessionId\": \"c9a90853-02ad-4612-8ea2-82cf6b0e88a2\"\n}",
           "responseTime": 893,
           "checkedAt": "2026-11-30T14:07:10.928741+00:00",
           "error": ""
@@ -31435,7 +30417,7 @@
           "name": "email",
           "in": "query",
           "required": null,
-          "example": "",
+          "example": "[redacted]",
           "description": "Query parameter",
           "source": "maintainer"
         },
@@ -31573,7 +30555,7 @@
           "name": "email",
           "in": "query",
           "required": null,
-          "example": "",
+          "example": "[redacted]",
           "description": "Query parameter",
           "source": "maintainer"
         }
@@ -31752,7 +30734,7 @@
           "name": "email",
           "in": "query",
           "required": null,
-          "example": "",
+          "example": "[redacted]",
           "description": "Query parameter",
           "source": "maintainer"
         }
@@ -33098,8 +32080,8 @@
       ],
       "status": {
         "state": "online",
-        "note": "Available",
-        "checkedAt": "2026-11-30T14:07:26.949615+00:00"
+        "checkedAt": "2026-11-30T14:07:26.949615+00:00",
+        "note": "Available"
       },
       "verified": true,
       "listed": true,
@@ -33111,7 +32093,10 @@
       "category": "Vision AI",
       "service": "AI Models",
       "description": "AI Models \u00b7 Vision",
-      "methods": [],
+      "methods": [
+        "GET",
+        "POST"
+      ],
       "providedMethods": [
         "GET",
         "POST"
@@ -33121,7 +32106,7 @@
           "name": "messages",
           "in": "query",
           "required": null,
-          "example": "",
+          "example": "[{\"role\":\"user\",\"content\":[{\"type\":\"text\",\"text\":\"Describe the main subject in this image.\"},{\"type\":\"image_url\",\"image_url\":{\"url\":\"https://i.ibb.co/V07DrJhG/image-1795678603774.jpg\"}}]}]",
           "description": "Query parameter",
           "source": "maintainer"
         },
@@ -33137,14 +32122,14 @@
           "name": "slug",
           "in": "path",
           "required": true,
-          "example": "pfp-irby63cv",
+          "example": "nvidia-nemotron-3-nano-omni-30b-a3b-free",
           "description": "Path parameter",
           "source": "maintainer"
         }
       ],
       "sample": {
         "method": "GET",
-        "url": "https://api.lodearink.name.ng/ai/love-case/vision",
+        "url": "https://api.lodearink.name.ng/ai/nvidia-nemotron-3-nano-omni-30b-a3b-free/vision?messages=%5B%7B%22role%22%3A%22user%22%2C%22content%22%3A%5B%7B%22type%22%3A%22text%22%2C%22text%22%3A%22Describe+the+main+subject+in+this+image.%22%7D%2C%7B%22type%22%3A%22image_url%22%2C%22image_url%22%3A%7B%22url%22%3A%22https%3A%2F%2Fi.ibb.co%2FV07DrJhG%2Fimage-1795678603774.jpg%22%7D%7D%5D%7D%5D",
         "body": null,
         "headers": {},
         "payloadType": "raw",
@@ -33153,7 +32138,7 @@
       "methodSamples": {
         "GET": {
           "method": "GET",
-          "url": "https://api.lodearink.name.ng/ai/love-case/vision",
+          "url": "https://api.lodearink.name.ng/ai/nvidia-nemotron-3-nano-omni-30b-a3b-free/vision?messages=%5B%7B%22role%22%3A%22user%22%2C%22content%22%3A%5B%7B%22type%22%3A%22text%22%2C%22text%22%3A%22Describe+the+main+subject+in+this+image.%22%7D%2C%7B%22type%22%3A%22image_url%22%2C%22image_url%22%3A%7B%22url%22%3A%22https%3A%2F%2Fi.ibb.co%2FV07DrJhG%2Fimage-1795678603774.jpg%22%7D%7D%5D%7D%5D",
           "body": null,
           "headers": {},
           "payloadType": "raw",
@@ -33161,7 +32146,7 @@
         },
         "POST": {
           "method": "POST",
-          "url": "https://api.lodearink.name.ng/ai/love-case/vision",
+          "url": "https://api.lodearink.name.ng/ai/nvidia-nemotron-3-nano-omni-30b-a3b-free/vision",
           "body": {
             "messages": [
               {
@@ -33221,19 +32206,19 @@
       "evidence": [
         {
           "method": "GET",
-          "url": "https://api.lodearink.name.ng/ai/love-case/vision",
+          "url": "https://api.lodearink.name.ng/ai/nvidia-nemotron-3-nano-omni-30b-a3b-free/vision?messages=%5B%7B%22role%22%3A%22user%22%2C%22content%22%3A%5B%7B%22type%22%3A%22text%22%2C%22text%22%3A%22Describe+the+main+subject+in+this+image.%22%7D%2C%7B%22type%22%3A%22image_url%22%2C%22image_url%22%3A%7B%22url%22%3A%22https%3A%2F%2Fi.ibb.co%2FV07DrJhG%2Fimage-1795678603774.jpg%22%7D%7D%5D%7D%5D",
           "requestBody": null,
           "requestFields": [],
-          "httpStatus": 404,
+          "httpStatus": 502,
           "contentType": "application/json",
-          "response": "{\n  \"owner\": \"Lodearink\",\n  \"ok\": false,\n  \"error\": \"Unknown endpoint: /ai/love-case/vision. Visit /health for the full directory.\"\n}",
-          "responseTime": 53,
-          "checkedAt": "2026-11-30T14:07:15.057937+00:00",
+          "response": "{\n  \"owner\": \"Lodearink\",\n  \"ok\": false,\n  \"error\": \"Upstream 401: Your authentication token is invalid. Please sign in again.\"\n}",
+          "responseTime": 253,
+          "checkedAt": "2026-11-30T14:32:44.229946+00:00",
           "error": ""
         },
         {
           "method": "POST",
-          "url": "https://api.lodearink.name.ng/ai/love-case/vision",
+          "url": "https://api.lodearink.name.ng/ai/nvidia-nemotron-3-nano-omni-30b-a3b-free/vision",
           "requestBody": {
             "messages": [
               {
@@ -33254,18 +32239,18 @@
             ]
           },
           "requestFields": [],
-          "httpStatus": 404,
+          "httpStatus": 502,
           "contentType": "application/json",
-          "response": "{\n  \"owner\": \"Lodearink\",\n  \"ok\": false,\n  \"error\": \"Unknown endpoint: /ai/love-case/vision. Visit /health for the full directory.\"\n}",
-          "responseTime": 79,
-          "checkedAt": "2026-11-30T14:07:15.136786+00:00",
+          "response": "{\n  \"owner\": \"Lodearink\",\n  \"ok\": false,\n  \"error\": \"Upstream 401: Your authentication token is invalid. Please sign in again.\"\n}",
+          "responseTime": 263,
+          "checkedAt": "2026-11-30T14:32:44.493333+00:00",
           "error": ""
         }
       ],
       "status": {
-        "state": "offline",
-        "checkedAt": "2026-11-30T14:07:15.136786+00:00",
-        "note": "Route not found."
+        "state": "degraded",
+        "checkedAt": "2026-11-30T14:32:44.493333+00:00",
+        "note": "Upstream 401: Your authentication token is invalid. Please sign in again."
       },
       "verified": false,
       "listed": true,

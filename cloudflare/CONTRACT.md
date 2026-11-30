@@ -26,7 +26,7 @@ the first/current buckets can be partial.
 bots and all non-monitor clients; it is not a count of humans.
 
 `monitoring`: `state` (`ready`, `setup-required`), `updatedAt`, `intervalSeconds`
-(7200), `endpoints`. All 206 public templates appear, without adding internal
+(7200), `endpoints`. Every documented public route appears, without adding internal
 metrics routes to the API catalog. Each monitoring entry has `path`,
 `coverage` (`active` or `passive`), `state` (`online`, `degraded`,
 `requires-parameters`, `unknown`), nullable `lastCheckAt`, `nextCheckAt`,
